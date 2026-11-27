@@ -3,7 +3,7 @@
 **Deliverables (in `output/`)**
 | File | What it is |
 |---|---|
-| `SQL_Reel_final.mp4` | Final reel: 1080×1920, 30 fps, H.264 High, AAC 320 kbps / 48 kHz, 41.0 s |
+| `SQL_Reel_final.mp4` | Final reel: 1080×1920, 30 fps, H.264 High ~16 Mbps, AAC 320 kbps / 48 kHz, 41.0 s |
 | `SQL_Reel_audio.wav` | Final mix, 24-bit / 48 kHz WAV (−14.5 LUFS integrated, −3.7 dBFS peak) |
 | `SQL_Reel_captions.srt` | Telugu + English captions on the edited timeline (to upload or edit) |
 
@@ -32,7 +32,12 @@ To correct a caption, edit `CAPTIONS` in `edit.py` and re-run `python build.py r
 ## Edit choices
 - **Cuts:** 13 kept speech segments. Pauses are trimmed to about 0.2 s, and the jump cuts are hidden by alternating 100% and 103–108% framing.
 - **Zoom:** anchored on the face. There are three punch-ins (VERY SIMPLE, "ఒక్క SQL query", "Structured Query Language") and slow pushes on the hook and outro. No zoom goes above 108%.
-- **Grade:** light denoise, +exposure/gamma, +6% contrast, red cast reduced slightly, gentle sharpening. No beauty filter or skin smoothing.
+- **Grade:** light denoise, +exposure/gamma, +6% contrast and a slightly reduced red cast. No beauty filter or skin smoothing.
+- **Consistent look:** the phone's auto-exposure changed during the take: the first ~7 s were brighter, flatter and paler, then the image settled darker and warmer.
+  Each frame now gets its own tone curve per colour channel. The curve is anchored on the static background (wall, wood panel, shelf) and on your skin tone, and maps both onto one reference look.
+  This keeps brightness, contrast, saturation and skin colour the same throughout. Skin varies by at most 4/255 between frames, so there's no flicker.
+- **HD enhance:** the footage is resampled once from 720p to 1080p (Lanczos), then gets a luma-only detail sharpen with a noise threshold and a touch of clarity.
+  The export is H.264 High at about 16 Mbps (CRF 15, tune film), comfortably above what Instagram keeps after re-compression.
 - **Layout:** the face is never covered. Graphics sit on the chest (y 1000–1355). Captions are centred at y 1432, inside Instagram's safe area and clear of the right-hand buttons and the bottom UI.
 - **Captions:** Noto Sans Telugu Bold plus Montserrat ExtraBold, white with a dark stroke. SQL, DATABASE, 90, 100 students, ADVANCED and VERY SIMPLE are in yellow. Captions are never more than two lines.
 - **Audio:** high-pass 80 Hz, FFT noise reduction, −2 dB at 250 Hz (mud), +2.5 dB at 3.5 kHz (presence), de-esser, 3:1 compression, two-pass loudness normalisation.

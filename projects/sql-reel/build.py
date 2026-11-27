@@ -64,8 +64,8 @@ def zoom_at(frame):
 
 
 # ---------------------------------------------------------------- 1. prep
-GRADE = ('hqdn3d=1.5:1.5:3:3,eq=contrast=1.06:brightness=0.02:saturation=1.04:gamma=1.07,'
-         'colorbalance=rm=-0.02:bm=0.015:rh=-0.01,unsharp=3:3:0.3')
+GRADE = ('hqdn3d=2:1.5:4:3,eq=contrast=1.06:brightness=0.02:saturation=1.04:gamma=1.07,'
+         'colorbalance=rm=-0.02:bm=0.015:rh=-0.01')   # sharpening happens once, at 1080p (see enhance)
 VOICE_CHAIN = ('pan=mono|c0=c0,highpass=f=80,afftdn=nr=12:nf=-50:tn=1,'
                'equalizer=f=250:t=q:w=1.0:g=-2,equalizer=f=3500:t=q:w=0.9:g=2.5,treble=g=1.5:f=9000,'
                'deesser=i=0.25,acompressor=threshold=-24dB:ratio=3:attack=6:release=150:makeup=4')
@@ -839,12 +839,95 @@ def overlay(t):
     return cv
 
 
+# ---------------------------------------------------------------- consistent look + HD enhance
+# The phone's auto-exposure changed during the take (first ~7 s brighter, flatter, paler skin).
+# Every frame gets its own per-channel tone curve that maps its (time-smoothed) percentiles onto
+# one target look, so contrast, saturation and skin tone stay the same for the whole reel.
+PCTS = [1, 5, 15, 30, 50, 70, 85, 95, 99]
+MATCH_FROM = 9.0        # source seconds after which exposure has settled: the reference look
+MATCH_LIFT = 1.10       # gentle exposure lift on the reference (gamma) so the reel is not too dark
+_luts = None
+
+
+def src_time_of(i):
+    for (fa, fb, *_), o in zip(SEGF, OUTSTART):
+        if i < o + (fb - fa):
+            return (fa + i - o) / FPS
+    return SEGF[-1][1] / FPS
+
+
+def seg_of(i):
+    for k, ((fa, fb, *_), o) in enumerate(zip(SEGF, OUTSTART)):
+        if i < o + (fb - fa):
+            return k
+    return len(SEGF) - 1
+
+
+def build_luts():
+    """One tone curve per frame and channel, anchored on the raw footage:
+    background shadows + background midtones (static wall/wood/shelf: exposure & white balance)
+    and the face's skin tone (the camera's highlight curve changed during the take).
+    Each anchor is mapped onto its value in the settled reference look."""
+    global _luts
+    cache = os.path.join(WORK, 'match_luts.npy')
+    if os.path.exists(cache) and os.path.getmtime(cache) > os.path.getmtime(os.path.join(WORK, 'cut.mkv')):
+        _luts = np.load(cache); return
+    mask = np.zeros((SH, SW), bool)
+    mask[:130, :] = True; mask[:820, :130] = True; mask[:900, 600:] = True
+    det = cv2.FaceDetectorYN.create(os.path.join(REPO, 'models', 'yunet.onnx'), '', (SW, SH), 0.6)
+    n = TOTAL_FRAMES
+    anchors = np.full((n, 3, 4), np.nan)          # per channel: bg p10, bg p40, bg p75, skin mean
+    for i, f in frames(raw=True):
+        bg = f[mask][::3]
+        anchors[i, :, :3] = np.percentile(bg, [10, 40, 75], axis=0).T
+        _, fa = det.detect(cv2.cvtColor(f, cv2.COLOR_RGB2BGR))
+        if fa is not None:
+            fx, fy, fw, fh = fa[0][:4].astype(int); cx, cy = fx + fw // 2, fy + fh // 2
+            anchors[i, :, 3] = f[cy - fh // 6:cy + fh // 6, cx - fw // 4:cx + fw // 4].reshape(-1, 3).mean(0)
+    st = np.array([src_time_of(i) for i in range(n)]); seg = np.array([seg_of(i) for i in range(n)])
+    sm = np.empty_like(anchors)
+    for i in range(n):
+        near = (np.abs(st - st[i]) <= 0.1) & (seg == seg[i])
+        sm[i] = np.nanmean(anchors[near], 0) if not np.isnan(anchors[near][:, 0, 3]).all() else np.nanmean(anchors[near], 0)
+        if np.isnan(sm[i, 0, 3]):                  # no face found nearby: fall back to the clip's mean skin
+            sm[i, :, 3] = np.nanmean(anchors[seg == seg[i]][:, :, 3], 0)
+    ref = st >= MATCH_FROM
+    target = np.nanmedian(anchors[ref], 0)        # (3, 4)
+    target = 255 * (target / 255) ** (1 / MATCH_LIFT)
+    x = np.arange(256, dtype=np.float64); luts = np.zeros((n, 256, 3), np.uint8)
+    for i in range(n):
+        for c in range(3):
+            xp = np.concatenate([[0], sm[i, c], [255]]); fp = np.concatenate([[0], target[c], [255]])
+            order = np.argsort(xp); xp, fp = xp[order], fp[order]
+            xp = np.maximum.accumulate(xp + np.arange(len(xp)) * 1e-3); fp = np.maximum.accumulate(fp)
+            luts[i, :, c] = np.clip(np.interp(x, xp, fp) + 0.5, 0, 255).astype(np.uint8)
+    np.save(cache, luts); _luts = luts
+
+
+def match(frame, i):
+    if _luts is None:
+        build_luts()
+    return cv2.LUT(frame, _luts[min(i, len(_luts) - 1)].reshape(256, 1, 3))
+
+
+def enhance(img):
+    """HD detail pass at output resolution: luma-only unsharp mask with a noise threshold (no skin smoothing)."""
+    ycc = cv2.cvtColor(img, cv2.COLOR_RGB2YCrCb)
+    y = ycc[..., 0].astype(np.float32)
+    detail = y - cv2.GaussianBlur(y, (0, 0), 1.1)
+    detail = np.sign(detail) * np.maximum(np.abs(detail) - 1.2, 0)            # ignore fine noise
+    fine = y - cv2.GaussianBlur(y, (0, 0), 3.0)                               # a touch of clarity
+    ycc[..., 0] = np.clip(y + 0.75 * detail + 0.18 * fine, 0, 255).astype(np.uint8)
+    return cv2.cvtColor(ycc, cv2.COLOR_YCrCb2RGB)
+
+
 def warp(frame, i):
+    frame = match(frame, i)
     z = zoom_at(i) * (W / SW)
     ax, ay = ANCHOR
     zr = z / (W / SW)
     M = np.float32([[z, 0, ax * (1 - zr)], [0, z, ay * (1 - zr)]])
-    return cv2.warpAffine(frame, M, (W, H), flags=cv2.INTER_LANCZOS4, borderMode=cv2.BORDER_REFLECT)
+    return enhance(cv2.warpAffine(frame, M, (W, H), flags=cv2.INTER_LANCZOS4, borderMode=cv2.BORDER_REFLECT))
 
 
 def composite(frame, cv):
@@ -859,7 +942,7 @@ def composite(frame, cv):
     return frame
 
 
-def frames():
+def frames(raw=False):
     p = subprocess.Popen(['ffmpeg', '-v', 'error', '-i', os.path.join(WORK, 'cut.mkv'), '-f', 'rawvideo',
                           '-pix_fmt', 'rgb24', '-'], stdout=subprocess.PIPE)
     n = SW * SH * 3; i = 0
@@ -886,7 +969,7 @@ def render():
     out = os.path.join(OUT, 'SQL_Reel_final.mp4')
     enc = subprocess.Popen(['ffmpeg', '-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', f'{W}x{H}',
                             '-r', str(FPS), '-i', '-', '-i', os.path.join(OUT, 'SQL_Reel_audio.wav'),
-                            '-map', '0:v', '-map', '1:a', '-c:v', 'libx264', '-preset', 'slow', '-crf', '16',
+                            '-map', '0:v', '-map', '1:a', '-c:v', 'libx264', '-preset', 'slow', '-crf', '15', '-maxrate', '16M', '-bufsize', '32M', '-tune', 'film', '-x264-params', 'aq-mode=3',
                             '-profile:v', 'high', '-level', '4.2', '-pix_fmt', 'yuv420p', '-colorspace', 'bt709',
                             '-color_primaries', 'bt709', '-color_trc', 'bt709', '-c:a', 'aac', '-b:a', '320k',
                             '-ar', str(SR), '-movflags', '+faststart', '-shortest', out], stdin=subprocess.PIPE)
