@@ -5,6 +5,7 @@
 |---|---|
 | `SQL_Reel_final.mp4` | Final reel: 1080×1920, 30 fps, H.264 High ~16 Mbps, AAC 320 kbps / 48 kHz, 41.0 s |
 | `SQL_Reel_audio.wav` | Final mix, 24-bit / 48 kHz WAV (−14.5 LUFS integrated, −3.7 dBFS peak) |
+| `SQL_Reel_cover.jpg` | Reel cover / thumbnail 1080×1920; text sits inside the 3:4 profile-grid crop (`python thumbnail.py [frame]`) |
 | `SQL_Reel_captions.srt` | Telugu + English captions on the edited timeline (to upload or edit) |
 
 ## What was spoken (from the footage, adapted from the brief)
