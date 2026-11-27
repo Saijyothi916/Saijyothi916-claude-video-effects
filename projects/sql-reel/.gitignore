@@ -1,0 +1,6 @@
+work/
+source/*
+!source/.gitkeep
+checks/*.png
+checks/*.txt
+__pycache__/

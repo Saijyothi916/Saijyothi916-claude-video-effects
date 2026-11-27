@@ -1,0 +1,2 @@
+Noto Sans Telugu (Bold), Copyright 2022 The Noto Project Authors (github.com/notofonts/telugu).
+Licensed under the SIL Open Font License 1.1: https://openfontlicense.org
