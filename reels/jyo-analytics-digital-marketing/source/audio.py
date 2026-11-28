@@ -80,7 +80,7 @@ def s_chime():
     return out
 scene_starts=[(3.18,'tear'),(5.25,'whoosh'),(9.45,'tear'),(12.22,'whoosh'),(14.58,'tear'),(16.93,'whoosh'),(19.88,'tear'),(22.66,'whoosh'),(25.55,'tear'),(30.05,'whoosh'),(33.55,'tear'),(38.2,'whoosh'),(40.95,'tear')]
 for t0,k in scene_starts: add(t0-0.02, s_tear() if k=='tear' else s_whoosh(), 0.35 if k=='tear' else 0.3)
-pops=[0.05,1.1,2.0,2.3,2.6,3.2,3.38,3.56,3.3]+[5.45+.22*i for i in range(6)]+[6.3,8.4,9.55,9.65,12.4,12.8,13.0,13.25,13.5,13.7,14.7,14.8,16.4,17.05,17.15]+[18.1+.28*i for i in range(5)]+[20.15,22.0,24.35,25.6,25.7,26.7,30.1,30.2,33.6,33.7]+[34.75+.35*i for i in range(5)]+[36.9,37.1,38.2,38.25]+[38.45+.09*i for i in range(6)]+[39.1]+[41.0+.1*i for i in range(7)]+[41.7,42.2,42.5]
+pops=[3.2,3.38,3.56,3.3]+[5.45+.22*i for i in range(6)]+[6.3,8.4,9.55,9.65,12.4,12.8,13.0,13.25,13.5,13.7,14.7,14.8,16.4,17.05,17.15]+[18.1+.28*i for i in range(5)]+[20.15,22.0,24.35,25.6,25.7,26.7,30.1,30.2,33.6,33.7]+[34.75+.35*i for i in range(5)]+[36.9,37.1,38.2,38.25]+[38.45+.09*i for i in range(6)]+[39.1]+[41.0+.1*i for i in range(7)]+[41.7,42.2,42.5]
 for i,p in enumerate(sorted(set(round(x,2) for x in pops))): add(p, s_pop(600+120*(i%4)), 0.16)
 for p in [8.62]: add(p,s_thud(),0.35)
 add(10.42,s_whoosh(0.3),0.3); add(10.75,s_thud(),0.3)
@@ -93,6 +93,19 @@ add(28.9,s_thud(),0.6)
 add(31.75,s_click(),0.3)
 add(39.38,s_click(),0.35); add(39.7,s_whoosh(0.35),0.25)
 add(43.3,s_click(),0.35); add(43.35,s_chime(),0.18); add(24.4,s_chime(),0.12); add(16.45,s_chime(),0.1)
+def s_notif():
+    out=np.zeros(int(0.6*SR))
+    for k,f in enumerate([1175,1568]):
+        i=int(k*0.11*SR); n=len(out)-i; x=np.arange(n)/SR; out[i:]+=(np.sin(2*np.pi*f*x)+0.3*np.sin(2*np.pi*2*f*x))*np.exp(-x*10)*0.6
+    return out
+def s_msg():
+    n=int(0.12*SR); x=np.arange(n)/SR; f=900+600*np.exp(-x*40)
+    return np.sin(2*np.pi*np.cumsum(f)/SR)*np.exp(-x*35)
+add(0.05,s_notif(),0.35)
+add(0.5,s_click(),0.3)
+add(0.55,s_whoosh(0.35),0.15)
+for t0 in [1.25,1.68,2.2]: add(t0,s_msg(),0.22)
+add(2.5,s_chime(),0.1)
 sfx=np.clip(sfx,-1,1)
 # ---------- mix ----------
 vorms=np.sqrt(np.mean(VO[(tt<40.8)]**2))
