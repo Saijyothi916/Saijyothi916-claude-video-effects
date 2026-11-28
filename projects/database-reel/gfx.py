@@ -450,7 +450,7 @@ def endcard():
     dl.text((tx + tlen(a, f), bs + 100), b, font=f, fill=YEL, anchor='lm')
     save('end_logo', logo, (W - logo.width) // 2, 700)
     f2 = font('mont', 50, 'SemiBold')
-    tag = 'Learn Marketing. Grow Your Business.'
+    tag = 'Learn SQL from zero to advanced'
     tl = canvas(int(tlen(tag, f2)) + 20, 90); dt = ImageDraw.Draw(tl)
     dt.text((10, 45), tag, font=f2, fill=(226, 232, 240, 255), anchor='lm')
     save('end_tagline', tl, (W - tl.width) // 2, 1150)
