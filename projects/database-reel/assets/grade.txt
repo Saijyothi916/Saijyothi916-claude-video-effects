@@ -1,0 +1,1 @@
+hqdn3d=1.2:1.2:3:3,eq=contrast=1.03:brightness=0.02:saturation=1.0:gamma=1.16,colorbalance=rs=-0.01:bs=0.012:rm=-0.015:bm=0.01:rh=-0.01:bh=0.006,curves=master='0/0.012 0.3/0.335 0.7/0.75 1/0.985',unsharp=5:5:0.5:5:5:0
