@@ -1,0 +1,451 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<style>
+@font-face{font-family:'Anek Telugu';font-weight:800;src:url(anek-telugu-telugu-800-normal.woff2) format('woff2');unicode-range:U+0951-0952,U+0964-0965,U+0C00-0C7F,U+1CDA,U+1CF2,U+200C-200D,U+25CC;}
+@font-face{font-family:'Anek Telugu';font-weight:800;src:url(anek-telugu-latin-800-normal.woff2) format('woff2');}
+@font-face{font-family:'Archivo Black';src:url(ArchivoBlack-Regular.ttf);}
+@font-face{font-family:'Marker';src:url(PermanentMarker-Regular.ttf);}
+html,body{margin:0;padding:0;background:#F6EBD8;overflow:hidden}
+#stage{position:relative;width:1080px;height:1920px;overflow:hidden;background:#F6EBD8}
+#svg{position:absolute;left:0;top:0}
+#grain{position:absolute;left:0;top:0;width:1080px;height:1920px;background:url(grain.png);background-size:1080px 1920px;mix-blend-mode:multiply;opacity:.55;pointer-events:none}
+#vig{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 45%,rgba(0,0,0,0) 55%,rgba(60,35,10,.22) 100%);pointer-events:none}
+#sub{position:absolute;left:70px;width:940px;top:1340px;display:flex;justify-content:center;pointer-events:none}
+.sb{font-family:'Anek Telugu';font-weight:800;font-size:54px;line-height:1.28;color:#1F2A44;text-align:center;background:#FFFBF2;padding:16px 34px 12px;border-radius:10px;box-shadow:0 7px 0 rgba(31,42,68,.9),0 14px 22px rgba(70,40,10,.28);transform-origin:50% 100%}
+.sb .k{color:#E2553A}
+.sb .k2{color:#1F8F8B}
+</style>
+<script src="env.js"></script>
+</head><body>
+<div id="stage"><svg id="svg" width="1080" height="1920" viewBox="0 0 1080 1920" xmlns="http://www.w3.org/2000/svg"></svg><div id="sub"></div><div id="grain"></div><div id="vig"></div></div>
+<script>
+const C={cream:'#F6EBD8',cream2:'#EEDCBE',paper:'#FFFBF2',coral:'#F26B4E',coralD:'#C94A31',mustard:'#F2B33D',mustD:'#C98A1C',teal:'#2A9D9A',tealD:'#1D7472',tealL:'#A9DAD3',navy:'#1F2A44',navyL:'#3A4C78',skin:'#E8B48F',skinD:'#CF9670',hair:'#2B1E2A',red:'#D63E2A',grey:'#CDBFA8',blush:'#F29C8A'};
+const cl=(x,a=0,b=1)=>Math.max(a,Math.min(b,x));
+const P=(t,a,b)=>cl((t-a)/(b-a));
+const lerp=(a,b,x)=>a+(b-a)*x;
+const eo=x=>1-Math.pow(1-x,3);
+const eio=x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2;
+const eb=x=>{if(x<=0)return 0;if(x>=1)return 1;const c1=2.2,c3=c1+1;return 1+c3*Math.pow(x-1,3)+c1*Math.pow(x-1,2)};
+const T=(x,y,s=1,r=0)=>`translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${r.toFixed(2)}) scale(${(+s).toFixed(4)})`;
+const G=(tr,inner,f,op)=>`<g transform="${tr}"${f?` filter="url(#${f})"`:''}${op!==undefined?` opacity="${op.toFixed(3)}"`:''}>${inner}</g>`;
+// pop-in scale with stop-motion stepping
+const pop=(t,t0,d=.4)=>eb(P(t,t0,t0+d));
+const hash=(n)=>{const x=Math.sin(n*127.1+311.7)*43758.5453;return x-Math.floor(x)};
+let ENVV=0;
+function txt(s,x,y,size,fill,o={}){
+  const fam=o.fam||'Archivo Black';const anc=o.anchor||'middle';
+  let sh='';
+  if(o.depth){sh=`<text x="${x+o.depth*.5}" y="${y+o.depth}" font-family="${fam}" font-size="${size}" fill="${o.dcol||C.navy}" text-anchor="${anc}" letter-spacing="${o.ls||0}">${s}</text>`}
+  return sh+`<text x="${x}" y="${y}" font-family="${fam}" font-size="${size}" fill="${fill}" text-anchor="${anc}" letter-spacing="${o.ls||0}"${o.stroke?` stroke="${o.stroke}" stroke-width="${o.sw||6}" paint-order="stroke" stroke-linejoin="round"`:''}>${s}</text>`;
+}
+// Hand-drawn wobbly stroke path that draws itself
+function draw(d,prog,col,w=7,len=2000){
+  if(prog<=0)return'';
+  return `<path d="${d}" fill="none" stroke="${col}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="${len}" stroke-dashoffset="${(len*(1-prog)).toFixed(1)}"/>`;
+}
+function handCircle(cx,cy,rx,ry,prog,col=C.coral,w=8){
+  let d='';const n=40;
+  for(let i=0;i<=n;i++){const a=-1.9+i/n*Math.PI*2.15;const r=1+0.04*Math.sin(i*1.7);
+    const x=cx+Math.cos(a)*rx*r,y=cy+Math.sin(a)*ry*r*(1+i*0.0015);d+=(i?'L':'M')+x.toFixed(1)+','+y.toFixed(1)}
+  return draw(d,prog,col,w,Math.PI*(rx+ry)*1.2);
+}
+function tape(x,y,r=0,w=90){return `<rect x="${x-w/2}" y="${y-18}" width="${w}" height="36" fill="rgba(255,250,235,.72)" transform="rotate(${r} ${x} ${y})"/>`}
+// keyword title: paper strip with dimensional text
+function kw(label,t,t0,o={}){
+  const s=pop(t,t0,.45);if(s<=0)return'';
+  const size=o.size||70;const w=o.w||label.length*size*0.72+90;const y=o.y||330;
+  const fill=o.fill||C.mustard;const tc=o.tc||C.navy;const r=(o.r??-2.5)+Math.sin(t*2)*0.4;
+  const inner=`<g filter="url(#cut)"><rect x="${-w/2}" y="${-size*0.95}" width="${w}" height="${size*1.55}" rx="8" fill="${fill}"/></g>`+
+   txt(label,0,size*0.33,size,tc,{depth:o.depth??0,dcol:o.dcol})+tape(-w/2+20,-size*0.9,-25,80)+tape(w/2-20,-size*0.9,22,80);
+  return G(T(540,y,0.4+0.6*s,r),inner);
+}
+// --- characters ---
+function mouthOpen(){return ENVV}
+function woman(x,y,s,t,o={}){
+  const m=o.talk?cl(ENVV*1.1):0;const blink=(t%3.1)<0.12?0.15:1;
+  const top=o.top||C.teal,dot=o.dot||C.coral;
+  let arm='';
+  if(o.pose==='ask'){arm=`<g filter="url(#cutS)"><path d="M120,150 C190,130 230,40 235,-40 L195,-50 C185,20 160,90 100,110Z" fill="${top}"/><circle cx="215" cy="-75" r="40" fill="${C.skin}"/><rect x="200" y="-160" width="26" height="70" rx="13" fill="${C.skin}" transform="rotate(8 213 -90)"/></g>`}
+  if(o.pose==='think'){arm=`<g filter="url(#cutS)"><path d="M-130,330 C-120,200 -60,120 -20,70 L20,95 C-20,150 -60,230 -70,330Z" fill="${top}"/><circle cx="5" cy="55" r="40" fill="${C.skin}"/></g>`}
+  const dots=[[-110,220],[-40,180],[40,250],[110,200],[-80,320],[20,330],[130,300],[-150,280]].map(([a,b])=>`<circle cx="${a}" cy="${b}" r="13" fill="${dot}"/>`).join('');
+  const inner=`
+  <g filter="url(#cut)"><path d="M-150,-200 C-200,-310 -110,-365 0,-365 C110,-365 200,-310 160,-200 C200,-60 210,80 175,170 L-175,170 C-210,80 -200,-60 -150,-200Z" fill="${C.hair}"/></g>
+  <g filter="url(#cut)"><path d="M-195,400 C-195,220 -130,140 -40,125 L40,125 C130,140 195,220 195,400Z" fill="${top}"/>${dots}<path d="M-40,125 L0,175 L40,125Z" fill="${C.skin}"/></g>
+  <g filter="url(#cutS)"><rect x="-30" y="20" width="60" height="120" rx="20" fill="${C.skinD}"/>
+   <ellipse cx="0" cy="-150" rx="108" ry="130" fill="${C.skin}"/>
+   <ellipse cx="-104" cy="-140" rx="16" ry="26" fill="${C.skinD}"/><ellipse cx="104" cy="-140" rx="16" ry="26" fill="${C.skinD}"/></g>
+  <circle cx="-106" cy="-100" r="11" fill="${C.mustard}"/><circle cx="106" cy="-100" r="11" fill="${C.mustard}"/>
+  <g filter="url(#cutS)"><path d="M-112,-170 C-120,-280 -40,-300 10,-290 C80,-280 125,-240 112,-170 C80,-225 20,-245 -30,-225 C-60,-215 -90,-200 -112,-170Z" fill="${C.hair}"/></g>
+  <circle cx="0" cy="-205" r="8" fill="${C.red}"/>
+  <ellipse cx="-42" cy="-140" rx="12" ry="${(15*blink).toFixed(1)}" fill="${C.navy}"/><ellipse cx="42" cy="-140" rx="12" ry="${(15*blink).toFixed(1)}" fill="${C.navy}"/>
+  <path d="M-62,${o.pose==='think'?-178:-172} Q-42,${o.pose==='think'?-190:-182} -22,-174" stroke="${C.hair}" stroke-width="7" fill="none" stroke-linecap="round"/>
+  <path d="M22,-174 Q42,${o.pose==='ask'?-192:-182} 62,-170" stroke="${C.hair}" stroke-width="7" fill="none" stroke-linecap="round"/>
+  <ellipse cx="-68" cy="-95" rx="20" ry="10" fill="${C.blush}" opacity=".6"/><ellipse cx="68" cy="-95" rx="20" ry="10" fill="${C.blush}" opacity=".6"/>
+  <path d="M-8,-118 Q0,-100 8,-118" stroke="${C.skinD}" stroke-width="5" fill="none" stroke-linecap="round"/>
+  ${m>0.08?`<ellipse cx="0" cy="-70" rx="${(22+m*6).toFixed(1)}" ry="${(4+m*16).toFixed(1)}" fill="${C.coralD}"/>`:(o.pose==='think'?`<path d="M-18,-68 Q0,-74 18,-66" stroke="${C.coralD}" stroke-width="7" fill="none" stroke-linecap="round"/>`:`<path d="M-24,-74 Q0,-56 24,-74" stroke="${C.coralD}" stroke-width="7" fill="none" stroke-linecap="round"/>`)}
+  ${arm}`;
+  return G(T(x,y,s,o.r||0),inner);
+}
+function owner(x,y,s,col,t,o={}){
+  const inner=`<g filter="url(#cut)"><path d="M-80,0 C-80,-120 80,-120 80,0Z" fill="${col}"/><rect x="-38" y="-70" width="76" height="70" fill="${o.apron||C.paper}" rx="6"/></g>
+   <g filter="url(#cutS)"><circle cx="0" cy="-150" r="52" fill="${o.skin||C.skin}"/><path d="M-54,-160 C-50,-215 50,-215 54,-160 C30,-185 -30,-185 -54,-160Z" fill="${o.hair||C.hair}"/></g>
+   <circle cx="-18" cy="-150" r="6" fill="${C.navy}"/><circle cx="18" cy="-150" r="6" fill="${C.navy}"/>
+   <path d="M-14,-118 Q0,-126 14,-116" stroke="${C.navy}" stroke-width="5" fill="none" stroke-linecap="round"/>`;
+  return G(T(x,y,s,o.r||0),inner);
+}
+function pawn(x,y,s,col,o={}){
+  return G(T(x,y,s),`<g filter="url(#cutS)"><path d="M-46,0 C-46,-70 46,-70 46,0Z" fill="${col}"/><circle cx="0" cy="-88" r="30" fill="${o.skin||C.skin}"/></g>`,null,o.op);
+}
+function qmark(x,y,s,r,col=C.mustard){return G(T(x,y,s,r),`<g filter="url(#cut)">${txt('?',0,40,150,col,{fam:'Archivo Black',stroke:C.navy,sw:10})}</g>`)}
+function bubble(x,y,w,h,inner,o={}){
+  const tail=o.tail||'bl';
+  const tp=tail==='bl'?`M${-w/2+70},${h/2-4} L${-w/2+40},${h/2+70} L${-w/2+150},${h/2-4}Z`:`M${w/2-150},${h/2-4} L${w/2-40},${h/2+70} L${w/2-70},${h/2-4}Z`;
+  return G(T(x,y,o.s??1,o.r||0),`<g filter="url(#cut)"><rect x="${-w/2}" y="${-h/2}" width="${w}" height="${h}" rx="40" fill="${o.fill||C.paper}"/><path d="${tp}" fill="${o.fill||C.paper}"/></g>${inner}`);
+}
+function sparkle(x,y,s,col=C.mustard,r=0){return G(T(x,y,s,r),`<path d="M0,-40 C6,-8 8,-6 40,0 C8,6 6,8 0,40 C-6,8 -8,6 -40,0 C-8,-6 -6,-8 0,-40Z" fill="${col}"/>`,'cutS')}
+// backdrop panel: torn paper scrap behind scene
+function scrap(cx,cy,w,h,col,r=0,seed=1){
+  let d='';const n=26;const pts=[];
+  for(let i=0;i<n;i++){const k=i/n;let x,y;
+    if(k<.25){x=-w/2+w*(k/.25);y=-h/2}else if(k<.5){x=w/2;y=-h/2+h*((k-.25)/.25)}else if(k<.75){x=w/2-w*((k-.5)/.25);y=h/2}else{x=-w/2;y=h/2-h*((k-.75)/.25)}
+    x+=(hash(seed*31+i)-.5)*22;y+=(hash(seed*17+i*3)-.5)*22;pts.push([x,y])}
+  d='M'+pts.map(p=>p[0].toFixed(1)+','+p[1].toFixed(1)).join('L')+'Z';
+  return G(T(cx,cy,1,r),`<path d="${d}" fill="${col}"/>`,'cutL');
+}
+function tornEdgeClip(id,edgeY,angle,seed){
+  // polygon covering area below a jagged line at edgeY (in rotated frame)
+  let pts=[];const n=34;
+  for(let i=0;i<=n;i++){const x=-300+i*(1680/n);const y=edgeY+(hash(seed+i)-.5)*46+(i%2?14:-10);pts.push([x,y])}
+  const d='M'+pts.map(p=>p[0].toFixed(1)+','+p[1].toFixed(1)).join('L')+`L1380,2600L-300,2600Z`;
+  return {clip:`<clipPath id="${id}"><path d="${d}" transform="rotate(${angle} 540 960)"/></clipPath>`,edge:`<path d="M${pts.map(p=>p[0].toFixed(1)+','+p[1].toFixed(1)).join('L')}" transform="rotate(${angle} 540 960)" fill="none" stroke="#FFFDF6" stroke-width="16" stroke-linejoin="round" filter="url(#cutS)"/>`};
+}
+// ---- props ----
+function phone(x,y,s,t,lt){
+  const sc=P(lt,.25,1.1);
+  const feed=`<rect x="-150" y="-250" width="300" height="230" rx="16" fill="${C.tealL}"/><circle cx="70" cy="-190" r="32" fill="${C.mustard}"/><path d="M-150,-30 L-60,-140 L20,-60 L70,-100 L150,-20 L150,-20 L-150,-20Z" fill="${C.teal}"/>
+   <rect x="-150" y="10" width="200" height="22" rx="11" fill="${C.navy}"/><rect x="-150" y="45" width="280" height="16" rx="8" fill="${C.grey}"/><rect x="-150" y="72" width="230" height="16" rx="8" fill="${C.grey}"/>
+   <rect x="-150" y="120" width="300" height="150" rx="16" fill="${C.coral}"/><path d="M-20,160 L35,195 L-20,230Z" fill="${C.paper}"/>`;
+  return G(T(x,y,s,-3+Math.sin(t*1.5)*1),`<g filter="url(#cutL)"><rect x="-200" y="-380" width="400" height="760" rx="56" fill="${C.navy}"/></g>
+    <rect x="-176" y="-350" width="352" height="700" rx="34" fill="${C.paper}"/>
+    <clipPath id="phclip"><rect x="-176" y="-330" width="352" height="680" rx="34"/></clipPath>
+    <g clip-path="url(#phclip)"><g transform="translate(0 ${(-sc*140).toFixed(1)})">${feed}<g transform="translate(0 420)">${feed}</g></g></g>
+    <rect x="-50" y="-338" width="100" height="18" rx="9" fill="${C.navy}"/>`);
+}
+function heart(x,y,s,col=C.coral){return G(T(x,y,s),`<path d="M0,30 C-60,-10 -45,-60 -12,-50 C-4,-47 0,-40 0,-34 C0,-40 4,-47 12,-50 C45,-60 60,-10 0,30Z" fill="${col}"/>`,'cutS')}
+function shop(x,y,s,t,o={}){
+  let aw='';for(let i=0;i<7;i++){aw+=`<path d="M${-280+i*80},-170 L${-200+i*80},-170 L${-200+i*80},-110 A40,40 0 0 1 ${-280+i*80},-110Z" fill="${i%2?C.paper:C.coral}"/>`}
+  return G(T(x,y,s,o.r||0),`<g filter="url(#cutL)"><rect x="-250" y="-170" width="500" height="420" fill="${C.paper}"/></g>
+   <g filter="url(#cut)"><rect x="-200" y="-290" width="400" height="110" rx="10" fill="${C.navy}"/></g>${txt(o.sign||'YOUR BUSINESS',0,-218,40,C.mustard)}
+   <g filter="url(#cut)">${aw}</g>
+   <g filter="url(#cutS)"><rect x="-200" y="-40" width="170" height="150" rx="8" fill="${C.tealL}"/><rect x="40" y="-40" width="140" height="290" rx="8" fill="${C.teal}"/></g>
+   <circle cx="160" cy="110" r="10" fill="${C.mustard}"/>${o.extra||''}`);
+}
+function gear(x,y,r,ang,col){let d='';const n=8;for(let i=0;i<n*2;i++){const a=i/(n*2)*Math.PI*2;const rr=i%2?r:r*1.25;const a2=a+Math.PI/(n*2);d+=(i?'L':'M')+(Math.cos(a)*rr).toFixed(1)+','+(Math.sin(a)*rr).toFixed(1)+'L'+(Math.cos(a2)*rr).toFixed(1)+','+(Math.sin(a2)*rr).toFixed(1)}
+  return G(T(x,y,1,ang),`<path d="${d}Z" fill="${col}"/><circle r="${r*0.35}" fill="${C.paper}"/>`,'cutS')}
+function puzzle(x,y,s,col,label,knobs,r=0,lsize=40){
+  const k=(cx,cy)=>`<circle cx="${cx}" cy="${cy}" r="34" fill="${col}"/>`;
+  let kk='';if(knobs.includes('r'))kk+=k(120,0);if(knobs.includes('b'))kk+=k(0,120);if(knobs.includes('l'))kk+=k(-120,0);if(knobs.includes('t'))kk+=k(0,-120);
+  return G(T(x,y,s,r),`<g filter="url(#cut)"><rect x="-120" y="-120" width="240" height="240" rx="6" fill="${col}"/>${kk}</g>${txt(label,0,lsize*0.36,lsize,C.paper,{depth:3,dcol:'rgba(31,42,68,.55)'})}`);
+}
+// ---------- scenes ----------
+function sHook(t,lt){
+  const s=pop(t,0.05,.6);
+  let o=scrap(540,880,900,980,C.tealL,-3,1)+scrap(560,860,780,860,C.mustard,2,2);
+  o+=woman(320,1120-(1-s)*500,0.95,t,{talk:true,pose:'ask'});
+  const b=pop(t,1.1,.45);
+  if(b>0)o+=bubble(700,560,560,300,txt('DIGITAL',0,-45,62,C.navy)+txt('MARKETING',0,30,62,C.teal)+(t>2.0?G(T(0,105,pop(t,2.0,.35)),txt('= SALES ?',0,0,56,C.coral)):''),{s:b,r:3,tail:'bl'});
+  if(t>2.3)o+=qmark(910,820,pop(t,2.3,.4)*0.9,12+Math.sin(t*5)*5);
+  if(t>2.6)o+=qmark(150,560,pop(t,2.6,.4)*0.6,-15+Math.sin(t*4)*6,C.coral);
+  return o;
+}
+function sDoubt(t,lt){
+  let o=scrap(540,900,960,900,C.cream2,2,3);
+  const cols=[C.coral,C.teal,C.mustard];const xs=[250,540,830];
+  for(let i=0;i<3;i++){const p=pop(t,3.2+i*.18,.45);if(p<=0)continue;
+    o+=owner(xs[i],1180+(i==1?40:0),p*1.25,cols[i],t,{r:Math.sin(t*3+i)*3,apron:i==2?C.paper:C.cream2,hair:i==1?C.navy:C.hair});
+    const q=pop(t,3.7+i*.2,.4);if(q>0)o+=qmark(xs[i]+(i-1)*20,860+(i==1?-60:0)+Math.sin(t*4+i)*10,q*(i==1?1:.75),(i-1)*14+Math.sin(t*5+i)*6,i==1?C.mustard:(i?C.coral:C.teal));}
+  o+=kw('DOUBT?',t,3.3,{fill:C.coral,tc:C.paper,depth:5});
+  return o;
+}
+function sMyth(t,lt){
+  let o=scrap(540,900,960,1000,C.tealL,-2,4);
+  const cards=[];const N=6;
+  for(let i=0;i<N;i++){
+    const t0=5.45+i*.22; const p=pop(t,t0,.4); if(p<=0)continue;
+    const reel=i%2==1; const col=[C.coral,C.mustard,C.teal,C.navyL,C.coral,C.mustard][i];
+    const ang=-25+i*10; const R=330;
+    let x=540+Math.sin(ang*Math.PI/180)*R*1.1, y=980-Math.cos(ang*Math.PI/180)*R*0.55+ (i%2?60:0);
+    // flip at 8.5
+    const fp=P(t,8.55+i*.06,8.85+i*.06);const sx=Math.abs(Math.cos(fp*Math.PI));const back=fp>.5;
+    let inner;
+    if(!back){inner=`<g filter="url(#cut)"><rect x="-110" y="${reel?-170:-110}" width="220" height="${reel?340:220}" rx="14" fill="${C.paper}"/></g><rect x="-94" y="${reel?-154:-94}" width="188" height="${reel?250:150}" rx="8" fill="${col}"/>`+
+      (reel?`<path d="M-22,-70 L34,-29 L-22,12Z" fill="${C.paper}"/><text x="0" y="140" font-family="Archivo Black" font-size="30" fill="${C.navy}" text-anchor="middle">REEL</text>`:
+      `<circle cx="40" cy="-50" r="24" fill="${C.paper}" opacity=".85"/>${G(T(-60,90,.55),`<path d="M0,30 C-60,-10 -45,-60 -12,-50 C-4,-47 0,-40 0,-34 C0,-40 4,-47 12,-50 C45,-60 60,-10 0,30Z" fill="${C.coral}"/>`)}<text x="30" y="98" font-family="Archivo Black" font-size="28" fill="${C.navy}" text-anchor="middle">POST</text>`);
+    }else{const ic=['🎯','✍','🔍','📣','🛍','🧩'];const lab=['TARGET','CONTENT','SEO','ADS','SALES','PLAN'][i];
+      inner=`<g filter="url(#cut)"><rect x="-110" y="-110" width="220" height="220" rx="14" fill="${[C.navy,C.teal,C.coral,C.mustard,C.teal,C.navy][i]}"/></g>`+txt(lab,0,12,lab.length>5?34:42,C.paper,{depth:3,dcol:'rgba(0,0,0,.35)'});}
+    cards.push(G(T(x,y,p*(back?1:1),ang*0.6+Math.sin(t*2+i)*1.5)+` scale(${Math.max(sx,0.02).toFixed(3)} 1)`,inner));
+  }
+  o+=cards.join('');
+  if(t>6.3) o+=G(T(270,640,pop(t,6.3,.35),-8),`<g filter="url(#cutS)"><rect x="-150" y="-45" width="300" height="90" rx="45" fill="${C.navy}"/></g>${txt('POSTS',0,18,48,C.paper)}`);
+  if(t>8.4) o+=G(T(800,640,pop(t,8.4,.35),7),`<g filter="url(#cutS)"><rect x="-150" y="-45" width="300" height="90" rx="45" fill="${C.navy}"/></g>${txt('REELS',0,18,48,C.paper)}`);
+  // big X stamp on "kadu"
+  const xp=pop(t,8.62,.25); const xo=1-P(t,9.0,9.3);
+  if(xp>0&&xo>0) o+=G(T(540,960,0.6+xp*0.4,-6),`<g filter="url(#cut)"><path d="M-200,-170 L-140,-220 L0,-70 L140,-220 L200,-170 L60,-10 L200,150 L140,200 L0,50 L-140,200 L-200,150 L-60,-10Z" fill="${C.red}"/></g>`,null,xo);
+  o+=kw(t<8.6?'IS IT JUST THIS?':'NOT JUST POSTS',t,5.5,{size:62});
+  return o;
+}
+function sTarget(t,lt){
+  let o=scrap(540,880,940,960,C.cream2,-2,5);
+  const p=pop(t,9.55,.5);
+  const rings=[[230,C.coral],[175,C.paper],[120,C.coral],[66,C.paper],[26,C.navy]];
+  o+=G(T(540,820,p,Math.sin(t)*2),rings.map(([r,c])=>`<g filter="url(#cut)"><circle r="${r}" fill="${c}"/></g>`).join(''));
+  // arrow flies in at 10.6
+  const a=P(t,10.45,10.75);if(a>0){const ex=540,ey=820;const sx=lerp(1200,ex,eo(a)),sy=lerp(380,ey,eo(a));const wob=a>=1?Math.sin((t-10.75)*30)*Math.exp(-(t-10.75)*6)*6:0;
+    o+=G(T(sx,sy,1,-35+wob),`<g filter="url(#cutS)"><rect x="0" y="-7" width="300" height="14" fill="${C.navy}"/><path d="M260,0 L330,-40 L320,0 L330,40Z" fill="${C.mustard}"/><path d="M-10,0 L30,-22 L30,22Z" fill="${C.navy}"/></g>`)}
+  // crowd
+  const cols=[C.grey,C.grey,C.teal,C.grey,C.grey,C.teal,C.grey];
+  for(let i=0;i<7;i++){const q=pop(t,9.8+i*.07,.4);if(q<=0)continue;const hi=cols[i]===C.teal&&t>11.0;
+    o+=pawn(150+i*130,1235+(i%2)*24,q*1.05,hi?C.teal:C.grey,{op:hi?1:(t>11?0.75:1)})}
+  if(t>11.0){o+=handCircle(410,1190,90,95,P(t,11.0,11.45));o+=handCircle(800,1215,90,95,P(t,11.25,11.7));}
+  o+=kw('TARGET AUDIENCE',t,9.65,{size:62,fill:C.teal,tc:C.paper,depth:4});
+  return o;
+}
+function sContent(t,lt){
+  let o=scrap(540,900,920,1000,C.mustard,3,6);
+  const p=pop(t,12.3,.5);
+  o+=G(T(540,880+(1-p)*700,1),phone(0,0,1,t,t-12.3));
+  const hs=[[200,700,12.8],[870,620,13.0],[820,1050,13.25],[230,1080,13.5],[880,850,13.7]];
+  hs.forEach(([x,y,t0],i)=>{const q=pop(t,t0,.4);if(q>0)o+=heart(x,y-(t-t0)*40,q*(1.2+(i%2)*.3),i%3==2?C.teal:C.coral)});
+  if(t>13.0)o+=G(T(840,1260,pop(t,13.0,.4),6),`<g filter="url(#cutS)"><rect x="-120" y="-50" width="240" height="100" rx="50" fill="${C.navy}"/></g>${txt('❤ 1.2K',0,16,42,C.paper,{fam:'Archivo Black'})}`);
+  o+=kw('CONTENT',t,12.4,{fill:C.coral,tc:C.paper,depth:5});
+  return o;
+}
+function sSEO(t,lt){
+  let o=scrap(540,900,940,1000,C.tealL,-2,7);
+  const sb=pop(t,14.7,.45);
+  o+=G(T(540,560,sb,-1),`<g filter="url(#cut)"><rect x="-400" y="-60" width="800" height="120" rx="60" fill="${C.paper}"/></g><circle cx="-330" cy="-6" r="24" fill="none" stroke="${C.navy}" stroke-width="9"/><path d="M-313,12 L-292,34" stroke="${C.navy}" stroke-width="11" stroke-linecap="round"/>`+
+    `<text x="-270" y="14" font-family="Archivo Black" font-size="40" fill="${C.navy}">${'boutique near me'.slice(0,Math.floor(cl((t-14.9)/0.6)*16))}</text>`);
+  // results: business climbs from rank 4 to 1
+  const climb=eio(P(t,15.6,16.5));
+  const others=[0,1,2];
+  for(let i=0;i<4;i++){
+    const isB=i===3; const q=pop(t,14.95+i*.1,.4); if(q<=0)continue;
+    let rank= isB? lerp(3,0,climb) : (i + (climb>0? climb*1 : 0)); // others shift down by 1
+    const y=720+rank*150; const x=540+(isB?Math.sin(climb*Math.PI)*-40:0);
+    const col=isB?C.coral:C.paper;
+    o+=G(T(x,y,q*(isB?1+Math.sin(climb*Math.PI)*0.06:1),isB?-1:0),`<g filter="${isB?'url(#cutL)':'url(#cut)'}"><rect x="-380" y="-55" width="760" height="110" rx="14" fill="${col}"/></g>`+
+      (isB?txt('YOUR BUSINESS',-320,16,44,C.paper,{anchor:'start',depth:3,dcol:C.coralD}):`<rect x="-330" y="-26" width="${300-i*40}" height="20" rx="10" fill="${C.navyL}" opacity=".7"/><rect x="-330" y="10" width="${420-i*30}" height="16" rx="8" fill="${C.grey}"/>`)+
+      `<circle cx="310" cy="0" r="30" fill="${isB?C.paper:C.cream2}"/>${txt(isB?(climb>0.95?'1':String(Math.round(lerp(4,1,climb)))):String(i+1+(climb>.5?1:0)),310,13,34,isB?C.coral:C.navy)}`);
+  }
+  if(t>15.5){const ap=P(t,15.5,16.3);o+=draw(`M930,1250 C960,1100 950,950 930,760`,ap,C.navy,9,600);if(ap>0.95)o+=`<path d="M900,790 L930,745 L962,790" stroke="${C.navy}" stroke-width="9" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`}
+  if(t>16.4)o+=sparkle(140,700,pop(t,16.4,.3)*0.8);
+  o+=kw('SEO',t,14.8,{size:84,fill:C.navy,tc:C.mustard,depth:0});
+  return o;
+}
+function sAds(t,lt){
+  let o=scrap(540,900,940,1000,C.cream2,2,8);
+  const p=pop(t,17.05,.5);
+  o+=G(T(300,900,p*1.1,-12+Math.sin(t*6)*1.5),`<g filter="url(#cutL)"><path d="M-140,-60 L120,-190 L120,190 L-140,60Z" fill="${C.teal}"/></g><g filter="url(#cut)"><rect x="-200" y="-70" width="80" height="140" rx="14" fill="${C.navy}"/><ellipse cx="120" cy="0" rx="34" ry="190" fill="${C.coral}"/><rect x="-150" y="60" width="50" height="120" rx="14" fill="${C.navy}" transform="rotate(-12 -125 60)"/></g>${txt('AD',-10,22,58,C.paper,{depth:3,dcol:C.tealD})}`);
+  // waves
+  for(let i=0;i<4;i++){const ph=((t-17.4)*1.1+i*.25)%1;if(t<17.4+i*.25)continue;const r=60+ph*360;
+    o+=`<path d="M${420+r*0.35},${900-r} A${r},${r} 0 0 1 ${420+r*0.35},${900+r}" fill="none" stroke="${C.coral}" stroke-width="${(14*(1-ph)+3).toFixed(1)}" stroke-linecap="round" opacity="${(1-ph).toFixed(2)}" filter="url(#cutS)"/>`}
+  const ppl=[[800,620],[920,820],[790,1000],[930,1190],[760,1290]];
+  ppl.forEach(([x,y],i)=>{const q=pop(t,17.3+i*.1,.35);if(q<=0)return;const lit=t>18.1+i*.28;
+    o+=pawn(x,y,q*(lit?1.1+0.05*Math.sin(t*8):0.95),lit?[C.mustard,C.coral,C.teal,C.mustard,C.coral][i]:C.grey);
+    if(lit)o+=sparkle(x+50,y-140,pop(t,18.1+i*.28,.3)*0.35,C.mustard)});
+  o+=kw('PAID ADS',t,17.15,{fill:C.mustard,tc:C.navy});
+  return o;
+}
+function sConv(t,lt){
+  let o=scrap(540,900,940,1000,C.tealL,-1,9);
+  const ys=[640,820,1000];const t0s=[20.1,20.5,20.9];
+  ys.forEach((y,i)=>{const q=pop(t,t0s[i],.4);if(q<=0)return;
+    const fp=P(t,21.35+i*.22,21.65+i*.22);const sy=Math.abs(Math.cos(fp*Math.PI));const back=fp>.5;
+    const x=540+(i-1)*30;
+    let inner;
+    if(!back){inner=`<g filter="url(#cut)"><rect x="-380" y="-70" width="760" height="140" rx="26" fill="${C.paper}"/><rect x="-380" y="-70" width="26" height="140" rx="10" fill="${C.teal}"/></g>`+
+      `<circle cx="-280" cy="0" r="42" fill="${C.mustard}"/><path d="M-298,14 L-262,14 L-268,4 L-268,-12 A12,12 0 0 0 -292,-12 L-292,4Z" fill="${C.navy}"/>`+
+      txt('New Enquiry!',-210,-4,44,C.navy,{anchor:'start'})+`<rect x="-210" y="22" width="300" height="16" rx="8" fill="${C.grey}"/>`;}
+    else{inner=`<g filter="url(#cut)"><rect x="-380" y="-70" width="760" height="140" rx="26" fill="${C.coral}"/></g>`+
+      `<g filter="url(#cutS)"><path d="M-320,-30 L-240,-30 L-230,50 L-330,50Z" fill="${C.mustard}"/></g><path d="M-302,-30 C-302,-62 -258,-62 -258,-30" stroke="${C.navy}" stroke-width="7" fill="none"/>`+
+      txt('+1 Customer',-200,18,48,C.paper,{anchor:'start',depth:3,dcol:C.coralD})+`<circle cx="300" cy="0" r="38" fill="${C.paper}"/><path d="M282,0 L296,14 L320,-14" stroke="${C.teal}" stroke-width="9" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`;}
+    o+=G(T(x,y+(1-q)*-80,1,(i-1)*1.5)+` scale(1 ${Math.max(sy,.02).toFixed(3)})`,inner,null,cl(q*2));
+  });
+  if(t>22.0)o+=G(T(540,1220,pop(t,22.0,.4)),`<g filter="url(#cutL)"><path d="M-90,-80 L90,-80 L110,90 L-110,90Z" fill="${C.navy}"/></g><path d="M-50,-80 C-50,-150 50,-150 50,-80" stroke="${C.mustard}" stroke-width="14" fill="none"/>${txt('₹',0,50,110,C.mustard,{fam:'Anek Telugu'})}`);
+  o+=kw('CONVERSION',t,20.15,{fill:C.coral,tc:C.paper,depth:5});
+  return o;
+}
+function sStrat(t,lt){
+  let o=scrap(540,900,920,1000,C.cream2,2,10);
+  const pcs=[[-120,-120,C.teal,'SEO','rb',[-500,-600],23.0],[120,-120,C.coral,'CONTENT','b',[600,-500],23.3],[-120,120,C.mustard,'ADS','r',[-600,500],23.6],[120,120,C.navy,'SALES','',[600,600],23.9]];
+  pcs.forEach(([dx,dy,col,lab,kn,[fx,fy],t0],i)=>{const q=P(t,t0,t0+.45);if(q<=0)return;const e=eb(q);
+    const x=540+dx+fx*(1-e), y=900+dy+fy*(1-e);
+    o+=puzzle(x,y,1,col,lab,kn,(1-e)*40*(i%2?1:-1),lab.length>4?38:46)});
+  const sp=pop(t,24.35,.45);
+  if(sp>0){o+=G(T(540,1235,sp,-2),`<g filter="url(#cutL)"><path d="M-330,-60 L330,-60 L300,0 L330,60 L-330,60 L-300,0Z" fill="${C.mustard}"/></g>${txt('STRATEGY',0,22,66,C.navy)}`);
+    [[230,620],[860,640],[880,1150]].forEach(([x,y],i)=>o+=sparkle(x,y,pop(t,24.5+i*.1,.3)*0.7,i%2?C.coral:C.mustard,t*40))}
+  if(t>24.4)o+=handCircle(540,900,330,320,P(t,24.6,25.2),C.coral,9);
+  o+=kw('ALL TOGETHER',t,22.9,{size:62,fill:C.teal,tc:C.paper,depth:4});
+  return o;
+}
+function sReal(t,lt){
+  let o=scrap(540,900,960,1000,C.tealL,-2,11);
+  const w=pop(t,25.6,.5);
+  o+=woman(250,1190+(1-w)*500,0.7,t,{talk:true,pose:'think',top:C.navyL,dot:C.mustard});
+  if(t>25.9)o+=qmark(130,900,pop(t,25.9,.4)*0.55,-10+Math.sin(t*4)*5,C.mustard);
+  const c=pop(t,26.7,.45);
+  if(c>0)o+=G(T(720,650,c,5),`<g filter="url(#cutL)"><rect x="-230" y="-170" width="460" height="340" rx="10" fill="${C.paper}"/></g><rect x="-205" y="-145" width="410" height="290" fill="none" stroke="${C.mustard}" stroke-width="8"/>`+
+    txt('CERTIFICATE',0,-80,40,C.navy)+txt('Digital Marketing',0,-20,34,C.teal,{fam:'Anek Telugu'})+`<rect x="-120" y="20" width="240" height="12" rx="6" fill="${C.grey}"/><circle cx="120" cy="90" r="40" fill="${C.coral}"/><path d="M98,92 L114,108 L142,74" stroke="${C.paper}" stroke-width="9" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`);
+  const st=P(t,28.9,29.06);
+  if(st>0){const s=lerp(2.4,1,eo(st));
+    o+=G(T(560,700,s,-10),`<g filter="url(#cutL)"><rect x="-400" y="-150" width="800" height="300" rx="18" fill="${C.paper}" opacity=".92"/></g><rect x="-375" y="-125" width="750" height="250" rx="12" fill="none" stroke="${C.red}" stroke-width="16"/>`+
+      txt('NO GUARANTEED',0,-14,74,C.red)+txt('SALES',0,82,92,C.red),null,cl(st*3));
+    if(st>=1)for(let i=0;i<9;i++){const a=hash(i)*6.28,r=420+hash(i+9)*80;o+=`<circle cx="${(560+Math.cos(a)*r).toFixed(0)}" cy="${(700+Math.sin(a)*r*0.45).toFixed(0)}" r="${(6+hash(i+3)*12).toFixed(0)}" fill="${C.red}" opacity=".85"/>`}}
+  o+=kw('REALITY CHECK',t,25.7,{size:62,fill:C.coral,tc:C.paper,depth:4});
+  return o;
+}
+function sApply(t,lt){
+  let o=scrap(540,900,940,1000,C.mustard,-2,12);
+  const sp=pop(t,30.1,.5);
+  const plug=eio(P(t,31.2,31.8));
+  const mini=`${G(T(-34,-34,.28),puzzle(0,0,1,C.teal,'','rb'))}${G(T(34,-34,.28),puzzle(0,0,1,C.coral,'','b'))}${G(T(-34,34,.28),puzzle(0,0,1,C.mustard,'','r'))}${G(T(34,34,.28),puzzle(0,0,1,C.navy,'',''))}`;
+  o+=G(T(540,1010+(1-sp)*600,1.15),shop(0,0,1,t));
+  o+=G(T(lerp(900,408,plug),lerp(520,1050,plug),1.6+(1-plug)*.4,(1-plug)*30),mini);
+  if(t>31.8){const ga=(t-31.8)*90;o+=gear(250,700,52,ga,C.teal)+gear(330,640,36,-ga*1.4,C.navy)+gear(850,1350,46,ga,C.coral);}
+  if(t>32.0)o+=handCircle(540,930,380,330,P(t,32.0,32.7),C.navy,9);
+  if(t>32.5)[[170,1380],[930,620]].forEach(([x,y],i)=>o+=sparkle(x,y,pop(t,32.5+i*.15,.3)*0.7,i?C.paper:C.coral,t*30));
+  o+=kw('HOW YOU APPLY IT',t,30.2,{size:60,fill:C.navy,tc:C.mustard});
+  return o;
+}
+function sGrow(t,lt){
+  let o=scrap(540,900,940,1000,C.cream2,2,13);
+  const card=pop(t,33.6,.5);
+  o+=G(T(540,900,card,-2),`<g filter="url(#cutL)"><rect x="-380" y="-330" width="760" height="620" rx="20" fill="${C.paper}"/></g><path d="M-310,220 L320,220" stroke="${C.navy}" stroke-width="8" stroke-linecap="round"/>`);
+  const hs=[120,190,260,360,470];const cols=[C.tealL,C.teal,C.mustard,C.coral,C.coral];
+  hs.forEach((h,i)=>{const g=eb(P(t,34.3+i*.35,34.75+i*.35));if(g<=0)return;const hh=h*g;
+    o+=G(T(540-250+i*125,1120-2,1),`<rect x="-45" y="${-hh}" width="90" height="${hh}" rx="8" fill="${cols[i]}"/>`,'cutS')});
+  if(t>36.0){const ap=P(t,36.0,36.8);o+=draw('M250,1000 C380,980 470,900 560,860 C650,820 720,700 790,610',ap,C.navy,10,800);if(ap>0.97)o+=`<path d="M745,610 L795,602 L790,655" stroke="${C.navy}" stroke-width="10" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`}
+  if(t>36.9)o+=qmark(870,560,pop(t,36.9,.4)*0.85,14+Math.sin(t*5)*5,C.mustard);
+  if(t>37.1)o+=qmark(200,640,pop(t,37.1,.4)*0.55,-14+Math.sin(t*4)*5,C.teal);
+  o+=kw('FOR YOUR BUSINESS?',t,33.7,{size:56,fill:C.teal,tc:C.paper,depth:4});
+  return o;
+}
+function sCTA(t,lt){
+  let o=scrap(540,900,960,1000,C.tealL,-2,14);
+  const b=pop(t,38.2,.45);
+  const letters='GROWTH'.split('');
+  let lt2='';letters.forEach((L,i)=>{const q=pop(t,38.45+i*.09,.3);if(q<=0)return;const col=[C.coral,C.mustard,C.teal,C.coral,C.mustard,C.teal][i];
+    lt2+=G(T(-250+i*100,-10+(1-q)*-60,q,(hash(i)-.5)*14),`<g filter="url(#cutS)"><rect x="-44" y="-52" width="88" height="104" rx="10" fill="${col}"/></g>${txt(L,0,28,74,C.paper,{depth:3,dcol:'rgba(31,42,68,.6)'})}`)});
+  if(b>0)o+=G(T(540,820,b,-2),`<g filter="url(#cutL)"><rect x="-400" y="-170" width="800" height="340" rx="70" fill="${C.coral}"/><path d="M-220,160 L-300,280 L-110,160Z" fill="${C.coral}"/></g><rect x="-350" y="-110" width="700" height="200" rx="34" fill="${C.paper}"/>${lt2}`);
+  // send click
+  if(t>39.1){const c=pop(t,39.1,.3);const press=t>39.35&&t<39.5?0.88:1;o+=G(T(880,1040,c*press),`<g filter="url(#cut)"><circle r="62" fill="${C.navy}"/></g><path d="M-26,-24 L32,0 L-26,24 L-14,0Z" fill="${C.mustard}"/>`);}
+  // template sheet slides up at 39.75
+  const tp=P(t,39.7,40.2);
+  if(tp>0)o+=G(T(560,lerp(1300,1150,eb(tp)),0.6+0.4*eb(tp),6),`<g filter="url(#cutL)"><path d="M-160,-200 L110,-200 L160,-150 L160,200 L-160,200Z" fill="${C.paper}"/></g><path d="M110,-200 L110,-150 L160,-150Z" fill="${C.cream2}"/>${txt('TEMPLATE',0,-120,38,C.teal)}<rect x="-110" y="-80" width="220" height="14" rx="7" fill="${C.grey}"/><rect x="-110" y="-45" width="180" height="14" rx="7" fill="${C.grey}"/><rect x="-110" y="-10" width="200" height="14" rx="7" fill="${C.grey}"/><rect x="-110" y="40" width="100" height="100" rx="8" fill="${C.mustard}"/><rect x="10" y="40" width="100" height="100" rx="8" fill="${C.coral}"/>`);
+  if(tp>0.6)[[300,1100],[820,1230]].forEach(([x,y],i)=>o+=sparkle(x,y,pop(t,40.0+i*.1,.3)*0.7,i?C.mustard:C.coral,t*30));
+  o+=kw("COMMENT",t,38.25,{size:72,fill:C.navy,tc:C.mustard});
+  return o;
+}
+function sBrand(t,lt){
+  let o=`<rect x="-50" y="-50" width="1180" height="2020" fill="${C.navy}"/>`;
+  o+=scrap(540,960,900,1180,C.cream,-2,15)+scrap(540,960,820,1100,C.paper,1.5,16);
+  const name='JYO.ANALYTICS';const tw=64,gap=4;const total=name.length*(tw+gap)-gap;
+  name.split('').forEach((L,i)=>{const q=pop(t,41.0+i*.05,.35);if(q<=0)return;const col=L==='.'?C.navy:[C.coral,C.mustard,C.teal][i%3];
+    const x=540-total/2+tw/2+i*(tw+gap);const y=760+Math.sin(t*3+i*.6)*4;
+    o+=G(T(x,y+(1-q)*-120,q,(hash(i+40)-.5)*10),`<g filter="url(#cutS)"><rect x="${-tw/2}" y="-50" width="${tw}" height="100" rx="9" fill="${col}"/></g>${txt(L,0,26,64,C.paper,{depth:3,dcol:'rgba(31,42,68,.55)'})}`)});
+  const s2=pop(t,41.7,.45);
+  if(s2>0)o+=G(T(540,900,s2),txt('Practical Digital',0,0,58,C.navy)+txt('Marketing Tips',0,74,58,C.navy)+`<path d="M-250,105 C-80,95 80,112 250,100" stroke="${C.coral}" stroke-width="9" fill="none" stroke-linecap="round"/>`);
+  const s3=pop(t,42.2,.45);
+  if(s3>0)o+=G(T(540,1120,s3,-2),txt('Follow for More!',0,0,62,C.teal,{depth:4,dcol:C.navy}));
+  const s4=pop(t,42.5,.45);
+  if(s4>0){const clicked=t>43.35;const press=t>43.2&&t<43.4?0.9:1;
+    o+=G(T(540,1290,s4*press),`<g filter="url(#cutL)"><rect x="-210" y="-62" width="420" height="124" rx="62" fill="${clicked?C.teal:C.coral}"/></g>${txt(clicked?'Following ✓':'+ Follow',0,20,56,C.paper,{depth:3,dcol:clicked?C.tealD:C.coralD})}`);
+    // cursor hand
+    const cm=eio(P(t,42.7,43.2));if(t>42.7){const cx=lerp(860,600,cm),cy=lerp(1560,1320,cm);
+      o+=G(T(cx,cy,1,-10),`<g filter="url(#cutS)"><path d="M0,0 L0,90 L22,70 L38,108 L56,100 L40,62 L70,62Z" fill="${C.paper}" stroke="${C.navy}" stroke-width="7" stroke-linejoin="round"/></g>`)}
+    if(clicked)[[300,1240],[790,1350],[820,1200]].forEach(([x,y],i)=>o+=sparkle(x,y,pop(t,43.35+i*.08,.3)*0.6,[C.mustard,C.coral,C.teal][i],t*40));
+  }
+  return o;
+}
+const SCENES=[
+ {s:0,e:3.18,f:sHook},
+ {s:3.18,e:5.25,f:sDoubt,tr:'up'},
+ {s:5.25,e:9.45,f:sMyth,tr:'diag'},
+ {s:9.45,e:12.22,f:sTarget,tr:'up'},
+ {s:12.22,e:14.58,f:sContent,tr:'diag2'},
+ {s:14.58,e:16.93,f:sSEO,tr:'up'},
+ {s:16.93,e:19.88,f:sAds,tr:'side'},
+ {s:19.88,e:22.66,f:sConv,tr:'up'},
+ {s:22.66,e:25.55,f:sStrat,tr:'diag'},
+ {s:25.55,e:30.05,f:sReal,tr:'up'},
+ {s:30.05,e:33.55,f:sApply,tr:'diag2'},
+ {s:33.55,e:38.2,f:sGrow,tr:'up'},
+ {s:38.2,e:40.95,f:sCTA,tr:'side'},
+ {s:40.95,e:99,f:sBrand,tr:'up'},
+];
+const ANG={up:0,diag:-8,diag2:9,side:-90};
+const SUBS=[
+ [0.10,1.08,'అక్కా…'],
+ [1.08,3.18,'Digital Marketing నేర్చుకుంటే<br>నిజంగానే నా Business కి Sales వస్తాయా?'],
+ [3.20,5.10,'చాలామందికి ఇదే doubt ఉంటుంది!'],
+ [5.40,6.48,'Digital Marketing అంటే'],
+ [6.48,8.25,'కేవలం Instagram Posts పెట్టడం,'],
+ [8.38,9.40,'Reels చేయడం కాదు.'],
+ [9.52,12.10,'మీ Business కి సరైన<br>customers ని గుర్తించడం,'],
+ [12.32,14.45,'వాళ్లకు నచ్చే<br>Content create చేయడం,'],
+ [14.68,16.85,'SEO ద్వారా<br>visibility పెంచడం,'],
+ [17.04,19.80,'Ads ద్వారా potential customers ని<br>reach అవ్వడం,'],
+ [20.02,22.58,'వచ్చిన enquiries ని<br>customers గా convert చేయడం.'],
+ [22.80,25.45,'ఇవన్నీ ఒక proper strategy తో<br>చేయాలి.'],
+ [25.66,26.62,'కానీ గుర్తుంచుకోండి…'],
+ [26.64,28.84,'Digital Marketing<br>నేర్చుకున్నంత మాత్రాన'],
+ [28.86,30.00,'Sales guarantee కాదు.'],
+ [30.14,31.26,'దాన్ని మీ Business కి'],
+ [31.26,33.45,'ఎలా apply చేస్తున్నారన్నదే<br>ముఖ్యం!'],
+ [33.64,35.70,'మీ Business కి Digital Marketing<br>ఎలా ఉపయోగపడుతుందో'],
+ [35.70,38.15,'తెలుసుకోవాలనుకుంటున్నారా?'],
+ [38.30,39.55,'Comment చేయండి ‘GROWTH’.'],
+];
+const KEYS=['Digital Marketing','Instagram Posts','potential customers','customers','Business','Sales','doubt','Reels','Content','SEO','visibility','Ads','enquiries','convert','strategy','guarantee','apply','Comment','‘GROWTH’'];
+function markKeys(s){
+  const parts=s.split(/(<br>)/);
+  return parts.map(p=>{if(p==='<br>')return p;let out=p;const ph=[];
+    KEYS.forEach((k,ki)=>{out=out.split(k).join(`\u0001${ki}\u0002`)});
+    return out.replace(/\u0001(\d+)\u0002/g,(m,i)=>{const k=KEYS[+i];const cls=(['SEO','Ads','Content','‘GROWTH’','strategy','convert'].includes(k))?'k2':'k';return `<span class="${cls}">${k}</span>`});}).join('');
+}
+let lastSub=-1;
+function render(t){
+  const f=Math.round(t*30);ENVV=(window.ENV&&window.ENV[f])||0;
+  const ts=Math.floor(t*15)/15; // stop-motion stepping for objects
+  // scene + transitions
+  let i=SCENES.findIndex(s=>t>=s.s&&t<s.e);if(i<0)i=SCENES.length-1;
+  const D=0.42;
+  let body='';let defs='';
+  const sc=SCENES[i];
+  // camera: gentle zoom per scene
+  const cam=(k,tt)=>{const S=SCENES[k];const u=cl((tt-S.s)/Math.max(.5,(Math.min(S.e,45)-S.s)));let z=1+0.035*u;
+    let sh='';if(k===9&&tt>28.9&&tt<29.3){const a=(1-(tt-28.9)/0.4)*14;sh=` translate(${(Math.sin(tt*90)*a).toFixed(1)} ${(Math.cos(tt*70)*a).toFixed(1)})`}
+    return `translate(540 900) scale(${z.toFixed(4)}) translate(-540 -900)${sh}`};
+  const drawScene=(k,tt)=>`<g transform="${cam(k,tt)}">${SCENES[k].f(tt,tt-SCENES[k].s)}</g>`;
+  // transition into scene i (from i-1) during [s, s+D]
+  if(i>0&&t<sc.s+D&&sc.tr){
+    const u=eio((t-sc.s)/D);const ang=ANG[sc.tr];
+    const edgeY=lerp(2350,-450,u);
+    const tc=tornEdgeClip('tc',edgeY,ang,i*13);
+    defs+=tc.clip;
+    body+=drawScene(i-1,ts);
+    body+=`<g clip-path="url(#tc)"><rect x="-200" y="-200" width="1480" height="2320" fill="${C.cream}"/>${drawScene(i,ts)}</g>`+tc.edge;
+  }else body+=drawScene(i,ts);
+  document.getElementById('svg').innerHTML=`<defs>
+  <filter id="cut" x="-25%" y="-25%" width="150%" height="150%"><feTurbulence type="fractalNoise" baseFrequency="0.045" numOctaves="2" seed="4" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="5" xChannelSelector="R" yChannelSelector="G" result="d"/><feDropShadow in="d" dx="2" dy="7" stdDeviation="5" flood-color="#3A2410" flood-opacity=".30"/></filter>
+  <filter id="cutS" x="-25%" y="-25%" width="150%" height="150%"><feTurbulence type="fractalNoise" baseFrequency="0.06" numOctaves="2" seed="9" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="3.5" xChannelSelector="R" yChannelSelector="G" result="d"/><feDropShadow in="d" dx="1" dy="4" stdDeviation="3" flood-color="#3A2410" flood-opacity=".30"/></filter>
+  <filter id="cutL" x="-25%" y="-25%" width="150%" height="150%"><feTurbulence type="fractalNoise" baseFrequency="0.03" numOctaves="2" seed="2" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="7" xChannelSelector="R" yChannelSelector="G" result="d"/><feDropShadow in="d" dx="3" dy="13" stdDeviation="10" flood-color="#3A2410" flood-opacity=".32"/></filter>
+  ${defs}</defs><rect width="1080" height="1920" fill="${C.cream}"/>${body}`;
+  // subtitles
+  const si=SUBS.findIndex(s=>t>=s[0]&&t<s[1]);
+  const el=document.getElementById('sub');
+  if(si!==lastSub){el.innerHTML=si>=0?`<div class="sb">${markKeys(SUBS[si][2])}</div>`:'';lastSub=si}
+  if(si>=0){const q=eb(P(t,SUBS[si][0],SUBS[si][0]+0.18));const b=el.firstChild;b.style.transform=`scale(${(0.86+0.14*q).toFixed(3)}) rotate(${(-1+((si%3)-1)*0.8).toFixed(2)}deg)`;b.style.opacity=cl(q*2).toFixed(2)}
+}
+window.render=render;
+</script></body></html>
