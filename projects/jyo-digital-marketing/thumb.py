@@ -31,7 +31,7 @@ for j in range(26):
     canvas.alpha_composite(piece, (r.randint(20, W - 60), r.randint(200, H - 300)))
 
 # the speaker as a paper sticker: white outline + soft shadow, moved down to make room for the title
-DY = 270
+DY = 360
 mk = (np.clip((m - 0.35) / 0.3, 0, 1) * 255).astype(np.uint8)
 person = Image.fromarray((np.clip(img, 0, 1) * 255).astype(np.uint8)).convert('RGBA'); person.putalpha(Image.fromarray(mk))
 outline = Image.fromarray(cv2.dilate(mk, np.ones((23, 23), np.uint8)))
@@ -46,15 +46,17 @@ def put(im, cx, cy, rot=0.0, scale=1.0):
     canvas.alpha_composite(im, (int(cx - im.width / 2), int(cy - im.height / 2)))
 
 # title
-put(paper_text('Digital Marketing నేర్చుకుంటే', 70, PAPER, INK, back=PINK, seed=3), W / 2, 330, rot=2)
-put(paper_text('SALES వస్తాయా?', 118, YEL, INK, back=INK, seed=8), W / 2 + 10, 505, rot=-3)
+# the hook line, exactly as in the reel
+put(paper_text('అక్కా… Digital Marketing నేర్చుకుంటే', 60, PAPER, INK, back=PINK, seed=3), W / 2, 318, rot=2)
+put(paper_text('నిజంగానే నా Business కి', 62, MINT, INK, seed=5), W / 2 - 20, 436, rot=-1.5)
+put(paper_text('SALES వస్తాయా?', 118, YEL, INK, back=INK, seed=8), W / 2 + 10, 588, rot=-3)
 
 # question marks + little props around the head
 fx_, fy_, fw_ = face[0], face[1] + DY, face[2]
 edge = lambda x: min(max(x, 115), W - 115)
-for i, (dx, dy, col, sz, rot) in enumerate([(-1.45, -0.35, MINT, 130, 12), (1.45, -0.2, SKY, 150, -12), (1.5, 0.75, PINK, 100, 8)]):
+for i, (dx, dy, col, sz, rot) in enumerate([(-1.45, -0.35, MINT, 130, 12), (1.45, -0.2, SKY, 150, -12), (1.5, 0.6, PINK, 100, 8)]):
     put(paper(text_line('?', sz, fill=INK, latin='bold'), col, None, 20 + i, (24, 8), 4), edge(fx_ + dx * fw_), fy_ + dy * fw_, rot=rot)
-put(paper(emoji('🤔', 110), PAPER, YEL, 31, (14, 12), 4), edge(fx_ - 1.5 * fw_), fy_ + 0.8 * fw_, rot=-9)
+put(paper(emoji('🤔', 110), PAPER, YEL, 31, (14, 12), 4), edge(fx_ - 1.5 * fw_), fy_ + 0.45 * fw_, rot=-9)
 
 # hook on the chest + handle
 put(reel._learning_ne_sales(), W / 2, 1480, rot=-2, scale=0.82)

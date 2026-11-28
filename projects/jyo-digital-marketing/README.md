@@ -37,4 +37,4 @@ bash mix.sh IN.mp4 video.mp4 music.wav sfx.wav output/Jyo_DigitalMarketing_Reel_
 `reel.py` reuses the skill's face tracking, segmentation and compositing from `scripts/fx.py`.
 
 ## Cover / thumbnail
-`output/Jyo_Reel_Cover_1080x1920.jpg`: the frame at 9.6 s as a paper-sticker cut-out with the hook title. Title, face and handle sit in the centre 1080x1440, so the profile-grid crop keeps them. Rebuild: `../../.venv/bin/python thumb.py IN.mp4 9.6 output/Jyo_Reel_Cover_1080x1920.jpg`
+`output/Jyo_Reel_Cover_1080x1920.jpg`: the frame at 9.6 s as a paper-sticker cut-out with the full hook line (అక్కా… Digital Marketing నేర్చుకుంటే నిజంగానే నా Business కి SALES వస్తాయా?). Title, face and handle sit in the centre 1080x1440, so the profile-grid crop keeps them. Rebuild: `../../.venv/bin/python thumb.py IN.mp4 9.6 output/Jyo_Reel_Cover_1080x1920.jpg`
