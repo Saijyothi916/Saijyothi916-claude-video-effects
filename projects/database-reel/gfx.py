@@ -404,7 +404,7 @@ def behind_words():
 
 def watermark():
     f = font('mont', 30)
-    a, b = 'Jyo', '.analytics'
+    a, b = 'jyo', '.analyst0.1'
     w = int(tlen(a + b, f)) + 40
     im = canvas(w, 60); d = ImageDraw.Draw(im)
     for dx, dy in ((2, 2),):
@@ -433,7 +433,7 @@ def endcard():
     bg.convert('RGB').save(os.path.join(OUT, 'end_bg.png'))
     # logo: badge + wordmark
     f = font('mont', 112)
-    a, b = 'Jyo', '.analytics'
+    a, b = 'jyo', '.analyst0.1'
     tw = tlen(a + b, f)
     bs = 190
     logo = canvas(int(max(tw, bs)) + 40, bs + 200); dl = ImageDraw.Draw(logo)

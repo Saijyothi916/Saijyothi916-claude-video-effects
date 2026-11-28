@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build the 'What is a Database?' Instagram reel for Jyo.analytics.
+"""Build the 'What is a Database?' Instagram reel for jyo.analyst0.1.
 
 FFmpeg does all cutting, grading, audio processing, synthesis of music/SFX, animation, compositing,
 captions (libass, complex Telugu shaping) and encoding. Python only orchestrates FFmpeg, draws the static
@@ -23,7 +23,7 @@ GFX = os.path.join(WORK, 'gfx'); AUD = os.path.join(WORK, 'audio')
 for d in (WORK, OUT, CHECKS, AUD):
     os.makedirs(d, exist_ok=True)
 SRC = os.path.join(HERE, SOURCE)
-FINAL = os.path.join(OUT, 'Jyo_analytics_Database_Reel.mp4')
+FINAL = os.path.join(OUT, 'jyo_analyst0.1_Database_Reel.mp4')
 
 # ---------------------------------------------------------------- timeline
 SEGF = [(round(a * FPS), round(b * FPS)) for a, b in SEGMENTS]
@@ -204,7 +204,7 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
     # plain SRT too (for Instagram's own caption upload / accessibility)
     def srt(x):
         ms = int(round(x * 1000)); return f'{ms // 3600000:02d}:{ms // 60000 % 60:02d}:{ms // 1000 % 60:02d},{ms % 1000:03d}'
-    with open(os.path.join(OUT, 'Jyo_analytics_Database_Reel_captions.srt'), 'w', encoding='utf-8') as f:
+    with open(os.path.join(OUT, 'jyo_analyst0.1_Database_Reel_captions.srt'), 'w', encoding='utf-8') as f:
         for k, (s, e, t) in enumerate(caps, 1):
             f.write(f"{k}\n{srt(s)} --> {srt(e)}\n{t.replace('*', '')}\n\n")
     print('captions.ass written')

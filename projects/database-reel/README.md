@@ -1,7 +1,7 @@
-# Jyo.analytics – "What is a Database?" Instagram Reel
+# jyo.analyst0.1 – "What is a Database?" Instagram Reel
 
-Final: `output/Jyo_analytics_Database_Reel.mp4` (H.264 High, 1080×1920, 30 fps, AAC 48 kHz, 38.9 s, -14.8 LUFS)
-Captions (SRT, from the script): `output/Jyo_analytics_Database_Reel_captions.srt`
+Final: `output/jyo_analyst0.1_Database_Reel.mp4` (H.264 High, 1080×1920, 30 fps, AAC 48 kHz, 38.9 s, -14.8 LUFS)
+Captions (SRT, from the script): `output/jyo_analyst0.1_Database_Reel_captions.srt`
 Original recording (untouched): `source/VID_20261127_163825_301.mp4`
 
 Rebuild: `python gfx.py && python build.py all` (repo `.venv`, ffmpeg 6.1 with libass).

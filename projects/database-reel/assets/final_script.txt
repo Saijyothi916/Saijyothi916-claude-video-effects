@@ -1,0 +1,13 @@
+మన ఇంట్లో ఒక cupboard ఉందనుకోండి. అందులో clothes, books, documents అన్నీ separate గా arrange చేసుకుంటాం కదా?
+
+అలాగే, మన data ని కూడా ఒక organised place లో store చేసుకోవచ్చు. దాన్నే Database అంటారు.
+
+ఒక school example తీసుకుందాం.
+
+ఒక school లో hundreds of students ఉంటారు. వాళ్ల names, roll numbers, marks, attendance details అన్నీ ఒక దగ్గర organised గా store చేస్తారు.
+
+అప్పుడు అవసరమైన information ని easy గా find చేయొచ్చు.
+
+అంటే simple గా చెప్పాలంటే, data ని store చేసి, organise చేసి, అవసరమైనప్పుడు retrieve చేసుకోవడానికి ఉపయోగించే place నే Database అంటాం!
+
+Next episode లో Database లో ఉండే Table అంటే ఏంటో చూద్దాం!

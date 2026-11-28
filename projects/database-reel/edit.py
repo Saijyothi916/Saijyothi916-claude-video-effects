@@ -1,4 +1,4 @@
-"""Edit decisions for the 'What is a Database?' reel (Jyo.analytics).
+"""Edit decisions for the 'What is a Database?' reel (jyo.analyst0.1).
 
 All times are SOURCE seconds in source/VID_20261127_163825_301.mp4.
 Caption text comes ONLY from SCRIPT below (the creator's supplied script). Captions are the script
