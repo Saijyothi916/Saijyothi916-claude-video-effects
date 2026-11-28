@@ -14,6 +14,34 @@ html,body{margin:0;padding:0;background:#F6EBD8;overflow:hidden}
 .sb{font-family:'Anek Telugu';font-weight:800;font-size:54px;line-height:1.28;color:#1F2A44;text-align:center;background:#FFFBF2;padding:16px 34px 12px;border-radius:10px;box-shadow:0 7px 0 rgba(31,42,68,.9),0 14px 22px rgba(70,40,10,.28);transform-origin:50% 100%}
 .sb .k{color:#E2553A}
 .sb .k2{color:#1F8F8B}
+@font-face{font-family:'Roboto';font-weight:400;src:url(roboto-latin-400-normal.woff2) format('woff2');}
+@font-face{font-family:'Roboto';font-weight:500;src:url(roboto-latin-500-normal.woff2) format('woff2');}
+.waroot{position:relative;width:1080px;height:1920px;font-family:'Roboto','Noto Color Emoji',sans-serif;overflow:hidden;background:#0d1b2a}
+.wa-home{position:absolute;inset:0;background:linear-gradient(160deg,#1b263b 0%,#415a77 45%,#c9a66b 100%);}
+.wa-home .clk{position:absolute;top:330px;width:100%;text-align:center;color:#fff;font-size:190px;font-weight:400;letter-spacing:-4px}
+.wa-home .dt{position:absolute;top:290px;width:100%;text-align:center;color:#fff;font-size:42px;font-weight:500}
+.wa-ban{position:absolute;left:32px;width:1016px;height:170px;background:rgba(248,248,248,.97);border-radius:44px;box-shadow:0 14px 40px rgba(0,0,0,.35);display:flex;align-items:center;padding:0 34px;box-sizing:border-box;gap:28px}
+.wa-ban .bt{flex:1}.wa-ban .bn{font-size:40px;font-weight:500;color:#111;display:flex;justify-content:space-between}.wa-ban .bn span{font-size:32px;color:#777;font-weight:400}.wa-ban .bm{font-size:38px;color:#333;margin-top:6px}
+.wa-tap{position:absolute;width:100px;height:100px;border-radius:50%;background:rgba(255,255,255,.5);border:4px solid rgba(255,255,255,.8)}
+.wa{position:absolute;inset:0;overflow:hidden;transform-origin:540px 960px;background:#EFEAE2}
+.wz{position:absolute;inset:0}
+.wall{position:absolute;inset:0;background-color:#EFEAE2;background-size:240px 240px}
+.sbar{position:absolute;left:0;top:0;width:1080px;height:70px;background:#00735F;color:#fff;font-size:38px;display:flex;justify-content:space-between;align-items:center;padding:0 40px;box-sizing:border-box}
+.sbar span{display:flex;gap:14px;align-items:center}
+.hdr{position:absolute;left:0;top:70px;width:1080px;height:160px;background:#008069;display:flex;align-items:center;padding:0 24px 0 20px;box-sizing:border-box;gap:14px;box-shadow:0 2px 6px rgba(0,0,0,.18)}
+.hdr .nm{flex:1;color:#fff;margin-left:8px}.hdr .n1{font-size:46px;font-weight:500}.hdr .n2{font-size:32px;opacity:.9;margin-top:2px}
+.hdr .ic{display:flex;gap:40px;align-items:center}
+.list{position:absolute;left:0;top:480px;width:1080px;height:2000px}
+.chip{position:absolute;left:50%;transform:translateX(-50%);background:#fff;color:#54656F;font-size:34px;font-weight:500;padding:10px 26px;border-radius:14px;box-shadow:0 1px 1px rgba(11,20,26,.13)}
+.bub{position:absolute;left:36px;max-width:940px;background:#fff;border-radius:24px;padding:18px 26px 12px 30px;box-shadow:0 2px 1px rgba(11,20,26,.13);transform-origin:0 50%;font-size:56px;color:#111B21;line-height:1.26}
+.bub.first{border-top-left-radius:0}
+.bub.first:before{content:'';position:absolute;left:-18px;top:0;border-top:0 solid transparent;border-right:20px solid #fff;border-bottom:22px solid transparent}
+.bub .tm{float:right;font-size:31px;color:#667781;margin:22px 0 0 26px}
+.inb{position:absolute;left:0;top:1765px;width:1080px;height:140px;display:flex;align-items:center;gap:14px;padding:0 20px;box-sizing:border-box}
+.inb .pill{flex:1;height:118px;background:#fff;border-radius:59px;display:flex;align-items:center;gap:20px;padding:0 30px;box-sizing:border-box;box-shadow:0 1px 1px rgba(11,20,26,.13)}
+.inb .pill span{flex:1;font-size:44px;color:#8696A0}
+.inb .micb{width:118px;height:118px;border-radius:50%;background:#00A884;display:flex;align-items:center;justify-content:center}
+.fing{position:absolute;width:96px;height:96px;margin:-48px;border-radius:50%;background:rgba(255,255,255,.55);border:5px solid rgba(120,120,120,.55);box-shadow:0 4px 18px rgba(0,0,0,.25);opacity:0}
 </style>
 <script src="env.js"></script>
 </head><body>
@@ -148,16 +176,70 @@ function puzzle(x,y,s,col,label,knobs,r=0,lsize=40){
   return G(T(x,y,s,r),`<g filter="url(#cut)"><rect x="-120" y="-120" width="240" height="240" rx="6" fill="${col}"/>${kk}</g>${txt(label,0,lsize*0.36,lsize,C.paper,{depth:3,dcol:'rgba(31,42,68,.55)'})}`);
 }
 // ---------- scenes ----------
+const WA_MSGS=[['Hi akka 👋',0.95],['Naaku oka doubt undhi.',1.25],['Digital Marketing nerchukunte...',1.68],['Na business ki nijanga sales vasthaya?',2.2]];
+const ICON={
+ back:`<svg width="44" height="44" viewBox="0 0 24 24"><path d="M20 11H7.8l5.6-5.6L12 4l-8 8 8 8 1.4-1.4L7.8 13H20z" fill="#fff"/></svg>`,
+ video:`<svg width="54" height="54" viewBox="0 0 24 24"><path d="M17 10.5V7a1 1 0 0 0-1-1H4a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-3.5l4 4v-11z" fill="#fff"/></svg>`,
+ call:`<svg width="46" height="46" viewBox="0 0 24 24"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.6 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1 11.4 11.4 0 0 0 .6 3.6 1 1 0 0 1-.25 1z" fill="#fff"/></svg>`,
+ dots:`<svg width="46" height="46" viewBox="0 0 24 24"><circle cx="12" cy="5" r="2" fill="#fff"/><circle cx="12" cy="12" r="2" fill="#fff"/><circle cx="12" cy="19" r="2" fill="#fff"/></svg>`,
+ sig:`<svg width="40" height="30" viewBox="0 0 20 15"><rect x="0" y="10" width="3" height="5" fill="#fff"/><rect x="5" y="7" width="3" height="8" fill="#fff"/><rect x="10" y="4" width="3" height="11" fill="#fff"/><rect x="15" y="0" width="3" height="15" fill="#fff"/></svg>`,
+ wifi:`<svg width="38" height="30" viewBox="0 0 24 18"><path d="M12 18l4-5a6 6 0 0 0-8 0zM2 7a15 15 0 0 1 20 0l-2.4 3a11 11 0 0 0-15.2 0zM6.3 10.8a9 9 0 0 1 11.4 0" fill="#fff"/></svg>`,
+ bat:`<svg width="50" height="28" viewBox="0 0 26 14"><rect x="0.5" y="0.5" width="22" height="13" rx="3" fill="none" stroke="#fff"/><rect x="2.5" y="2.5" width="15" height="9" rx="1.5" fill="#fff"/><rect x="23.5" y="4.5" width="2" height="5" rx="1" fill="#fff"/></svg>`,
+ smile:`<svg width="50" height="50" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5" fill="none" stroke="#8696A0" stroke-width="1.8"/><circle cx="9" cy="10" r="1.3" fill="#8696A0"/><circle cx="15" cy="10" r="1.3" fill="#8696A0"/><path d="M8 14.5a4.5 4.5 0 0 0 8 0" stroke="#8696A0" stroke-width="1.8" fill="none" stroke-linecap="round"/></svg>`,
+ clip:`<svg width="46" height="46" viewBox="0 0 24 24"><path d="M16.5 6.5v10a4.5 4.5 0 0 1-9 0V5a3 3 0 0 1 6 0v10.5a1.5 1.5 0 0 1-3 0V6.5" stroke="#8696A0" stroke-width="1.8" fill="none" stroke-linecap="round"/></svg>`,
+ cam:`<svg width="46" height="46" viewBox="0 0 24 24"><path d="M4 7h3l2-2.5h6L17 7h3a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V8a1 1 0 0 1 1-1z" stroke="#8696A0" stroke-width="1.8" fill="none"/><circle cx="12" cy="12.5" r="3.5" stroke="#8696A0" stroke-width="1.8" fill="none"/></svg>`,
+ mic:`<svg width="48" height="48" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3" fill="#fff"/><path d="M6 11a6 6 0 0 0 12 0M12 17v4" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round"/></svg>`,
+ person:`<svg width="96" height="96" viewBox="0 0 24 24"><circle cx="12" cy="12" r="12" fill="#DFE5E7"/><circle cx="12" cy="9.5" r="4" fill="#fff"/><path d="M4.5 20a8.5 8.5 0 0 1 15 0" fill="#fff"/></svg>`,
+ appi:`<svg width="92" height="92" viewBox="0 0 24 24"><rect width="24" height="24" rx="6" fill="#25D366"/><path d="M12 5.2a6.6 6.6 0 0 0-5.7 9.9l-.9 3.4 3.5-.9A6.6 6.6 0 1 0 12 5.2z" fill="#fff"/><circle cx="9.3" cy="11.8" r="0.9" fill="#25D366"/><circle cx="12" cy="11.8" r="0.9" fill="#25D366"/><circle cx="14.7" cy="11.8" r="0.9" fill="#25D366"/></svg>`,
+};
+const WALL="url(\"data:image/svg+xml;utf8,"+encodeURIComponent(`<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><g fill='none' stroke='#cbbfae' stroke-width='2' opacity='.55'><circle cx='30' cy='30' r='12'/><path d='M120 20 l10 18 l-20 0z'/><path d='M60 110 q10 -16 20 0 q10 16 20 0'/><rect x='130' y='110' width='22' height='16' rx='4'/><path d='M20 150 l8 -8 l8 8 l-8 8z'/><circle cx='95' cy='60' r='5'/><path d='M150 70 c0 -8 12 -8 12 0 c0 6 -6 10 -6 10 s-6 -4 -6 -10z'/></g></svg>`)+"\")";
 function sHook(t,lt){
-  const s=pop(t,0.05,.6);
-  let o=scrap(540,880,900,980,C.tealL,-3,1)+scrap(560,860,780,860,C.mustard,2,2);
-  o+=woman(320,1120-(1-s)*500,0.95,t,{talk:true,pose:'ask'});
-  const b=pop(t,1.1,.45);
-  if(b>0)o+=bubble(700,560,560,300,txt('DIGITAL',0,-45,62,C.navy)+txt('MARKETING',0,30,62,C.teal)+(t>2.0?G(T(0,105,pop(t,2.0,.35)),txt('= SALES ?',0,0,56,C.coral)):''),{s:b,r:3,tail:'bl'});
-  if(t>2.3)o+=qmark(910,820,pop(t,2.3,.4)*0.9,12+Math.sin(t*5)*5);
-  if(t>2.6)o+=qmark(150,560,pop(t,2.6,.4)*0.6,-15+Math.sin(t*4)*6,C.coral);
-  return o;
+  const open=eio(P(t,0.52,0.92));
+  const bIn=eb(P(t,0.04,0.42));
+  const lastT=WA_MSGS[WA_MSGS.length-1][1];
+  const typing=t>0.95&&t<lastT-0.05&&!WA_MSGS.some(m=>t>=m[1]&&t<m[1]+0.2);
+  const hand=`translate(${(Math.sin(t*1.3)*3).toFixed(1)}px,${(Math.cos(t*1.1)*4).toFixed(1)}px) rotate(${(Math.sin(t*0.9)*0.25).toFixed(2)}deg)`;
+  // home / lock screen
+  let h=`<div class="wa-home" style="opacity:${(1-open).toFixed(3)}"><div class="clk">9:41</div><div class="dt">Saturday, 28 November</div></div>`;
+  // notification banner
+  if(t<0.95){const by=lerp(-260,70,bIn);
+    h+=`<div class="wa-ban" style="top:${by.toFixed(1)}px;opacity:${(1-open).toFixed(3)}">${ICON.appi}<div class="bt"><div class="bn">Business Owner <span>now</span></div><div class="bm">Hi akka 👋</div></div></div>`;
+    const tp=P(t,0.42,0.7);if(tp>0&&tp<1)h+=`<div class="wa-tap" style="left:${540-50}px;top:${70+85-50}px;transform:scale(${(0.6+tp*1.2).toFixed(2)});opacity:${(1-tp).toFixed(2)}"></div>`;}
+  // chat screen
+  const sc=lerp(0.18,1,open);const ty=(1-open)*(155-960);
+  const msgs=WA_MSGS.map(([m,t0],i)=>`<div class="bub${i==0?' first':''}" data-t="${t0}"><span class="tx">${m}</span><span class="tm">9:41 am</span></div>`).join('');
+  h+=`<div class="wa" style="transform:translateY(${ty.toFixed(1)}px) scale(${sc.toFixed(4)});border-radius:${((1-open)*90).toFixed(0)}px;opacity:${cl(open*3).toFixed(3)}">
+   <div id="wazoom" class="wz"><div class="wall" style="background-image:${WALL}"></div>
+    <div id="walist" class="list"><div class="chip">TODAY</div>${msgs}</div>
+    <div class="sbar"><b>9:41</b><span>${ICON.sig}${ICON.wifi}${ICON.bat}</span></div>
+    <div class="hdr">${ICON.back}<div class="av">${ICON.person}</div><div class="nm"><div class="n1">Business Owner</div><div class="n2">${typing?'typing…':'online'}</div></div><div class="ic">${ICON.video}${ICON.call}${ICON.dots}</div></div>
+    <div class="inb"><div class="pill">${ICON.smile}<span>Message</span>${ICON.clip}${ICON.cam}</div><div class="micb">${ICON.mic}</div></div>
+    <div id="wafinger" class="fing"></div>
+   </div></div>`;
+  return `<foreignObject x="0" y="0" width="1080" height="1920"><div xmlns="http://www.w3.org/1999/xhtml" class="waroot" style="transform:${hand}">${h}</div></foreignObject>`;
 }
+function layoutChat(t){
+  const list=document.getElementById('walist');if(!list)return;
+  const chip=list.querySelector('.chip');let y=chip.offsetHeight+30;let last=null,lastY=0,lastH=0;
+  list.querySelectorAll('.bub').forEach(b=>{const t0=+b.dataset.t;const a=eo(P(t,t0,t0+0.3));const h=b.offsetHeight;
+    b.style.top=y+'px';b.style.opacity=cl(a*1.6).toFixed(3);b.style.transform=`translateY(${((1-a)*36).toFixed(1)}px) scale(${(0.88+0.12*eb(P(t,t0,t0+0.32))).toFixed(4)})`;
+    if(a>0){last=b;lastY=y;lastH=h}y+=(h+12)*a;});
+  const scroll=-260*eio(P(t,0.95,3.25));
+  list.style.transform=`translateY(${scroll.toFixed(1)}px)`;
+  // finger scroll gesture
+  const f=document.getElementById('wafinger');const fp=P(t,1.0,2.35);
+  if(fp>0&&fp<1){f.style.opacity=(Math.min(1,fp*6,(1-fp)*6)*0.9).toFixed(2);f.style.left='760px';f.style.top=(1330-fp*300).toFixed(1)+'px'}else f.style.opacity=0;
+  // highlight final question
+  const lastB=list.querySelectorAll('.bub')[WA_MSGS.length-1];
+  const hl=P(t,2.5,2.75);
+  if(hl>0){const pulse=0.5+0.5*Math.sin((t-2.5)*9);
+    lastB.style.boxShadow=`0 0 0 ${(7*hl).toFixed(1)}px rgba(242,179,61,${(0.95*hl).toFixed(2)}), 0 0 ${(30+20*pulse).toFixed(0)}px rgba(242,179,61,${(0.7*hl).toFixed(2)}), 0 2px 1px rgba(11,20,26,.13)`;
+    lastB.style.transform=`scale(${(1+0.015*eb(hl)).toFixed(4)})`;
+    const z=1+0.07*eio(P(t,2.5,3.1));const cy=480+lastY+lastH/2+scroll;
+    document.getElementById('wazoom').style.transformOrigin=`540px ${cy.toFixed(0)}px`;
+    document.getElementById('wazoom').style.transform=`scale(${z.toFixed(4)})`;}
+}
+
 function sDoubt(t,lt){
   let o=scrap(540,900,960,900,C.cream2,2,3);
   const cols=[C.coral,C.teal,C.mustard];const xs=[250,540,830];
@@ -426,7 +508,7 @@ function render(t){
   const cam=(k,tt)=>{const S=SCENES[k];const u=cl((tt-S.s)/Math.max(.5,(Math.min(S.e,45)-S.s)));let z=1+0.035*u;
     let sh='';if(k===9&&tt>28.9&&tt<29.3){const a=(1-(tt-28.9)/0.4)*14;sh=` translate(${(Math.sin(tt*90)*a).toFixed(1)} ${(Math.cos(tt*70)*a).toFixed(1)})`}
     return `translate(540 900) scale(${z.toFixed(4)}) translate(-540 -900)${sh}`};
-  const drawScene=(k,tt)=>`<g transform="${cam(k,tt)}">${SCENES[k].f(tt,tt-SCENES[k].s)}</g>`;
+  const drawScene=(k,tt)=>k===0?`<g>${SCENES[0].f(t,t)}</g>`:`<g transform="${cam(k,tt)}">${SCENES[k].f(tt,tt-SCENES[k].s)}</g>`;
   // transition into scene i (from i-1) during [s, s+D]
   if(i>0&&t<sc.s+D&&sc.tr){
     const u=eio((t-sc.s)/D);const ang=ANG[sc.tr];
@@ -441,6 +523,8 @@ function render(t){
   <filter id="cutS" x="-25%" y="-25%" width="150%" height="150%"><feTurbulence type="fractalNoise" baseFrequency="0.06" numOctaves="2" seed="9" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="3.5" xChannelSelector="R" yChannelSelector="G" result="d"/><feDropShadow in="d" dx="1" dy="4" stdDeviation="3" flood-color="#3A2410" flood-opacity=".30"/></filter>
   <filter id="cutL" x="-25%" y="-25%" width="150%" height="150%"><feTurbulence type="fractalNoise" baseFrequency="0.03" numOctaves="2" seed="2" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="7" xChannelSelector="R" yChannelSelector="G" result="d"/><feDropShadow in="d" dx="3" dy="13" stdDeviation="10" flood-color="#3A2410" flood-opacity=".32"/></filter>
   ${defs}</defs><rect width="1080" height="1920" fill="${C.cream}"/>${body}`;
+  layoutChat(t);
+  {const g=cl((t-SCENES[1].s)/0.42);document.getElementById('grain').style.opacity=(0.55*g).toFixed(3);document.getElementById('vig').style.opacity=g.toFixed(3);}
   // subtitles
   const si=SUBS.findIndex(s=>t>=s[0]&&t<s[1]);
   const el=document.getElementById('sub');
