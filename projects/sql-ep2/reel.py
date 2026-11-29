@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
 """SQL Series Episode 2 (Tables, Columns, Rows): DSLR-look finish + paper-cutout teaching graphics.
 
-usage: reel.py <stabilised_graded.mp4> <voice_and_music.wav> <out.mp4> [--still t1,t2,... --stilldir DIR]
+usage: reel.py <ORIGINAL_video.mp4> <voice_and_music.wav> <out.mp4> [--still t1,t2,... --stilldir DIR]
 
-The input is the speaker's ORIGINAL footage (already stabilised + colour graded with ffmpeg).
-This script only adds: subject-aware background softening (DSLR shallow depth of field),
-a gentle vignette, the educational graphics and the Telugu/English captions. The face is
+The input is the speaker's ORIGINAL uploaded file. Each original frame gets conventional per-pixel
+colour correction + light sharpening (GRADE below); graphics and captions are separate overlays
+composited on top only where they are drawn. The face is
 never replaced or generated; every graphic lives below the chin or beside the head.
 """
 import math, os, subprocess, sys, json
@@ -347,7 +347,6 @@ class Assets:
         self.next2 = tag('PRIMARY KEY', (255, 214, 64), size=72, fname='black', seed=16)
         self.hl = [tag(s, (255, 236, 120), size=42, fname='hand', seed=50 + i) for i, s in enumerate(['Student Name', 'Roll Number', 'Marks'])]
         self.caps = [(a, b, caption_img(s)) for a, b, s in CAPTIONS]
-        self.vign = self._vignette()
 
     def _vignette(self):
         yy, xx = np.mgrid[0:H, 0:W].astype(np.float32)
@@ -527,41 +526,17 @@ def graphics(t, A):
             place(L, im, W / 2, CAP_Y + im.height / 2 + (1 - p) * 18, 0.94 + 0.06 * p, 0, min(1, p * 1.5))
     return L
 
-# ---------------------------------------------------------------- DSLR finish
-class Seg:
-    def __init__(self):
-        import mediapipe as mp
-        from mediapipe.tasks.python import vision
-        from mediapipe.tasks.python.core.base_options import BaseOptions
-        self.mp = mp
-        self.seg = vision.ImageSegmenter.create_from_options(vision.ImageSegmenterOptions(
-            base_options=BaseOptions(model_asset_path=os.path.join(ROOT, 'models', 'selfie_segmenter.tflite')),
-            running_mode=vision.RunningMode.VIDEO, output_confidence_masks=True, output_category_mask=False))
-        self.prev = None
-
-    def __call__(self, rgb, ms):
-        sm = cv2.resize(rgb, (540, 960), interpolation=cv2.INTER_AREA)
-        img = self.mp.Image(image_format=self.mp.ImageFormat.SRGB, data=np.ascontiguousarray(sm))
-        m = self.seg.segment_for_video(img, ms).confidence_masks[-1].numpy_view().astype(np.float32)
-        m = m.reshape(m.shape[0], m.shape[1])
-        if m.shape != (960, 540): m = cv2.resize(m, (540, 960))
-        I = cv2.cvtColor(sm, cv2.COLOR_RGB2GRAY).astype(np.float32) / 255
-        r, eps = 8, 2e-3; box = lambda x: cv2.boxFilter(x, -1, (2 * r + 1, 2 * r + 1))
-        mI, mp_ = box(I), box(m); a = (box(I * m) - mI * mp_) / (box(I * I) - mI * mI + eps); b = mp_ - a * mI
-        m = np.clip(box(a) * I + box(b), 0, 1)
-        m = np.clip((m - 0.5) * 1.5 + 0.5, 0, 1)
-        m = cv2.dilate(m, np.ones((5, 5), np.uint8))           # keep hair edges sharp
-        if self.prev is not None: m = 0.6 * m + 0.4 * self.prev
-        self.prev = m
-        return cv2.resize(m, (W, H), interpolation=cv2.INTER_LINEAR)
-
-def finish(rgb, mask, A):
-    f = rgb.astype(np.float32)
-    bg = cv2.GaussianBlur(f, (0, 0), 4.2)                      # gentle lens blur: location stays recognisable
-    m = mask[..., None]
-    out = f * m + bg * (1 - m)
-    out *= A.vign
-    return out
+# ---------------------------------------------------------------- conventional correction (per-pixel only)
+# Applied by ffmpeg while decoding the ORIGINAL file: crop 2 px (1922 -> 1920, no scaling), exposure /
+# white-balance / contrast via eq + colorbalance + curves (pure per-pixel colour maps), chroma-only
+# noise reduction (luma untouched, so skin texture stays), and a light luma unsharp mask.
+# No segmentation, no background blur, no temporal filters, no stabilisation resampling, no AI.
+GRADE = ("crop=1080:1920:0:1,"
+         "hqdn3d=0:1.5:0:0,"
+         "eq=contrast=1.05:saturation=1.04,"
+         "colorbalance=bs=0.015:rm=-0.015:gm=-0.008:bm=0.008:rh=-0.025:gh=-0.008,"
+         "curves=all='0/0.012 0.2/0.2 0.5/0.515 0.75/0.762 0.9/0.885 1/0.955',"
+         "unsharp=5:5:0.45:5:5:0")
 
 # ---------------------------------------------------------------- main
 def main():
@@ -573,36 +548,48 @@ def main():
     if '--stilldir' in args:
         i = args.index('--stilldir'); stilldir = args[i + 1]; del args[i:i + 2]
     src, audio, out = args
-    A = Assets(); seg = Seg()
-    dec = subprocess.Popen(['ffmpeg', '-v', 'error', '-i', src, '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-'], stdout=subprocess.PIPE)
+    A = Assets()
+    dec = subprocess.Popen(['ffmpeg', '-v', 'error', '-i', src, '-vf', GRADE, '-fps_mode', 'cfr', '-r', str(FPS), '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-'], stdout=subprocess.PIPE)
     enc = None
     if stills is None:
         enc = subprocess.Popen(['ffmpeg', '-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', f'{W}x{H}', '-r', str(FPS), '-i', '-',
-                                '-i', audio, '-map', '0:v', '-map', '1:a', '-c:v', 'libx264', '-preset', 'slow', '-crf', '16',
+                                '-i', audio, '-map', '0:v', '-map', '1:a', '-c:v', 'libx264', '-preset', 'slow', '-crf', '14', '-tune', 'film',
                                 '-profile:v', 'high', '-pix_fmt', 'yuv420p', '-colorspace', 'bt709', '-color_primaries', 'bt709', '-color_trc', 'bt709',
                                 '-c:a', 'aac', '-b:a', '256k', '-ar', '48000', '-shortest', '-movflags', '+faststart', out], stdin=subprocess.PIPE)
+    last_good = None; held = 0
     n = 0; want = sorted(int(round(s * FPS)) for s in stills) if stills else None
     while True:
         buf = dec.stdout.read(W * H * 3)
         if len(buf) < W * H * 3: break
         t = n / FPS
+        frame = np.frombuffer(buf, np.uint8).reshape(H, W, 3).copy()
+        # The uploaded file is damaged at 26.73-27.93 s: a reference frame is missing from the HEVC
+        # stream, so frames 802-838 decode as grey smears until the next keyframe (27.98 s). Those frames
+        # cannot be recovered without generating new pixels, so (detected by their collapsed contrast) hold the last clean original frame (801)
+        # while the original audio keeps playing.
+        small = cv2.resize(frame, (108, 192), interpolation=cv2.INTER_AREA)
+        if small.std() < 20 and last_good is not None:   # clean frames: std ~50; damaged ones: 1-8
+            frame = last_good.copy(); held += 1
+        else:
+            last_good = frame.copy()
         if want is not None and n not in want:
             if n > want[-1]: break
-            if n % 3: n += 1; continue        # keep the segmenter's temporal smoothing roughly warm
-        rgb = np.frombuffer(buf, np.uint8).reshape(H, W, 3)
-        mask = seg(rgb, int(t * 1000))
-        if want is not None and n not in want: n += 1; continue
-        base = finish(rgb, mask, A)
-        L = graphics(t, A)
-        la = np.asarray(L, np.float32); a = la[..., 3:4] / 255
-        frame = np.clip(base * (1 - a) + la[..., :3] * a, 0, 255).astype(np.uint8)
+            n += 1; continue
+        L = np.asarray(graphics(t, A))
+        a8 = L[..., 3]
+        ys, xs = np.nonzero(a8)
+        if len(ys):   # composite ONLY inside the overlay's box; every other pixel is the original frame
+            y0, y1, x0, x1 = ys.min(), ys.max() + 1, xs.min(), xs.max() + 1
+            a = a8[y0:y1, x0:x1, None].astype(np.float32) / 255
+            reg = frame[y0:y1, x0:x1].astype(np.float32)
+            frame[y0:y1, x0:x1] = np.clip(reg * (1 - a) + L[y0:y1, x0:x1, :3] * a + 0.5, 0, 255).astype(np.uint8)
         if enc: enc.stdin.write(frame.tobytes())
         else: Image.fromarray(frame).save(os.path.join(stilldir, f'still_{t:05.2f}.jpg'), quality=90)
         n += 1
         if n % 60 == 0: print(f'{n} frames', flush=True)
     dec.stdout.close(); dec.wait()
     if enc: enc.stdin.close(); enc.wait()
-    print('done', n)
+    print('done', n, 'held frames (damaged in source):', held)
 
 if __name__ == '__main__':
     main()
