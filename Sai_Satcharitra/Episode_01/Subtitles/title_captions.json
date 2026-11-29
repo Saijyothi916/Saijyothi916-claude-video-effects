@@ -1,0 +1,67 @@
+[
+ {
+  "text": "Some journeys begin with faith...",
+  "gold": [
+   "faith..."
+  ],
+  "start": 1.2,
+  "end": 7.599
+ },
+ {
+  "text": "Shri Sai Baba – The Saint of Shirdi",
+  "gold": [
+   "Shri",
+   "Sai",
+   "Baba"
+  ],
+  "start": 10.4,
+  "end": 15.107
+ },
+ {
+  "text": "The Sacred Journey of Sai Satcharitra",
+  "gold": [
+   "Sai",
+   "Satcharitra"
+  ],
+  "start": 15.357,
+  "end": 28.453,
+  "split_at": 4
+ },
+ {
+  "text": "Shraddha – Faith",
+  "gold": [
+   "Shraddha"
+  ],
+  "start": 32.92,
+  "end": 42.516,
+  "dy": -120
+ },
+ {
+  "text": "Saburi – Patience",
+  "gold": [
+   "Saburi"
+  ],
+  "start": 35.4,
+  "end": 42.516,
+  "dy": 20
+ },
+ {
+  "text": "May Baba bless every home.",
+  "gold": [
+   "Baba",
+   "bless"
+  ],
+  "start": 48.644999999999996,
+  "end": 54.322
+ },
+ {
+  "text": "OM SAI RAM 🙏",
+  "gold": [
+   "OM",
+   "SAI",
+   "RAM"
+  ],
+  "start": 54.722,
+  "end": 60.0
+ }
+]

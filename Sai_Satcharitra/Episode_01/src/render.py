@@ -63,7 +63,7 @@ def prep_shot(sh):
     img = cv2.addWeighted(img, 1.35, blur, -0.35, 0)  # unsharp after upscale
     img = grade(img, sh.get("warmth", 1.0))
     rays = light_rays(img, *sh["rays"]) if sh.get("rays") else None
-    return {"img": img, "rays": rays, **sh}
+    return {**sh, "img": img, "rays": rays}
 
 def camera(sh, t):
     """Return 2x3 affine from source to output for time t within the shot."""
