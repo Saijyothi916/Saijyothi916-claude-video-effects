@@ -1,0 +1,66 @@
+{
+  "episode": 1,
+  "title": "The Beginning of a Divine Journey",
+  "video": {
+    "width": 1080,
+    "height": 1920,
+    "fps": 30,
+    "duration": 60.0
+  },
+  "tts": {
+    "engine": "kokoro-82m-onnx",
+    "model_dir": "/home/user/kokoro",
+    "voice_blend": {
+      "hf_alpha": 0.6,
+      "bf_emma": 0.4
+    },
+    "speed": 0.82,
+    "lead_in": 1.2
+  },
+  "narration": [
+    {
+      "text": "Some journeys begin with a question…",
+      "pause": 0.6
+    },
+    {
+      "text": "and end with a lifetime of faith.",
+      "pause": 0.9
+    },
+    {
+      "text": "In the sacred land of Shirdi, lived a saint whose love knew no boundaries… Shri Sai Baba.",
+      "pause": 1.15
+    },
+    {
+      "text": "Sai Satcharitra is more than a book.",
+      "pause": 0.6
+    },
+    {
+      "text": "It is a beautiful collection of stories about Sai Baba's life, divine grace, teachings, and the experiences of his devotees.",
+      "pause": 1.0
+    },
+    {
+      "text": "Through every story, we discover two timeless lessons: Shraddha, meaning faith…",
+      "pause": 0.7
+    },
+    {
+      "text": "and Saburi, meaning patience.",
+      "pause": 0.8
+    },
+    {
+      "text": "Two simple words that can transform the way we live.",
+      "pause": 1.1
+    },
+    {
+      "text": "Let us begin this beautiful journey together, one chapter at a time.",
+      "pause": 0.75
+    },
+    {
+      "text": "May Sai Baba guide our hearts, bring peace to our minds, and bless our homes.",
+      "pause": 1.0
+    },
+    {
+      "text": "Om Sai Ram.",
+      "pause": 0.0
+    }
+  ]
+}

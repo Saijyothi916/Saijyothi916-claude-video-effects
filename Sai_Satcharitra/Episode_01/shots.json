@@ -1,0 +1,42 @@
+{
+  "baba": "elderly Indian saint with gentle compassionate smile, soft kind eyes, short white beard, white cloth tied over head falling to shoulder, simple white kafni robe",
+  "style": "cinematic photo, warm golden lamp light, film grain",
+  "negative": "text, watermark, logo, cartoon, painting, illustration, 3d render, deformed face, distorted face, extra fingers, bad hands, blurry, halo, glowing aura, modern clothes, plastic skin, tilak, bindi, angry, stern, frowning, turban",
+  "shots": {
+    "s1_shirdi": {
+      "seed": 11,
+      "cfg": 1.6,
+      "prompt": "aerial drone view of a small old Indian village at sunrise, temple domes and spires, banyan trees, morning mist over fields, golden sun rays on horizon, peaceful spiritual atmosphere"
+    },
+    "s2_baba": {
+      "seed": 21,
+      "cfg": 1.8,
+      "prompt": "{BABA}, seated on a stone inside an old village mosque, brass oil lamps glowing nearby, sacred fire in background"
+    },
+    "s3_book": {
+      "seed": 31,
+      "cfg": 1.6,
+      "prompt": "close-up of an ancient handwritten devotional manuscript open on a wooden stand, old yellowed pages, beside a lit brass oil lamp diya, marigold petals, dark temple background, sacred atmosphere"
+    },
+    "s3_lamp": {
+      "seed": 41,
+      "cfg": 1.6,
+      "prompt": "macro close-up of a brass oil lamp diya flame beside the edge of old manuscript pages, warm glow, bokeh, dark background, sacred storytelling"
+    },
+    "s4_devotee": {
+      "seed": 51,
+      "cfg": 1.8,
+      "prompt": "close-up of a middle-aged Indian woman devotee in a saffron saree praying with folded hands and closed eyes, peaceful expression, oil lamp glow on her face, old temple interior"
+    },
+    "s4_devotees": {
+      "seed": 61,
+      "cfg": 1.8,
+      "prompt": "group of Indian devotees, men and women in traditional clothes, sitting on the floor praying with folded hands inside an old village mosque with arches, oil lamps, peaceful faith, soft warm light"
+    },
+    "s5_blessing": {
+      "seed": 71,
+      "cfg": 1.8,
+      "prompt": "{BABA}, seated, raising right hand palm forward in blessing, old mosque interior, oil lamps"
+    }
+  }
+}
