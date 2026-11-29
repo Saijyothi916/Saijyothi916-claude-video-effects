@@ -58,7 +58,7 @@ def title_cues(W):
         {"text": "OM SAI RAM 🙏", "gold": ["OM", "SAI", "RAM"], "start": om["start"] - 0.1, "end": 60.0},
     ]
 
-def subtitle_cues(W, max_chars=34):
+def subtitle_cues(W, max_chars=38):
     """Split each narration line into balanced chunks (no orphan words), preferring punctuation breaks."""
     from itertools import groupby
     cues = []
@@ -128,27 +128,32 @@ def render_line(segments, size, italic=False, weight=500, tracking=0):
             em = _emoji(int(size * 0.95)); pieces.append((x, em, None)); x += em.width; continue
         w = int(f.getlength(txt)) + tracking * len(txt)
         pieces.append((x, txt, gold)); x += w
-    W, H = x + 40, int(size * 1.6)
+    pad = int(size * 0.9)
+    W, H = x + 2 * pad, int(size * 1.6) + 2 * pad
     mask_iv = Image.new("L", (W, H), 0); mask_g = Image.new("L", (W, H), 0)
     emoji_layer = Image.new("RGBA", (W, H), (0, 0, 0, 0))
-    base_y = int(size * 0.18)
+    base_y = int(size * 0.18) + pad
     for px, item, gold in pieces:
         if isinstance(item, Image.Image):
-            emoji_layer.alpha_composite(item, (20 + px, base_y + int(size * 0.12))); continue
+            emoji_layer.alpha_composite(item, (pad + px, base_y + int(size * 0.12))); continue
         d = ImageDraw.Draw(mask_g if gold else mask_iv)
         if tracking:
-            cx = 20 + px
+            cx = pad + px
             for ch in item:
                 d.text((cx, base_y), ch, font=f, fill=255); cx += int(f.getlength(ch)) + tracking
         else:
-            d.text((20 + px, base_y), item, font=f, fill=255)
+            d.text((pad + px, base_y), item, font=f, fill=255)
     full = Image.fromarray(np.maximum(np.array(mask_iv), np.array(mask_g)))
     # soft shadow + faint warm glow for readability
     sh = full.filter(ImageFilter.GaussianBlur(size * 0.10))
-    shadow = Image.new("RGBA", (W, H), (20, 10, 0, 0)); shadow.putalpha(sh.point(lambda v: int(v * 0.85)))
+    shadow = Image.new("RGBA", (W, H), (20, 10, 0, 0)); shadow.putalpha(sh.point(lambda v: int(v * 0.95)))
     glow = full.filter(ImageFilter.GaussianBlur(size * 0.35))
-    glow_l = Image.new("RGBA", (W, H), (255, 190, 90, 0)); glow_l.putalpha(glow.point(lambda v: int(v * 0.22)))
+    glow_l = Image.new("RGBA", (W, H), (255, 190, 90, 0)); glow_l.putalpha(glow.point(lambda v: int(v * 0.12)))
+    # soft localized dark backing for legibility over bright robes / skies
+    back = full.filter(ImageFilter.MaxFilter(9)).filter(ImageFilter.GaussianBlur(size * 0.55))
+    back_l = Image.new("RGBA", (W, H), (25, 12, 2, 0)); back_l.putalpha(back.point(lambda v: min(255, int(v * 1.25))))
     out = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+    out.alpha_composite(back_l)
     out.alpha_composite(glow_l); out.alpha_composite(shadow, (0, int(size * 0.04)))
     out.alpha_composite(shadow)
     iv = Image.new("RGBA", (W, H), IVORY + (0,)); iv.putalpha(mask_iv)
@@ -179,15 +184,17 @@ def render_title(cue, width=1080):
     imgs = []
     for t, sz, it, wt in lines:
         im = render_line(segs_for(t, cue["gold"]), sz, it, wt, tracking=6 if t.isupper() else 0)
-        if im.width > width - 120:
-            im = im.resize((width - 120, int(im.height * (width - 120) / im.width)), Image.LANCZOS)
-        imgs.append(im)
+        pad = int(sz * 0.9); lim = width - 120 + 2 * pad
+        if im.width > lim:
+            k = lim / im.width; im = im.resize((lim, int(im.height * k)), Image.LANCZOS); pad = int(pad * k)
+        imgs.append((im, pad))
     rule_h = 26
-    H = sum(i.height for i in imgs) + rule_h
-    canvas = Image.new("RGBA", (width, H), (0, 0, 0, 0))
-    y = 0
-    for k, im in enumerate(imgs):
-        canvas.alpha_composite(im, ((width - im.width) // 2, y)); y += im.height - 8
+    H = sum(i.height - 2 * p for i, p in imgs) + 2 * imgs[0][1] + 2 * imgs[-1][1] + rule_h
+    canvas = Image.new("RGBA", (max(width, max(i.width for i, _ in imgs)), H), (0, 0, 0, 0))
+    width = canvas.width
+    y = imgs[0][1]
+    for k, (im, p) in enumerate(imgs):
+        canvas.alpha_composite(im, ((width - im.width) // 2, y - p)); y += im.height - 2 * p - 8
         if k == 0 and len(imgs) > 1: y += 4
     # ornament: thin gold rule with a centre diamond
     d = ImageDraw.Draw(canvas); cy = y + 10; cx = width // 2
@@ -201,7 +208,8 @@ def render_title(cue, width=1080):
 def render_sub(cue, width=1080):
     segs = [(w["word"] + " ", re.sub(r"[^a-z']", "", w["word"].lower()) in KEY) for w in cue["words"]]
     segs[-1] = (segs[-1][0].rstrip(), segs[-1][1])
-    im = render_line(segs, 44, italic=False, weight=450)
-    if im.width > width - 140:
-        im = im.resize((width - 140, int(im.height * (width - 140) / im.width)), Image.LANCZOS)
+    im = render_line(segs, 48, italic=False, weight=500)
+    lim = width - 140 + 2 * int(48 * 0.9)
+    if im.width > lim:
+        im = im.resize((lim, int(im.height * lim / im.width)), Image.LANCZOS)
     return im

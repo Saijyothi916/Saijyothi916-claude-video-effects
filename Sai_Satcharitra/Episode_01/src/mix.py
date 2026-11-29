@@ -29,8 +29,8 @@ def main():
     act = (env > 0.02).astype(np.float32)
     act = uniform_filter1d(act, int(0.6 * SR))  # 0.6 s smooth attack/release
     act = np.clip(act * 2.0, 0, 1)
-    duck = 1 - act * (1 - db(-8))           # music dips 8 dB while she speaks
-    levels = {"tanpura": -21, "flute": -17, "bells": -15, "ambience": -27}
+    duck = 1 - act * (1 - db(-7))           # music dips 7 dB while she speaks
+    levels = {"tanpura": -16, "flute": -12, "bells": -11, "ambience": -23}
     bed = sum(st[k] * db(levels[k]) for k in st)
     bed[:, :] *= duck
     t = np.arange(N) / SR
