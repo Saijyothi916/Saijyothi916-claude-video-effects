@@ -10,7 +10,7 @@
   "shots": [
     {
       "id": "s1",
-      "image": "s1_shirdi.png",
+      "image": "s1_shirdi_hr.png",
       "start": 0.0,
       "end": 8.0,
       "cam": {
@@ -34,7 +34,7 @@
     },
     {
       "id": "s2",
-      "image": "s2_baba.png",
+      "image": "s2_baba_hr.png",
       "start": 8.0,
       "end": 20.0,
       "cam": {
@@ -58,7 +58,7 @@
     },
     {
       "id": "s3a",
-      "image": "s3_book.png",
+      "image": "s3_book_hr.png",
       "start": 20.0,
       "end": 26.5,
       "cam": {
@@ -82,7 +82,7 @@
     },
     {
       "id": "s3b",
-      "image": "s3_lamp.png",
+      "image": "s3_lamp_hr.png",
       "start": 26.5,
       "end": 32.0,
       "cam": {
@@ -106,7 +106,7 @@
     },
     {
       "id": "s4a",
-      "image": "s4_devotee.png",
+      "image": "s4_devotee_hr.png",
       "start": 32.0,
       "end": 38.5,
       "cam": {
@@ -130,7 +130,7 @@
     },
     {
       "id": "s4b",
-      "image": "s4_devotees.png",
+      "image": "s4_devotees_hr.png",
       "start": 38.5,
       "end": 45.0,
       "cam": {
@@ -154,7 +154,7 @@
     },
     {
       "id": "s5",
-      "image": "s5_blessing.png",
+      "image": "s5_blessing_hr.png",
       "start": 45.0,
       "end": 60.0,
       "cam": {

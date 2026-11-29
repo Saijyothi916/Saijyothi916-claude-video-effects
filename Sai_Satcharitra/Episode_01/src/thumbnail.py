@@ -11,7 +11,7 @@ TL = json.loads((EP / "timeline.json").read_text())
 
 def main():
     sh = next(s for s in TL["shots"] if s["id"] == TL.get("thumbnail_shot", "s2"))
-    shot = R.prep_shot(dict(sh, start=0, end=1, cam={"from": TL.get("thumbnail_cam", [1.12, 0.5, 0.4]), "to": TL.get("thumbnail_cam", [1.12, 0.5, 0.4])}))
+    shot = R.prep_shot(dict(sh, start=0, end=1, cam={"from": TL.get("thumbnail_cam", [1.1, 0.5, 0.36]), "to": TL.get("thumbnail_cam", [1.1, 0.5, 0.36])}))
     f = R.shot_frame(shot, 0, 0)
     # darken lower area gently for text legibility
     g = np.linspace(0, 1, R.H)[:, None, None]
@@ -24,7 +24,7 @@ def main():
     sub = C.render_line([("The Beginning of a ", False), ("Divine Journey", True)], 56, italic=True, weight=400)
     for im in (series, sub):
         if im.width > 1000: im.thumbnail((1000, 400), Image.LANCZOS)
-    y = 1235
+    y = 1010
     img.alpha_composite(ep, ((1080 - ep.width) // 2, y)); y += ep.height - 10
     img.alpha_composite(series, ((1080 - series.width) // 2, y)); y += series.height - 18
     d = ImageDraw.Draw(img); cx = 540
