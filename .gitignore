@@ -3,3 +3,8 @@ __pycache__/
 *.pyc
 .DS_Store
 scripts/fx_private.py
+# Sai Satcharitra heavy intermediates
+Sai_Satcharitra/*/Music/*.wav
+Sai_Satcharitra/*/Final/mix.wav
+Sai_Satcharitra/*/AI_Images/*_s[0-9]*.png
+Sai_Satcharitra/*/AI_Images/s5_inpaint_*.png

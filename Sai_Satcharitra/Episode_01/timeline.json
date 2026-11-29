@@ -1,0 +1,23 @@
+{
+  "crossfade": 1.0,
+  "fade_in": 1.0,
+  "fade_out": 2.6,
+  "particles": 0.55,
+  "layout": {"title_center_y": 1205, "sub_center_y": 1445},
+  "shots": [
+    {"id": "s1", "image": "s1_shirdi.png", "start": 0.0, "end": 8.0,
+     "cam": {"from": [1.0, 0.5, 0.58], "to": [1.17, 0.5, 0.46]}, "rays": [0.5, 0.3, 0.55], "warmth": 1.1},
+    {"id": "s2", "image": "s2_baba.png", "start": 8.0, "end": 20.0,
+     "cam": {"from": [1.0, 0.5, 0.5], "to": [1.22, 0.5, 0.36]}, "rays": [0.8, 0.35, 0.3], "flicker": 0.015},
+    {"id": "s3a", "image": "s3_book.png", "start": 20.0, "end": 26.5,
+     "cam": {"from": [1.04, 0.5, 0.52], "to": [1.18, 0.5, 0.58]}, "rays": [0.7, 0.4, 0.35], "flicker": 0.02},
+    {"id": "s3b", "image": "s3_lamp.png", "start": 26.5, "end": 32.0,
+     "cam": {"from": [1.14, 0.5, 0.5], "to": [1.02, 0.5, 0.5]}, "rays": [0.5, 0.4, 0.35], "flicker": 0.025},
+    {"id": "s4a", "image": "s4_devotee.png", "start": 32.0, "end": 38.5,
+     "cam": {"from": [1.12, 0.5, 0.42], "to": [1.02, 0.5, 0.45]}, "rays": [0.85, 0.3, 0.25], "flicker": 0.015},
+    {"id": "s4b", "image": "s4_devotees.png", "start": 38.5, "end": 45.0,
+     "cam": {"from": [1.05, 0.42, 0.5], "to": [1.14, 0.58, 0.5]}, "rays": [0.5, 0.25, 0.3], "flicker": 0.015},
+    {"id": "s5", "image": "s5_blessing.png", "start": 45.0, "end": 60.0,
+     "cam": {"from": [1.0, 0.5, 0.5], "to": [1.24, 0.5, 0.36]}, "rays": [0.5, 0.15, 0.4], "flicker": 0.012}
+  ]
+}
