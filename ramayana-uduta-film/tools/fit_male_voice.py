@@ -43,7 +43,13 @@ with tempfile.TemporaryDirectory() as tmp:
         i, target = c["i"], c["end"] - c["start"]
         # room before the next sentence (keep a 0.15 s breath); the caption itself stays up until end + 0.3 s
         room = (cues[k + 1]["start"] if k + 1 < len(cues) else tl["total"]) - c["start"] - 0.15
-        wav = os.path.join(src, f"{i:02d}.wav")
+        # trim the model's leading/trailing silence (up to 0.8 s) so speech starts with its caption
+        x, xsr = sf.read(os.path.join(src, f"{i:02d}.wav"), dtype="float32")
+        loud = np.nonzero(np.abs(x) > 0.09 * np.abs(x).max())[0]
+        pad = int(0.06 * xsr)
+        x = x[max(0, loud[0] - pad):loud[-1] + pad]
+        wav = os.path.join(tmp, f"trim{i:02d}.wav")
+        sf.write(wav, x, xsr)
         raw = length(wav)
         tempo = min(1.12, max(0.85, raw / target))  # natural speed range only
         if raw / tempo > room:

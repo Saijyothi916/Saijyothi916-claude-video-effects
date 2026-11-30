@@ -1,37 +1,55 @@
-# చిన్న ఉడుత… గొప్ప భక్తి — Telugu AI short film
+# చిన్న ఉడుత… గొప్ప భక్తి — Telugu devotional short film
 
-## Status
+**Final film:** `chinna_uduta_goppa_bhakti.mp4`: 2:33, 1920×1080, 30 fps, H.264 + AAC, male Telugu narration,
+burned-in Telugu captions. It's about 228 MB, so it is **not in git** (GitHub's limit is 100 MB per file).
+Rebuild it with the commands below, or use the copy that was delivered in the chat.
 
-| Deliverable | File | State |
-|---|---|---|
-| Telugu voice-over (exact script, female voice) | `audio/voiceover_telugu.wav` / `.mp3` | ✅ done, 2:33 timeline |
-| Narration + music mix | `audio/chinna_uduta_narration_with_music.mp3` | ✅ done |
-| Telugu SRT (synced to the voice) | `audio/chinna_uduta_telugu.srt` | ✅ done |
-| Styled burn-in captions (white, gold key words) | `audio/captions.ass` | ✅ done |
-| Original music bed (tanpura, string pad, flute motif) | `audio/music_bed.wav` | ✅ done |
-| AI animated clips (12 needed) | `clips/` | ⚠️ 1 of 12 (clip 10, blessing) |
-| Finished sample with voice, music, captions | `sample_scene5_blessing.mp4` | ✅ 20 s, 1080p |
-| Final MP4 | `chinna_uduta_goppa_bhakti.mp4` | ⏳ needs the other 11 clips |
-| Thumbnail | `thumbnail.png` | ✅ (supplied) |
+## What is real AI video and what is image animation
 
-Canva's AI video limit on the current plan ran out after one clip, so clips 1–9, 11 and 12 still need generating.
-Their prompts are in `SHOT_PLAN.md`; the character references are in `refs/`.
+| Time | Scene | Visual source | Type |
+|---|---|---|---|
+| 0:00–0:22 | 1. Rama decides; the ocean; the army is ready | Rama, ocean/Lanka and vanara army panels | Image animation |
+| 0:22–0:42 | 2. Hanuman and the vanaras build Ram Setu | Hanuman, vanaras with boulders, bridge, squirrel panels | Image animation |
+| 0:42–1:21 | 3. The squirrel's decision; water, sand and stones | Squirrel, splash, sand-roll and sand-on-rocks panels | Image animation |
+| 1:21–1:40 | 4. The vanaras wonder; the squirrel keeps going; Hanuman notices | Vanaras, squirrel, Hanuman panels | Image animation |
+| **1:40–2:01** | **5. Rama blesses the squirrel** | **`clips/clip10_blessing_bluehand.mp4`** | **Real AI character animation** (Canva H3 Max, slowed to 0.7× with motion interpolation) |
+| 2:01–2:33 | 6. The message; sunset ending | Blessing still, squirrel, sunset panels | Image animation |
 
-## Finishing the film
+**Image animation** means 2.5D camera work on still art: eased camera moves, depth parallax, rippling water with glints,
+drifting sky, light rays, dust, sand, splash particles and camera shake. **The characters do not move their bodies
+in these shots.** Only scene 5 (about 21 s) has true character animation.
 
-1. Generate the 11 missing clips (Canva paid plan, Kling, Veo, Runway, etc.), 16:9, about 13–15 s each.
-2. Save them as `clips/clip01_<anything>.mp4` … `clips/clip12_<anything>.mp4`.
-3. Run `python3 tools/assemble.py` (needs ffmpeg). It times every clip to its narration window and joins
-   the clips with dissolves. It also burns in the captions, adds the mix and writes `chinna_uduta_goppa_bhakti.mp4` (1920×1080).
-   `--draft` renders faster for a check.
+## Files
 
-Rebuilding the audio: `tools/syspin_tts.py` (voice) → `ffmpeg atempo=0.94` → `tools/build_audio.py` (timeline, SRT,
-captions, music). See the commands in the git history.
+| Asset | File |
+|---|---|
+| Male Telugu narration (exact approved script, fitted to the caption timing) | `audio/voiceover_telugu_male.wav` / `.mp3` |
+| Final mix (male voice + music + SFX) | `audio/final_mix_male.wav` |
+| Telugu SRT (unchanged) and burned-in caption styling | `audio/chinna_uduta_telugu.srt`, `audio/captions.ass` |
+| Music (unchanged) and new sound effects | `audio/music_bed.wav`, `audio/sfx_bed.wav` |
+| AI clip, original and with Rama's hand corrected to blue | `clips/clip10_blessing.mp4`, `clips/clip10_blessing_bluehand.mp4` |
+| Storyboard sheet, its 12 panels, ×4 upscaled panels | `source/storyboard_sheet.png`, `panels/`, `panels_hd/` |
+| Earlier female narration, mix and 20 s sample (kept) | `audio/voiceover_telugu.*`, `audio/final_mix.wav`, `sample_scene5_blessing.mp4` |
 
-## Credits
+## Rebuilding
 
-- Voice: SYSPIN Telugu Female VITS model (IISc / SYSPIN, CC-BY-4.0). Add to the YouTube description:
-  "Telugu voice: SYSPIN Telugu TTS (IISc), CC BY 4.0".
+Needs ffmpeg and a Python with numpy, scipy, soundfile, opencv-python-headless, torch and spandrel.
+
+1. Male voice: `python tools/syspin_tts.py <TeluguMale model dir> narration.txt <sentences dir> te_male_vits_30hrs.pt`,
+   then `python tools/fit_male_voice.py <sentences dir> male_raw.wav` (each sentence is fitted to its caption slot),
+   then `ffmpeg -i male_raw.wav -af loudnorm=I=-16:TP=-1.5:LRA=9 -ar 48000 audio/voiceover_telugu_male.wav`.
+2. Blue hand fix: `python tools/fix_rama_hand.py clips/clip10_blessing.mp4 clips/clip10_blessing_bluehand.mp4`.
+3. Upscale the panels: `python tools/upscale_panels.py RealESRGAN_x4.pth panels panels_hd`.
+4. Animate the still-image shots: `python tools/animate_scenes.py` (add `--preview` for quick check frames).
+5. Sound effects: `python tools/build_sfx.py audio/sfx_bed.wav`.
+6. Assemble: `python tools/assemble_final.py`. After an audio-only change, `python tools/assemble_final.py --audio-only`.
+7. Check: `python tools/qc.py`. It checks format, black frames, frozen shots, all 28 sentences and caption sync,
+   decodes the whole file, and writes contact sheets to `build/`.
+
+## Credits (add to the YouTube description)
+
+- Telugu voice: SYSPIN Telugu TTS, male voice (IISc / SYSPIN), CC BY 4.0.
+- Image upscaling: Real-ESRGAN.
 - Fonts: Noto Sans Telugu, Ramabhadra (SIL Open Font License).
-- Music: original, generated in code for this film.
-- Video clip 10: generated with Canva AI (H3 Max) from the supplied character art.
+- Music and sound effects: original, generated in code for this film.
+- Scene 5 video: generated with Canva AI from the supplied character art.
