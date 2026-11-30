@@ -144,9 +144,10 @@ S, R, G, P, D, S2 = 1, 9 / 8, 5 / 4, 3 / 2, 5 / 3, 2
 motif = [(G, 1), (P, 1), (D, 2), (P, 1), (G, 1), (R, 2), (S, 3)]
 motif2 = [(P, 1), (D, 1), (S2, 2), (D, 1), (P, 1), (G, 1), (R, 1), (G, 3)]
 flute(0.2, motif)
-sc5 = scenes[5][0]
+LAST = max(scenes)  # blessing scene = LAST - 1 (5 in the original 6-scene script, 6 in the 7-scene v3)
+sc5 = scenes[LAST - 1][0]
 flute(sc5 - 1.6, motif2)
-flute(scenes[6][1] + 0.3, motif)
+flute(scenes[LAST][1] + 0.3, motif)
 
 fade = np.minimum(1, tt / 2.5) * np.minimum(1, (total - tt) / 4.0)
 music *= fade.astype(np.float32)
