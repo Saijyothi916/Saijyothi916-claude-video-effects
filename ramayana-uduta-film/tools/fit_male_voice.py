@@ -16,10 +16,11 @@ import soundfile as sf
 
 HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 src, out = sys.argv[1:3]
+PITCH = float(sys.argv[3]) if len(sys.argv) > 3 else 0.944  # 1.0 keeps the voice's natural pitch
 SR = 48000
 tl = json.load(open(os.path.join(HERE, "audio/timeline.json"), encoding="utf8"))
 
-BASE = ("rubberband=tempo={tempo:.4f}:pitch=0.944:formant=preserved:transients=smooth,"  # ~1 semitone deeper
+BASE = ("rubberband=tempo={tempo:.4f}:pitch={pitch}:formant=preserved:transients=smooth,"  # default ~1 semitone deeper
         "highpass=f=60,equalizer=f=140:t=q:w=0.9:g=3.5,equalizer=f=420:t=q:w=1.2:g=-1.5,"
         "equalizer=f=3200:t=q:w=1.4:g=1.5,deesser=i=0.35")
 STYLE = {
@@ -54,7 +55,7 @@ with tempfile.TemporaryDirectory() as tmp:
         tempo = min(1.12, max(0.85, raw / target))  # natural speed range only
         if raw / tempo > room:
             tempo = raw / room
-        af = BASE.format(tempo=tempo) + "," + STYLE[c["scene"]] + f",aresample={SR}"
+        af = BASE.format(tempo=tempo, pitch=PITCH) + "," + STYLE[c["scene"]] + f",aresample={SR}"
         o = os.path.join(tmp, f"{i:02d}.wav")
         subprocess.check_call(["ffmpeg", "-v", "error", "-y", "-i", wav, "-af", af, "-ac", "1", o])
         a, sr = sf.read(o, dtype="float32")

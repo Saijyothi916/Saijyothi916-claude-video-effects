@@ -23,7 +23,8 @@ in these shots.** Only scene 5 (about 21 s) has true character animation.
 
 | Asset | File |
 |---|---|
-| Male Telugu narration (exact approved script, fitted to the caption timing) | `audio/voiceover_telugu_male.wav` / `.mp3` |
+| Male Telugu narration, voice C: Indic Tiny TTS (exact approved script, fitted to the caption timing) | `audio/voiceover_telugu_male.wav` / `.mp3` |
+| Earlier male narration, SYSPIN (kept as backup) | `audio/voiceover_telugu_male_syspin.*`, `audio/final_mix_male_syspin.wav` |
 | Final mix (male voice + music + SFX) | `audio/final_mix_male.wav` |
 | Telugu SRT (unchanged) and burned-in caption styling | `audio/chinna_uduta_telugu.srt`, `audio/captions.ass` |
 | Music (unchanged) and new sound effects | `audio/music_bed.wav`, `audio/sfx_bed.wav` |
@@ -35,8 +36,9 @@ in these shots.** Only scene 5 (about 21 s) has true character animation.
 
 Needs ffmpeg and a Python with numpy, scipy, soundfile, opencv-python-headless, torch and spandrel.
 
-1. Male voice: `python tools/syspin_tts.py <TeluguMale model dir> narration.txt <sentences dir> te_male_vits_30hrs.pt`,
-   then `python tools/fit_male_voice.py <sentences dir> male_raw.wav` (each sentence is fitted to its caption slot),
+1. Male voice (C): `python tools/tinytts_tts.py <indic-tiny-tts-telugu dir> narration.txt <sentences dir>`,
+   then `python tools/fit_male_voice.py <sentences dir> male_raw.wav 1.0` (each sentence fitted to its caption slot, natural pitch).
+   The SYSPIN alternative is `tools/syspin_tts.py ... te_male_vits_30hrs.pt`, fitted with the default pitch. After either,
    then `ffmpeg -i male_raw.wav -af loudnorm=I=-16:TP=-1.5:LRA=9 -ar 48000 audio/voiceover_telugu_male.wav`.
 2. Blue hand fix: `python tools/fix_rama_hand.py clips/clip10_blessing.mp4 clips/clip10_blessing_bluehand.mp4`.
 3. Upscale the panels: `python tools/upscale_panels.py RealESRGAN_x4.pth panels panels_hd`.
@@ -48,7 +50,7 @@ Needs ffmpeg and a Python with numpy, scipy, soundfile, opencv-python-headless, 
 
 ## Credits (add to the YouTube description)
 
-- Telugu voice: SYSPIN Telugu TTS, male voice (IISc / SYSPIN), CC BY 4.0.
+- Telugu voice: Indic Tiny TTS Telugu by Sulabh Katiyar (sulabhkatiyar/indic-tiny-tts-telugu), trained on AI4Bharat Rasa, CC BY 4.0.
 - Image upscaling: Real-ESRGAN.
 - Fonts: Noto Sans Telugu, Ramabhadra (SIL Open Font License).
 - Music and sound effects: original, generated in code for this film.
