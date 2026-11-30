@@ -26,7 +26,8 @@ cfg = VitsConfig(
         blank="<BLNK>", characters=letters, punctuations=PUNCT, phonemes=None),
 )
 tok, cfg = TTSTokenizer.init_from_config(cfg)
-net = torch.jit.load(os.path.join(model_dir, "te_female_vits_30hrs.pt"))
+model_file = sys.argv[4] if len(sys.argv) > 4 else "te_female_vits_30hrs.pt"  # te_male_vits_30hrs.pt for the male voice
+net = torch.jit.load(os.path.join(model_dir, model_file))
 
 SR = 22050
 lines = [l.split("|", 1)[1] for l in open(narration, encoding="utf8").read().strip().split("\n")]
