@@ -1,0 +1,128 @@
+{
+ "width": 480,
+ "height": 832,
+ "fps": 24,
+ "frames_per_segment": 121,
+ "total_seconds": 60.92,
+ "embeddings": "../colab_pack/prompt_embeds.pt",
+ "shots": [
+  {
+   "id": "r01_ocean",
+   "t0": 0.0,
+   "t1": 2.9,
+   "segments": 1,
+   "embed": "s01_ocean",
+   "start_image": null
+  },
+  {
+   "id": "r02_rama",
+   "t0": 2.9,
+   "t1": 9.3,
+   "segments": 1,
+   "embed": "s02_rama_shore",
+   "start_image": "start_frames/r02_rama.png"
+  },
+  {
+   "id": "r03_army",
+   "t0": 9.3,
+   "t1": 13.0,
+   "segments": 1,
+   "embed": "s04_army_ready",
+   "start_image": "start_frames/r03_army.png"
+  },
+  {
+   "id": "r04_hanuman_lifts",
+   "t0": 13.0,
+   "t1": 16.3,
+   "segments": 1,
+   "embed": "s05_hanuman_lifts",
+   "start_image": "start_frames/r04_hanuman_lifts.png"
+  },
+  {
+   "id": "r05_stones_splash",
+   "t0": 16.3,
+   "t1": 19.7,
+   "segments": 1,
+   "embed": "s07_stones_splash",
+   "start_image": "start_frames/r05_stones_splash.png"
+  },
+  {
+   "id": "r06_squirrel_watches",
+   "t0": 19.7,
+   "t1": 23.5,
+   "segments": 1,
+   "embed": "s09_squirrel_watches",
+   "start_image": "start_frames/r06_squirrel_watches.png"
+  },
+  {
+   "id": "r07_squirrel_decides",
+   "t0": 23.5,
+   "t1": 27.4,
+   "segments": 1,
+   "embed": "s10_squirrel_decides",
+   "start_image": "chain:r06_squirrel_watches"
+  },
+  {
+   "id": "r08_squirrel_water",
+   "t0": 27.4,
+   "t1": 30.4,
+   "segments": 1,
+   "embed": "s12_squirrel_water",
+   "start_image": "start_frames/r08_squirrel_water.png"
+  },
+  {
+   "id": "r09_squirrel_sand",
+   "t0": 30.4,
+   "t1": 33.4,
+   "segments": 1,
+   "embed": "s13_squirrel_sand",
+   "start_image": "start_frames/r09_squirrel_sand.png"
+  },
+  {
+   "id": "r10_squirrel_shakes",
+   "t0": 33.4,
+   "t1": 38.2,
+   "segments": 1,
+   "embed": "s14_squirrel_shakes",
+   "start_image": "start_frames/r10_squirrel_shakes.png"
+  },
+  {
+   "id": "r11_vanaras_laugh",
+   "t0": 38.2,
+   "t1": 41.5,
+   "segments": 1,
+   "embed": "s18_vanaras_laugh",
+   "start_image": "start_frames/r11_vanaras_laugh.png"
+  },
+  {
+   "id": "r12_squirrel_continues",
+   "t0": 41.5,
+   "t1": 45.0,
+   "segments": 1,
+   "embed": "s19_squirrel_continues",
+   "start_image": "start_frames/r12_squirrel_continues.png"
+  },
+  {
+   "id": "r13_blessing_existing",
+   "t0": 45.0,
+   "t1": 54.1,
+   "existing": "clips/clip10_blessing_bluehand.mp4"
+  },
+  {
+   "id": "r14_message",
+   "t0": 54.1,
+   "t1": 58.3,
+   "segments": 1,
+   "embed": "s23_message",
+   "start_image": "start_frames/r14_message.png"
+  },
+  {
+   "id": "r15_sunset",
+   "t0": 58.3,
+   "t1": 60.92,
+   "segments": 1,
+   "embed": "s24_sunset",
+   "start_image": "start_frames/r15_sunset.png"
+  }
+ ]
+}

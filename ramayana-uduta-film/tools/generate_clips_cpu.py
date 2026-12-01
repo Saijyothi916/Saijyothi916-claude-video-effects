@@ -38,10 +38,13 @@ def main():
     ap.add_argument("--only", default="")
     ap.add_argument("--frames", type=int, default=121)
     ap.add_argument("--seed-offset", type=int, default=0)
+    ap.add_argument("--pack", default=PACK)
+    ap.add_argument("--out", default=OUT)
     a = ap.parse_args()
+    pack, out = a.pack, a.out
     H, W = map(int, a.size.split("x"))
     torch.set_num_threads(os.cpu_count())
-    os.makedirs(OUT, exist_ok=True)
+    os.makedirs(out, exist_ok=True)
 
     base = snapshot_download("Wan-AI/Wan2.2-TI2V-5B-Diffusers",
                              allow_patterns=["model_index.json", "scheduler/*", "vae/*", "transformer/config.json"])
@@ -54,21 +57,31 @@ def main():
                                                   torch_dtype=dt, scheduler=sched)
     t2v = WanPipeline(tokenizer=None, text_encoder=None, vae=vae, scheduler=sched, transformer=tr,
                       expand_timesteps=True)
-    emb_all = torch.load(os.path.join(PACK, "prompt_embeds.pt"))
+    meta = json.load(open(os.path.join(pack, "shots.json"), encoding="utf8"))
+    emb_all = torch.load(os.path.join(pack, meta.get("embeddings", "prompt_embeds.pt")))
 
     def emb(k):
         e = emb_all[k].to(dt)
         return torch.cat([e, torch.zeros(512 - e.shape[0], e.shape[1], dtype=dt)])[None]
 
-    shots = json.load(open(os.path.join(PACK, "shots.json"), encoding="utf8"))["shots"]
+    shots = meta["shots"]
     only = set(filter(None, a.only.split(",")))
     for idx, s in enumerate(shots):
         if "segments" not in s or (only and s["id"] not in only):
             continue
-        start = (Image.open(os.path.join(PACK, s["start_image"])).convert("RGB")
-                 if s.get("start_image") else None)
+        si = s.get("start_image")
+        if si and si.startswith("chain:"):  # continue from the last frame of another shot's clip
+            import imageio.v3 as iio
+            prev = sorted(f for f in os.listdir(out) if f.startswith(si[6:] + "_seg") and f.endswith(".mp4")
+                          and ".part" not in f)
+            if not prev:
+                print("waiting for", si[6:], "- skipping", s["id"], "for now", flush=True)
+                continue
+            start = Image.fromarray(iio.imread(os.path.join(out, prev[-1]), index=-1))
+        else:
+            start = Image.open(os.path.join(pack, si)).convert("RGB") if si else None
         for k in range(s["segments"]):
-            path = os.path.join(OUT, f"{s['id']}_seg{k + 1}.mp4")
+            path = os.path.join(out, f"{s['id']}_seg{k + 1}.mp4")
             if os.path.exists(path):
                 import imageio.v3 as iio
                 start = Image.fromarray(iio.imread(path, index=-1))
@@ -76,7 +89,7 @@ def main():
                 continue
             t = time.time()
             g = torch.Generator().manual_seed(1000 + idx * 10 + k + a.seed_offset)
-            kw = dict(prompt_embeds=emb(s["id"]), height=H, width=W, num_frames=a.frames, guidance_scale=1.0,
+            kw = dict(prompt_embeds=emb(s.get("embed", s["id"])), height=H, width=W, num_frames=a.frames, guidance_scale=1.0,
                       num_inference_steps=3, generator=g)
             with torch.inference_mode():
                 if start is None:

@@ -15,6 +15,9 @@ vo_dir, narration, out = sys.argv[1:4]
 os.makedirs(out, exist_ok=True)
 SR = 48000
 LEAD, GAP, SCENE_GAP, TAIL = 2.5, 0.9, 2.0, 6.5
+if os.environ.get("GAPS"):  # e.g. GAPS=0.4,0.5,0.6,1.5 for a short reel
+    LEAD, GAP, SCENE_GAP, TAIL = map(float, os.environ["GAPS"].split(","))
+VERTICAL = os.environ.get("VERTICAL") == "1"  # 1080x1920 captions for a 9:16 reel
 
 rows = [l.split("|", 1) for l in open(narration, encoding="utf8").read().strip().split("\n")]
 
@@ -52,7 +55,7 @@ def ts(x, sep=","):
     return f"{h:02d}:{m:02d}:{int(s):02d}{sep}{int(round((s % 1) * 1000)):03d}"
 
 
-def wrap(text, width=30):
+def wrap(text, width=24 if VERTICAL else 30):
     """At most two lines, broken at the space nearest the middle."""
     if len(text) <= width:
         return [text]
@@ -72,12 +75,14 @@ KEY = ["శ్రీరాముడికి", "శ్రీరాముడు",
        "సహాయాన్ని", "సహాయం", "గొప్పగా", "గొప్పది", "గొప్ప", "ప్రేమగా", "ప్రేమ", "సంకల్పం", "జై శ్రీరామ్"]
 pat = re.compile("|".join(sorted(map(re.escape, KEY), key=len, reverse=True)))
 
-ass = ["[Script Info]", "ScriptType: v4.00+", "PlayResX: 1920", "PlayResY: 1080", "WrapStyle: 2", "",
+ass = ["[Script Info]", "ScriptType: v4.00+", f"PlayResX: {1080 if VERTICAL else 1920}", f"PlayResY: {1920 if VERTICAL else 1080}", "WrapStyle: 2", "",
        "[V4+ Styles]",
        "Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, "
        "Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, "
        "MarginV, Encoding",
-       "Style: Cap,Noto Sans Telugu,66,&H00FFFFFF,&H00FFFFFF,&H64000000,&H8C000000,1,0,0,0,100,100,0,0,1,2.2,2.5,2,160,160,95,1",
+       ("Style: Cap,Noto Sans Telugu,62,&H00FFFFFF,&H00FFFFFF,&H64000000,&H8C000000,1,0,0,0,100,100,0,0,1,2.2,2.5,2,60,60,520,1"
+        if VERTICAL else
+        "Style: Cap,Noto Sans Telugu,66,&H00FFFFFF,&H00FFFFFF,&H64000000,&H8C000000,1,0,0,0,100,100,0,0,1,2.2,2.5,2,160,160,95,1"),
        "", "[Events]", "Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text"]
 for c in cues:
     text = c["text"].replace("🙏", "").strip()
