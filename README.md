@@ -1,6 +1,10 @@
 # Claude Effects and Animations
 
-Two free collections in one repo: **51 video effects** for your own footage (by [Vibha Ramprakash](https://github.com/Vibha-Ramprakash/claude-video-effects)) and **11 animation skills** that need no footage (by [Artem Novitckii](https://github.com/artemnovitckii/claude-animation-skills), in `animations/`).
+Three free collections in one repo:
+
+1. **51 video effects** for your own footage, by [Vibha Ramprakash](https://github.com/Vibha-Ramprakash/claude-video-effects)
+2. **11 animation skills** that need no footage, by [Artem Novitckii](https://github.com/artemnovitckii/claude-animation-skills), in `animations/`
+3. **A full video editor**: cuts, captions, color grading and narrated explainers, by [Assaf Kipnis](https://github.com/assafkip/claude-video-editor), in `video-editor/`
 
 ## Part 1: 51 Free Video Effects
 
@@ -129,6 +133,27 @@ bash ~/.claude/skills/effects/animations/install.sh
 ```
 
 That links each skill into `~/.claude/skills/` and runs the one-time setup. Add `--voice` for `/stick-figure` and `/zach-d-films`, which need about 1 GB of voice models. Then restart Claude Code. See `animations/README.md` for how each one works.
+
+## Part 3: Claude video editor (cut, caption and generate videos)
+
+The `video-editor/` folder holds [Assaf Kipnis's Claude video editor](https://github.com/assafkip/claude-video-editor). Drop your clips in a folder, tell Claude what you want ("edit these into a 60-second promo with captions") and get `final.mp4` back. It cuts filler words and dead space, adds captions and motion graphics, grades color, and can build narrated explainers from still images.
+
+It needs ffmpeg, Node.js 22+, Google Chrome and Python 3.10+, plus an [ElevenLabs API key](https://elevenlabs.io/app/settings/api-keys) for transcription and voiceover (the free tier covers transcription). To install:
+
+```bash
+cd ~/.claude/skills/effects/video-editor && ./install.sh
+```
+
+Then, inside Claude Code, from that folder:
+
+```
+/plugin marketplace add ./
+/plugin install claude-video-editor
+```
+
+See `video-editor/README.md` for how to start a project.
+
+**Licence:** MIT with the Commons Clause, see `video-editor/LICENSE`. You may use it to make videos, including paid client work, but you may not sell the software itself or offer it as a paid service.
 
 ## If something goes wrong
 Just tell Claude what you see ("the word covers my face", "it's too fast"). It will fix the plan and render again.
