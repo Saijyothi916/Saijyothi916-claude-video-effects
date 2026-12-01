@@ -32,6 +32,17 @@ class DMDScheduler(FlowMatchEulerDiscreteScheduler):
         return super().set_timesteps(sigmas=[1.0, 0.757, 0.522], device=device)
 
 
+def last_frame(path):
+    """Last frame of a finished clip as a PIL image (ffmpeg, robust for any mp4)."""
+    import subprocess
+    import tempfile
+    with tempfile.TemporaryDirectory() as d:
+        png = os.path.join(d, "last.png")
+        subprocess.check_call(["ffmpeg", "-v", "error", "-y", "-sseof", "-0.25", "-i", path, "-update", "1",
+                               "-frames:v", "100", png])
+        return Image.open(png).convert("RGB")
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--size", default="480x832")
@@ -71,20 +82,18 @@ def main():
             continue
         si = s.get("start_image")
         if si and si.startswith("chain:"):  # continue from the last frame of another shot's clip
-            import imageio.v3 as iio
             prev = sorted(f for f in os.listdir(out) if f.startswith(si[6:] + "_seg") and f.endswith(".mp4")
                           and ".part" not in f)
             if not prev:
                 print("waiting for", si[6:], "- skipping", s["id"], "for now", flush=True)
                 continue
-            start = Image.fromarray(iio.imread(os.path.join(out, prev[-1]), index=-1))
+            start = last_frame(os.path.join(out, prev[-1]))
         else:
             start = Image.open(os.path.join(pack, si)).convert("RGB") if si else None
         for k in range(s["segments"]):
             path = os.path.join(out, f"{s['id']}_seg{k + 1}.mp4")
             if os.path.exists(path):
-                import imageio.v3 as iio
-                start = Image.fromarray(iio.imread(path, index=-1))
+                start = last_frame(path)
                 print("skip (done)", os.path.basename(path), flush=True)
                 continue
             t = time.time()
