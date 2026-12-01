@@ -1,8 +1,8 @@
 set -e
 D=$1; cd $D; M=en_US-ryan-high.onnx
 say(){ echo "$2" | piper -m $M --length-scale 1.0 --sentence-silence 0.25 -f raw_$1.wav 2>/dev/null
- # giant robot commander: -6 semitones, ring-modulated metal layer, sub-octave growl, grit, steel-chamber echo
- ffmpeg -y -loglevel error -i raw_$1.wav -f lavfi -i "sine=f=55:r=22050" -filter_complex "[0]asetrate=22050*0.71,aresample=22050,atempo=1.408,asplit=3[d][r][o];[r][1]amultiply,volume=0.55[rm];[o]asetrate=22050*0.5,aresample=22050,atempo=2.0,lowpass=f=400,volume=0.5[oct];[d][rm][oct]amix=inputs=3:normalize=0:duration=first,aresample=44100,equalizer=f=90:t=q:w=1:g=8,equalizer=f=2500:t=q:w=1:g=4,acrusher=bits=10:mix=0.25,aecho=0.85:0.6:22|55:0.35|0.2,acompressor=threshold=-20dB:ratio=5,volume=1.5" -ar 44100 -ac 2 v_$1.wav; }
+ # giant robot commander: -8 semitones, ring-modulated metal layer, sub-octave growl, grit, steel-chamber echo
+ ffmpeg -y -loglevel error -i raw_$1.wav -f lavfi -i "sine=f=55:r=22050" -filter_complex "[0]asetrate=22050*0.63,aresample=22050,atempo=1.587,asplit=3[d][r][o];[r][1]amultiply,volume=0.55[rm];[o]asetrate=22050*0.5,aresample=22050,atempo=2.0,lowpass=f=350,volume=0.75[oct];[d][rm][oct]amix=inputs=3:normalize=0:duration=first,aresample=44100,equalizer=f=75:t=q:w=1:g=9,equalizer=f=2500:t=q:w=1:g=4,acrusher=bits=10:mix=0.25,aecho=0.85:0.6:22|55:0.35|0.2,acompressor=threshold=-20dB:ratio=5,volume=1.5" -ar 44100 -ac 2 v_$1.wav; }
 say 1 "Well. Well. Look who's back."
 say 2 "Sravan!"
 say 3 "Welcome back, soldier. Your X U V Seven X O is awake. Systems. Online. The road is calling. Engine ready. Adventure mode. Activated!"
