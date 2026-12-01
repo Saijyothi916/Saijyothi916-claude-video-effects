@@ -74,6 +74,9 @@ for i, s in enumerate(shots):
         kind = f"AI video (existing blessing clip, portrait cuts, {sp:.2f}x)"
     else:
         src = f"clips_reel/{s['id']}_seg1.mp4"
+        pref = os.environ.get("REEL_PREFER")  # e.g. clips_reel_retry: use a better take when one exists
+        if pref and os.path.exists(f"{pref}/{s['id']}_seg1.mp4"):
+            src = f"{pref}/{s['id']}_seg1.mp4"
         if not os.path.exists(src):
             if "--allow-missing" not in sys.argv:
                 sys.exit(f"missing {src}")
@@ -87,7 +90,7 @@ for i, s in enumerate(shots):
             kind = "MISSING (placeholder)"
         else:
             sp = fit(src, need, out)
-            kind = f"AI video ({sp:.2f}x)"
+            kind = f"AI video ({sp:.2f}x)" + (" [retry take]" if "retry" in src else "")
     segs.append((s["t0"], out))
     print(f"{s['t0']:6.2f}-{s['t1']:6.2f}  {kind:48s} {s['id']}", flush=True)
 
