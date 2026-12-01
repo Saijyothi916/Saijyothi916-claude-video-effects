@@ -11,7 +11,7 @@ import soundfile as sf
 from scipy import signal
 
 HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-pack = json.load(open(os.path.join(HERE, "colab/reel_pack/shots.json"), encoding="utf8"))
+pack = json.load(open(os.path.join(HERE, os.environ.get("REEL_PACK", "colab/reel_pack"), "shots.json"), encoding="utf8"))
 SH = {s["id"]: (s["t0"], s["t1"]) for s in pack["shots"]}
 TOTAL = pack["total_seconds"]
 SR = 48000
@@ -111,7 +111,7 @@ for sid in ("r08_squirrel_water", "r12_squirrel_continues"):
 for sid, g in [("r09_squirrel_sand", 0.16), ("r10_squirrel_shakes", 0.14)]:
     a, b = SH[sid]
     place(rustle(b - a), a, g, 0.15)
-place(bell(), 59.6, 0.09)
+place(bell(), SH["r15_sunset"][0] + 1.3, 0.09)  # just after "Jai Shri Ram"
 
 out *= 0.5 / max(1e-6, np.abs(out).max())
 out *= (np.minimum(1, t / 0.5) * np.minimum(1, (TOTAL - t) / 1.2))[:, None].astype(np.float32)

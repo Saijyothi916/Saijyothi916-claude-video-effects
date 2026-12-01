@@ -13,10 +13,12 @@ import sys
 HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 os.chdir(HERE)
 XF = 0.45
-SH = json.load(open("colab/reel_pack/shots.json", encoding="utf8"))
+PACK = os.environ.get("REEL_PACK", "colab/reel_pack")      # v2: colab/reel_pack_v2
+AUD = os.environ.get("REEL_AUDIO", "audio_reel")            # v2: audio_reel_v2
+SH = json.load(open(f"{PACK}/shots.json", encoding="utf8"))
 TOTAL = SH["total_seconds"]
-OUTV = "chinna_uduta_reel_9x16.mp4"
-B = "build/reel"
+OUTV = os.environ.get("REEL_OUT", "chinna_uduta_reel_9x16.mp4")
+B = "build/" + os.path.basename(PACK)
 os.makedirs(B, exist_ok=True)
 FIT = ("fps=30,scale=1080:1920:force_original_aspect_ratio=increase:flags=lanczos,crop=1080:1920,"
        "unsharp=5:5:0.6:5:5:0.0,eq=saturation=1.05:contrast=1.03,format=yuv420p")
@@ -75,7 +77,7 @@ for i, s in enumerate(shots):
         if not os.path.exists(src):
             if "--allow-missing" not in sys.argv:
                 sys.exit(f"missing {src}")
-            img = f"colab/reel_pack/{s['start_image']}" if (s.get("start_image") or "").startswith("start") else None
+            img = f"{PACK}/{s['start_image']}" if (s.get("start_image") or "").startswith("start") else None
             if img is None:
                 run(["ffmpeg", "-v", "error", "-y", "-f", "lavfi", "-i", "color=c=black:s=1080x1920:r=30", "-t",
                      f"{need:.3f}", "-c:v", "libx264", "-pix_fmt", "yuv420p", out])
@@ -92,8 +94,8 @@ for i, s in enumerate(shots):
 bl = next(s for s in shots if "existing" in s)
 bdur = sum(b - a for a, b, _ in BLESSING_CUTS)
 aspeed = bdur / ((bl["t1"] - bl["t0"]) + XF + 0.2)
-run(["ffmpeg", "-v", "error", "-y", "-i", "audio_reel/voiceover_telugu.wav", "-i", "audio_reel/music_bed.wav",
-     "-i", "audio_reel/sfx_reel.wav", "-ss", str(BLESSING_CUTS[0][0]), "-to", str(BLESSING_CUTS[-1][1]),
+run(["ffmpeg", "-v", "error", "-y", "-i", f"{AUD}/voiceover_telugu.wav", "-i", f"{AUD}/music_bed.wav",
+     "-i", f"{AUD}/sfx_reel.wav", "-ss", str(BLESSING_CUTS[0][0]), "-to", str(BLESSING_CUTS[-1][1]),
      "-i", bl["existing"], "-filter_complex",
      "[0:a]aformat=channel_layouts=stereo,asplit=3[v][sc1][sc2];"
      "[1:a]aformat=channel_layouts=stereo,volume=0.50[m];[m][sc1]sidechaincompress=threshold=0.03:ratio=6:attack=40:release=600[md];"
@@ -101,7 +103,7 @@ run(["ffmpeg", "-v", "error", "-y", "-i", "audio_reel/voiceover_telugu.wav", "-i
      f"[3:a]atempo={min(2.0, max(0.5, aspeed)):.5f},aformat=channel_layouts=stereo,volume=0.35,afade=t=in:d=0.6,"
      f"afade=t=out:st={bl['t1'] - bl['t0'] - 0.6:.2f}:d=0.8,adelay={int(bl['t0'] * 1000)}|{int(bl['t0'] * 1000)},apad[amb];"
      "[v][md][fxd][amb]amix=inputs=4:normalize=0:duration=first,loudnorm=I=-14:TP=-1.5:LRA=11[out]",
-     "-map", "[out]", "-ar", "48000", "-ac", "2", "audio_reel/final_mix_reel.wav"])
+     "-map", "[out]", "-ar", "48000", "-ac", "2", f"{AUD}/final_mix_reel.wav"])
 
 inputs = []
 for _, p in segs:
@@ -111,9 +113,9 @@ chain, prev = [], "s0"
 for i in range(1, len(segs)):
     chain.append(f"[{prev}][s{i}]xfade=transition=fade:duration={XF}:offset={segs[i][0]:.3f}[x{i}]")
     prev = f"x{i}"
-chain.append(f"[{prev}]ass=audio_reel/captions.ass:fontsdir=fonts:shaping=complex,"
+chain.append(f"[{prev}]ass={AUD}/captions.ass:fontsdir=fonts:shaping=complex,"
              f"fade=t=in:st=0:d=0.5,fade=t=out:st={TOTAL - 1.2:.2f}:d=1.2,format=yuv420p[v]")
-run(["ffmpeg", "-v", "error", "-y", *inputs, "-i", "audio_reel/final_mix_reel.wav", "-filter_complex",
+run(["ffmpeg", "-v", "error", "-y", *inputs, "-i", f"{AUD}/final_mix_reel.wav", "-filter_complex",
      ";".join(prep + chain), "-map", "[v]", "-map", f"{len(segs)}:a", "-t", f"{TOTAL:.3f}", "-r", "30",
      "-c:v", "libx264", "-profile:v", "high", "-crf", "18", "-preset", "slow", "-pix_fmt", "yuv420p",
      "-c:a", "aac", "-b:a", "256k", "-movflags", "+faststart", OUTV])
