@@ -114,6 +114,18 @@ Every effect follows your face. Anything that would cover your face goes behind 
 - No sounds or captions are added. Add those in CapCut.
 - My full edit style (sound design, captions, grade) lives in **[Hop Studio](https://vibha.is/ai-video-studio?source=effects-repo)**, the AI video editing studio that runs inside Claude.
 
+## Bonus: 11 animation skills (no footage needed)
+
+The `animations/` folder holds [Artem Novitckii's Claude animation skills](https://github.com/artemnovitckii/claude-animation-skills) (MIT, see `animations/LICENSE`). They make whole reels from a prompt, with no video of you: `/graph`, `/map-route`, `/breakdown`, `/minimalistic-graphics`, `/stick-figure`, `/zach-d-films`, `/zach-3d-films`, `/low-poly`, `/minecraft`, `/kurzgesagt` and `/dan-koe`.
+
+They need macOS or Linux with ffmpeg, Node.js 18+ and Python 3.9+. After cloning this repo, run:
+
+```bash
+bash ~/.claude/skills/effects/animations/install.sh
+```
+
+That links each skill into `~/.claude/skills/` and runs the one-time setup. Add `--voice` for `/stick-figure` and `/zach-d-films`, which need about 1 GB of voice models. Then restart Claude Code. See `animations/README.md` for how each one works.
+
 ## If something goes wrong
 Just tell Claude what you see ("the word covers my face", "it's too fast"). It will fix the plan and render again.
 
