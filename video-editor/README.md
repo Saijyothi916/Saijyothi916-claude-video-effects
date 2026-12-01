@@ -1,6 +1,6 @@
 # Claude video editor
 
-> Copied from [assafkip/claude-video-editor](https://github.com/assafkip/claude-video-editor) at commit `3f07b69` (MIT + Commons Clause, see `LICENSE`). In this repo it lives in `video-editor/`: skip the `git clone` step below and run `./install.sh` from this folder.
+> Copied from [assafkip/claude-video-editor](https://github.com/assafkip/claude-video-editor) at commit `3f07b69` (MIT + Commons Clause, see `LICENSE`). In this repo it lives in `video-editor/`: skip the `git clone` step below and run `./install.sh` from this folder. **Change in this copy:** transcription works without an ElevenLabs key. With no key, `helpers/transcribe.py` runs Whisper locally for free (add `--local` to force it); the key is only needed for v3 voiceover, or for Scribe's speaker labels and filler-word detection.
 
 **Use Claude to edit videos and add captions — or generate a video from nothing.**
 Drop your footage in a folder, tell Claude what you want, get `final.mp4` back.

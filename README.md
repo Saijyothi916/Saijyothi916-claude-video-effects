@@ -138,7 +138,7 @@ That links each skill into `~/.claude/skills/` and runs the one-time setup. Add 
 
 The `video-editor/` folder holds [Assaf Kipnis's Claude video editor](https://github.com/assafkip/claude-video-editor). Drop your clips in a folder, tell Claude what you want ("edit these into a 60-second promo with captions") and get `final.mp4` back. It cuts filler words and dead space, adds captions and motion graphics, grades color, and can build narrated explainers from still images.
 
-It needs ffmpeg, Node.js 22+, Google Chrome and Python 3.10+, plus an [ElevenLabs API key](https://elevenlabs.io/app/settings/api-keys) for transcription and voiceover (the free tier covers transcription). To install:
+It needs ffmpeg, Node.js 22+, Google Chrome and Python 3.10+, **Transcription is free and needs no account**: without a key it runs Whisper on your computer (the model downloads once). An [ElevenLabs API key](https://elevenlabs.io/app/settings/api-keys) is optional: it adds speaker labels and catches filler words more reliably, and it's needed for AI voiceover. When the installer asks for the key, just press Enter to skip. To install:
 
 ```bash
 cd ~/.claude/skills/effects/video-editor && ./install.sh

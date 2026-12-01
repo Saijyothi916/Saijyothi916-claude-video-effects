@@ -52,5 +52,5 @@ on-demand timeline PNGs) and edits with word-boundary precision.
 
 ## Setup
 Run `./install.sh` once (checks ffmpeg/node/chrome, sets up video-use's venv, wires the
-skills, prompts for the ElevenLabs key). Then `cd` into a folder of footage and start a
+skills, offers the optional ElevenLabs key). Then `cd` into a folder of footage and start a
 session. See the repo `README.md`.

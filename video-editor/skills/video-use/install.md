@@ -15,7 +15,7 @@ Three things must exist on this machine:
 
 1. The `video-use` repo cloned somewhere stable.
 2. `ffmpeg` on `$PATH` (plus optional `yt-dlp` for online sources).
-3. An ElevenLabs API key in `.env` at the repo root (for Scribe transcription).
+3. Optional: an ElevenLabs API key in `.env` at the repo root (for Scribe transcription). Without one, transcription runs free on this computer with Whisper.
 
 And one thing must be true about the current agent:
 
@@ -89,9 +89,9 @@ Figure out which agent you are running under, and register once. A symlink of th
 
 If you can't tell which agent you're in, ask the user once: "which agent am I running under — Claude Code, Codex, or something else?" Then pick the right target.
 
-### 5. ElevenLabs API key
+### 5. ElevenLabs API key (optional)
 
-Scribe (ElevenLabs) does all transcription. Without a key, nothing transcribes.
+With a key, Scribe (ElevenLabs) transcribes. Without one, `helpers/transcribe.py` falls back to free local Whisper, so the user can skip this step. Only offer it; don't block on it.
 
 1. Check existing state in this order and stop at the first hit:
 
@@ -102,9 +102,9 @@ Scribe (ElevenLabs) does all transcription. Without a key, nothing transcribes.
     grep -q '^ELEVENLABS_API_KEY=..' ~/Developer/video-use/.env 2>/dev/null && echo "dotenv"
     ```
 
-2. If neither is set, ask the user exactly once:
+2. If neither is set, offer exactly once (skipping is fine):
 
-    > I need an ElevenLabs API key for transcription (word-level timestamps, speaker diarization, filler tagging). Grab one at https://elevenlabs.io/app/settings/api-keys and paste it here — I'll write it to `~/Developer/video-use/.env`. Or if you already have it exported as `ELEVENLABS_API_KEY`, say "use env" and I'll skip.
+    > Optional: an ElevenLabs API key makes transcription more precise (word-level timestamps, speaker diarization, filler tagging). Grab one at https://elevenlabs.io/app/settings/api-keys and paste it here — I'll write it to `~/Developer/video-use/.env`. Or if you already have it exported as `ELEVENLABS_API_KEY`, say "use env" and I'll skip.
 
     When the user pastes a key, write it to `~/Developer/video-use/.env`:
 

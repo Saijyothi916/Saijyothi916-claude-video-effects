@@ -55,7 +55,7 @@ say "engine ready: $VU/.venv"
 ENV="$VU/.env"
 if [ ! -f "$ENV" ] || ! grep -q ELEVENLABS_API_KEY "$ENV" 2>/dev/null; then
   printf "\nElevenLabs API key (transcription) — get one at elevenlabs.io/app/settings/api-keys\n"
-  printf "Paste it (or press Enter to skip and add later to %s): " "$ENV"
+  printf "Paste it, or press Enter to skip: transcription then runs free on this computer (add a key later to %s): " "$ENV"
   read -r KEY || true
   [ -n "${KEY:-}" ] && echo "ELEVENLABS_API_KEY=$KEY" >> "$ENV" && say "key saved to $ENV"
   [ -z "${KEY:-}" ] && warn "skipped — add ELEVENLABS_API_KEY=... to $ENV before transcribing"

@@ -1,6 +1,6 @@
 """Batch-transcribe every video in a directory with 4 parallel workers.
 
-Walks <videos_dir> for common video extensions, runs ElevenLabs Scribe on
+Walks <videos_dir> for common video extensions, runs ElevenLabs Scribe (or free local Whisper when no key is set) on
 each, writes transcripts to <videos_dir>/edit/transcripts/<name>.json.
 
 Cached per-file: any source that already has a transcript is skipped.
@@ -56,7 +56,11 @@ def main() -> None:
         default=None,
         help="Optional number of speakers. Improves diarization when known.",
     )
+    ap.add_argument("--local", action="store_true", help="Use free local Whisper even if a key is set")
     args = ap.parse_args()
+    if args.local:
+        import os
+        os.environ["VIDEO_USE_TRANSCRIBER"] = "local"
 
     videos_dir = args.videos_dir.resolve()
     if not videos_dir.is_dir():
@@ -78,6 +82,9 @@ def main() -> None:
         return
 
     api_key = load_api_key()
+    if not api_key:
+        args.workers = 1  # local Whisper already uses every CPU core
+        print("no ElevenLabs key: transcribing for free on this computer")
 
     print(f"transcribing {len(pending)} files with {args.workers} parallel workers")
     t0 = time.time()
