@@ -1,4 +1,8 @@
-# 51 Free Video Effects for Claude
+# Claude Effects and Animations
+
+Two free collections in one repo: **51 video effects** for your own footage (by [Vibha Ramprakash](https://github.com/Vibha-Ramprakash/claude-video-effects)) and **11 animation skills** that need no footage (by [Artem Novitckii](https://github.com/artemnovitckii/claude-animation-skills), in `animations/`).
+
+## Part 1: 51 Free Video Effects
 
 Free viral video effects for Instagram Reels, TikTok and YouTube Shorts, made inside Claude Code. Drop your video into Claude, type `/effects` and the name of an effect. That's the whole edit.
 
@@ -13,14 +17,14 @@ Made by [@vibha.in.progress](https://instagram.com/vibha.in.progress) 💛
 Open the Terminal app (or the terminal inside Claude Code) and paste:
 
 ```bash
-git clone https://github.com/Vibha-Ramprakash/claude-video-effects ~/.claude/skills/effects
+git clone https://github.com/Saijyothi916/claude-effects-and-animations ~/.claude/skills/effects
 ```
 
 On Windows (PowerShell), use `$HOME\.claude\skills\effects` instead of `~/.claude/skills/effects`.
 
 Then restart Claude Code. That's it.
 
-> Not sure how? Open Claude Code and paste: **"Install the skill from github.com/Vibha-Ramprakash/claude-video-effects into ~/.claude/skills/effects"**. Claude will do it for you.
+> Not sure how? Open Claude Code and paste: **"Install the skill from github.com/Saijyothi916/claude-effects-and-animations into ~/.claude/skills/effects"**. Claude will do it for you.
 
 ## Use it
 
@@ -114,7 +118,7 @@ Every effect follows your face. Anything that would cover your face goes behind 
 - No sounds or captions are added. Add those in CapCut.
 - My full edit style (sound design, captions, grade) lives in **[Hop Studio](https://vibha.is/ai-video-studio?source=effects-repo)**, the AI video editing studio that runs inside Claude.
 
-## Bonus: 11 animation skills (no footage needed)
+## Part 2: 11 animation skills (no footage needed)
 
 The `animations/` folder holds [Artem Novitckii's Claude animation skills](https://github.com/artemnovitckii/claude-animation-skills) (MIT, see `animations/LICENSE`). They make whole reels from a prompt, with no video of you: `/graph`, `/map-route`, `/breakdown`, `/minimalistic-graphics`, `/stick-figure`, `/zach-d-films`, `/zach-3d-films`, `/low-poly`, `/minecraft`, `/kurzgesagt` and `/dan-koe`.
 
