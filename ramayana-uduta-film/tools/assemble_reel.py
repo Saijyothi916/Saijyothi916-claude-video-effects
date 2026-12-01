@@ -21,7 +21,7 @@ os.makedirs(B, exist_ok=True)
 FIT = ("fps=30,scale=1080:1920:force_original_aspect_ratio=increase:flags=lanczos,crop=1080:1920,"
        "unsharp=5:5:0.6:5:5:0.0,eq=saturation=1.05:contrast=1.03,format=yuv420p")
 # the existing landscape blessing clip (1344x768): (start, end, centre-x of the portrait crop) per camera shot
-BLESSING_CUTS = [(2.5, 4.75, 0.50), (4.75, 10.875, 0.42), (10.875, 12.6, 0.48)]
+BLESSING_CUTS = [(2.5, 4.75, 0.57), (4.75, 10.875, 0.42), (10.875, 12.6, 0.57)]
 
 
 def dur(p):
@@ -75,7 +75,7 @@ for i, s in enumerate(shots):
         if not os.path.exists(src):
             if "--allow-missing" not in sys.argv:
                 sys.exit(f"missing {src}")
-            img = f"colab/reel_pack/{s['start_image']}" if s.get("start_image", "").startswith("start") else None
+            img = f"colab/reel_pack/{s['start_image']}" if (s.get("start_image") or "").startswith("start") else None
             if img is None:
                 run(["ffmpeg", "-v", "error", "-y", "-f", "lavfi", "-i", "color=c=black:s=1080x1920:r=30", "-t",
                      f"{need:.3f}", "-c:v", "libx264", "-pix_fmt", "yuv420p", out])
