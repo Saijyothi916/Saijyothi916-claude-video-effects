@@ -1,10 +1,11 @@
 # Claude Effects and Animations
 
-Three free collections in one repo:
+Four free collections in one repo:
 
 1. **51 video effects** for your own footage, by [Vibha Ramprakash](https://github.com/Vibha-Ramprakash/claude-video-effects)
 2. **11 animation skills** that need no footage, by [Artem Novitckii](https://github.com/artemnovitckii/claude-animation-skills), in `animations/`
 3. **A full video editor**: cuts, captions, color grading and narrated explainers, by [Assaf Kipnis](https://github.com/assafkip/claude-video-editor), in `video-editor/`
+4. **Sound effects from a request in words**, by [Leon Lin](https://github.com/Leonxlnx/earshot), in `sound-effects/`
 
 ## Part 1: 51 Free Video Effects
 
@@ -154,6 +155,31 @@ Then, inside Claude Code, from that folder:
 See `video-editor/README.md` for how to start a project.
 
 **Licence:** MIT with the Commons Clause, see `video-editor/LICENSE`. You may use it to make videos, including paid client work, but you may not sell the software itself or offer it as a paid service.
+
+## Part 4: earshot sound effects (sounds from a request in words)
+
+The `sound-effects/` folder holds [Leon Lin's earshot](https://github.com/Leonxlnx/earshot) (MIT, see `sound-effects/LICENSE`). Ask for a sound in words and it renders a new take from a catalogue of 922 designs: interface sounds, foley, ambience, game, film and motion effects, and drums. When the catalogue lacks what you need, `earshot build` makes it. It can also describe any sound file. It runs on your computer and the sounds are yours. It fills the gap left by the video effects above, which add no sound.
+
+To install:
+
+```bash
+pip install ~/.claude/skills/effects/sound-effects
+```
+
+Then, inside Claude Code, from that folder:
+
+```
+/plugin marketplace add ./
+/plugin install earshot
+```
+
+Try it:
+
+```bash
+earshot make "three variations of a footstep on gravel" -o step.ogg
+```
+
+See `sound-effects/README.md` for everything else it can do. Install it from this folder (or GitHub): the name `earshot` on PyPI belongs to another project.
 
 ## If something goes wrong
 Just tell Claude what you see ("the word covers my face", "it's too fast"). It will fix the plan and render again.
