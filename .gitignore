@@ -3,3 +3,14 @@ __pycache__/
 *.pyc
 .DS_Store
 scripts/fx_private.py
+reel3d/node_modules/
+reel3d/out/
+reel3d/public/*.mp4
+reel3d/public/*.webm
+edit/*/source.mp4
+edit/*/person.webm
+edit/*/*.wav
+edit/*/audio/voice.wav
+edit/*/verify/
+reel3d/public/avatar.jpg
+edit/*/audio/*.wav
