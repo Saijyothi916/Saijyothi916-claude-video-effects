@@ -2,16 +2,46 @@
  "below_voice_db": 16,
  "sounds": [
   {
-   "file": "edit/sql-reel/audio/pop.wav",
-   "at": 0.45,
+   "file": "edit/sql-reel/audio/impact.wav",
+   "at": 0.0,
    "start": 0.0,
-   "what": "hook card"
+   "what": "hook impact"
+  },
+  {
+   "file": "edit/sql-reel/audio/whoosh.wav",
+   "at": 0.08,
+   "start": 0.0,
+   "what": "ADS RUNNING slams in"
+  },
+  {
+   "file": "edit/sql-reel/audio/pop.wav",
+   "at": 1.0,
+   "start": 0.0,
+   "what": "NO RIGHT"
+  },
+  {
+   "file": "edit/sql-reel/audio/pop.wav",
+   "at": 1.3,
+   "start": 0.0,
+   "what": "CUSTOMERS?"
+  },
+  {
+   "file": "edit/sql-reel/audio/whoosh_down.wav",
+   "at": 3.0,
+   "start": 0.0,
+   "what": "hook flies away"
   },
   {
    "file": "edit/sql-reel/audio/coins.wav",
-   "at": 2.5,
+   "at": 3.45,
    "start": 0.0,
-   "what": "coins fly"
+   "what": "ad spend coins"
+  },
+  {
+   "file": "edit/sql-reel/audio/pop.wav",
+   "at": 4.2,
+   "start": 0.0,
+   "what": "customers x"
   },
   {
    "file": "edit/sql-reel/audio/impact.wav",

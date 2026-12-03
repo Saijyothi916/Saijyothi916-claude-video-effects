@@ -32,7 +32,7 @@ export const KEYWORDS = ['Ads', 'Ad', 'customers', 'Target', 'Audience', 'audien
 
 // Beats for the visuals (seconds)
 export const B = {
-  hook: [0.3, 4.95],
+  hook: [0.0, 4.95],
   reveal: [5.0, 10.9],
   everyone: [10.9, 12.85],
   right: [12.85, 16.2],

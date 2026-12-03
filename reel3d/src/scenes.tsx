@@ -14,44 +14,92 @@ const Stage: React.FC<{o: number; children: React.ReactNode; rx?: number; ry?: n
 
 const center = (y: number, w = 1080): React.CSSProperties => ({position: 'absolute', left: 0, width: w, top: y, display: 'flex', justifyContent: 'center'});
 
-// 1. Hook: money flying out of an ad
+// 1. Hook. 0-1 s impact (flash, shockwave, line 1 slams in from depth); 1-3 s 3D hook text held with
+// the face clear below; 3-5 s it flies back into depth and hands over to the ad-spend explanation.
+export const HookFlash: React.FC = () => {
+  const {t} = useT();
+  if (t > 1.2) return null;
+  const flash = interpolate(t, [0, 0.06, 0.35], [0, 0.85, 0], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'});
+  const ring = interpolate(t, [0.05, 0.9], [0, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp', easing: Easing.out(Easing.cubic)});
+  const streak = interpolate(t, [0, 0.6], [-1200, 1400], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp', easing: Easing.inOut(Easing.cubic)});
+  return (
+    <>
+      <div style={{position: 'absolute', left: 540 - 1400 * ring, top: 700 - 1400 * ring, width: 2800 * ring, height: 2800 * ring, borderRadius: '50%', border: `${10 * (1 - ring) + 2}px solid ${C.cyan}`, boxShadow: `0 0 60px ${C.cyan}, inset 0 0 60px ${C.violet}`, opacity: 1 - ring}} />
+      <div style={{position: 'absolute', left: streak, top: 0, width: 260, height: 1920, transform: 'skewX(-20deg)', background: 'linear-gradient(90deg, transparent, rgba(255,255,255,0.35), transparent)'}} />
+      <div style={{position: 'absolute', inset: 0, background: `radial-gradient(circle at 50% 35%, rgba(255,255,255,${flash}), rgba(140,200,255,${flash * 0.6}) 60%)`}} />
+    </>
+  );
+};
+
 const Hook: React.FC = () => {
   const {t, f, fps} = useT();
-  const o = vis(t, B.hook[0], B.hook[1], 0.4, 0.25);
-  const s1 = sp(f, fps, 0.45);
-  const s2 = sp(f, fps, 2.5);
-  const coins = new Array(14).fill(0).map((_, i) => {
-    const st = 2.5 + i * 0.12;
-    const p = interpolate(t, [st, st + 1.6], [0, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'});
+  const o = vis(t, 0.0, 3.35, 0.05, 0.3);
+  const s1 = sp(f, fps, 0.08, 11);
+  const w2 = sp(f, fps, 1.0, 12);
+  const w3 = sp(f, fps, 1.3, 12);
+  const away = interpolate(t, [3.0, 3.35], [0, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp', easing: Easing.in(Easing.cubic)});
+  const float = Math.sin(t * 2.2) * 6;
+  return (
+    <Stage o={o} rx={Math.sin(t * 1.4) * 4 - away * 30} ry={Math.sin(t * 0.9) * 6} z={-away * 1400}>
+      <div style={{...center(196), transform: `translateZ(${(1 - s1) * -1400}px) rotateX(${(1 - s1) * 60}deg) translateY(${float}px)`, opacity: Math.min(1, s1 * 1.5)}}>
+        <Text3D size={124} side="#1b2a7a" depth={16} color={C.white}>
+          ADS <span style={{color: C.cyan}}>RUNNING</span>
+        </Text3D>
+      </div>
+      <div style={{...center(352), gap: 22, transform: `translateY(${float * 0.6}px)`}}>
+        <div style={{transform: `translateZ(${(1 - w2) * -900}px) rotateY(${(1 - w2) * -70}deg)`, opacity: w2}}>
+          <Text3D size={104} side="#6a1556" depth={14} color={C.pink}>
+            NO RIGHT
+          </Text3D>
+        </div>
+        <div style={{transform: `translateZ(${(1 - w3) * -900}px) rotateY(${(1 - w3) * 70}deg)`, opacity: w3}}>
+          <Text3D size={104} side="#6a4a00" depth={14} color={C.gold} reflect>
+            CUSTOMERS?
+          </Text3D>
+        </div>
+      </div>
+    </Stage>
+  );
+};
+
+// 3-5 s: hand-over into the explanation: ad spend going up, right customers not coming
+const Spend: React.FC = () => {
+  const {t, f, fps} = useT();
+  const o = vis(t, 3.3, 4.95, 0.35, 0.2);
+  const s1 = sp(f, fps, 3.3, 13);
+  const x = sp(f, fps, 4.2, 12);
+  const coins = new Array(10).fill(0).map((_, i) => {
+    const st = 3.45 + i * 0.1;
+    const p = interpolate(t, [st, st + 1.3], [0, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'});
     if (p <= 0) return null;
     const side = i % 2 ? 1 : -1;
-    const x = 540 + side * (160 + random(`cx${i}`) * 260) * p;
-    const y = 470 - Math.sin(p * Math.PI) * (150 + random(`cy${i}`) * 120) + p * 300;
+    const cx = 330 + side * (60 + random(`cx${i}`) * 200) * p;
+    const cy = 300 - Math.sin(p * Math.PI) * (120 + random(`cy${i}`) * 80);
     return (
-      <div key={i} style={{position: 'absolute', left: x - 34, top: y, width: 68, height: 68, borderRadius: '50%', transform: `perspective(400px) rotateY(${p * 720 + i * 40}deg)`, background: `radial-gradient(circle at 35% 30%, #fff6c8, ${C.gold} 45%, #b07800)`, border: '3px solid #ffe28a', boxShadow: '0 12px 20px rgba(0,0,0,0.5)', display: 'flex', alignItems: 'center', justifyContent: 'center', fontFamily: FONT_UI, fontWeight: 900, fontSize: 38, color: '#7a4a00', opacity: 1 - p * 0.3}}>
+      <div key={i} style={{position: 'absolute', left: cx - 30, top: cy, width: 60, height: 60, borderRadius: '50%', transform: `rotateY(${p * 720 + i * 40}deg)`, background: `radial-gradient(circle at 35% 30%, #fff6c8, ${C.gold} 45%, #b07800)`, border: '3px solid #ffe28a', boxShadow: '0 12px 20px rgba(0,0,0,0.5)', display: 'flex', alignItems: 'center', justifyContent: 'center', fontFamily: FONT_UI, fontWeight: 900, fontSize: 34, color: '#7a4a00', opacity: 1 - p * 0.4}}>
         ₹
       </div>
     );
   });
   return (
-    <Stage o={o} rx={interpolate(s1, [0, 1], [40, 6])} ry={Math.sin(t) * 6}>
-      <div style={{...center(225), transform: `scale(${0.6 + 0.4 * s1})`}}>
-        <Glass style={{position: 'relative', padding: '22px 40px', display: 'flex', alignItems: 'center', gap: 22}} glow={C.pink}>
-          <Icon name="ad" size={84} color={C.pink} />
-          <Text3D size={92} side="#6a1556" color={C.white}>
-            ADS
-          </Text3D>
-          <Text3D size={92} side="#6a4a00" color={C.gold}>
-            ₹ ↑
+    <Stage o={o}>
+      <div style={{position: 'absolute', left: 120, top: 330, transform: `translateZ(${(1 - s1) * -600}px) rotateY(${12 - (1 - s1) * 60}deg)`, opacity: s1}}>
+        <Glass style={{position: 'relative', padding: '20px 30px', display: 'flex', alignItems: 'center', gap: 16}} glow={C.gold}>
+          <Icon name="ad" size={70} color={C.gold} />
+          <Text3D size={70} side="#6a4a00" color={C.gold} depth={10}>
+            ₹ SPEND ↑
           </Text3D>
         </Glass>
       </div>
-      <div style={{...center(400), opacity: s2, transform: `translateY(${(1 - s2) * 40}px)`}}>
-        <Text3D size={64} side="#5a1020" color="#FF6B8A" reflect>
-          MONEY SPENT
-        </Text3D>
-      </div>
       {coins}
+      <div style={{position: 'absolute', left: 600, top: 330, transform: `translateZ(${(1 - x) * -600}px) rotateY(${-12 + (1 - x) * 60}deg)`, opacity: x}}>
+        <Glass style={{position: 'relative', padding: '20px 30px', display: 'flex', alignItems: 'center', gap: 16}} glow="#FF4F6A">
+          <Icon name="x" size={64} color="#FF6B8A" stroke={3} />
+          <Text3D size={58} side="#5a1020" color="#FF6B8A" depth={9}>
+            CUSTOMERS
+          </Text3D>
+        </Glass>
+      </div>
     </Stage>
   );
 };
@@ -521,6 +569,7 @@ const CTA: React.FC = () => {
 export const Scenes: React.FC = () => (
   <>
     <Hook />
+    <Spend />
     <Reveal />
     <Everyone />
     <Target />

@@ -1,7 +1,7 @@
 import React, {useEffect, useState} from 'react';
 import {AbsoluteFill, OffthreadVideo, staticFile, interpolate, Easing, continueRender, delayRender, getInputProps} from 'remotion';
 import {World, FrontFloaters} from './world';
-import {Scenes} from './scenes';
+import {Scenes, HookFlash} from './scenes';
 import {C, FONT_TE, useT} from './ui';
 import {LINES, KEYWORDS} from './data';
 
@@ -27,40 +27,44 @@ const useFonts = () => {
 
 // Virtual camera on the subject: shot changes land on pauses, slow push-ins in between.
 // [start, scale, translateY]; the face stays below the stage and above the subtitle band.
+// Virtual camera on the subject. Scale never exceeds 1.04 and the subject is only moved DOWN in the frame,
+// so the whole head and hair always stay inside the frame (checked by the hair-top audit).
+// [start, scale, translateY]; changes land on pauses.
 const SHOTS: [number, number, number][] = [
-  [0, 1.06, 300],
-  [4.1, 1.0, 330],
-  [5.0, 1.0, 370],
-  [10.85, 1.04, 330],
+  [0, 1.0, 330],
+  [5.0, 1.0, 340],
+  [10.85, 1.02, 330],
   [12.8, 1.0, 340],
-  [16.2, 1.07, 320],
+  [16.2, 1.03, 330],
   [18.45, 1.0, 340],
-  [24.0, 1.06, 320],
+  [24.0, 1.03, 330],
   [25.9, 1.0, 340],
-  [34.2, 1.03, 335],
-  [40.9, 1.07, 320],
+  [34.2, 1.02, 335],
+  [40.9, 1.03, 330],
   [44.5, 1.0, 340],
-  [48.6, 1.04, 330],
-  [53.0, 1.0, 360],
-  [56.9, 1.05, 330],
+  [48.6, 1.02, 335],
+  [53.0, 1.0, 345],
+  [56.9, 1.03, 335],
 ];
+export const MAX_SCALE = 1.04;
 
 const shotAt = (t: number) => {
+  // opening: subtle push-in 1.00 -> 1.04 over the hook (0-3 s), eases back before the reveal
+  if (t < 5.0) {
+    const push = interpolate(t, [0, 3.0, 4.2, 5.0], [1.0, 1.04, 1.04, 1.0], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp', easing: Easing.inOut(Easing.cubic)});
+    return {scale: push, ty: 330};
+  }
   let i = 0;
   for (let k = 0; k < SHOTS.length; k++) if (t >= SHOTS[k][0]) i = k;
   const [st, sc, ty] = SHOTS[i];
   const next = i + 1 < SHOTS.length ? SHOTS[i + 1][0] : 60;
   const p = Math.min(1, (t - st) / Math.max(0.5, next - st));
-  // the reveal crane is a smooth move, other changes are hard cuts on pauses
-  if (i === 2) {
+  if (i === 1) {
+    // the reveal crane (5.0-6.2 s) moves the subject a little lower as the wall comes down
     const c = interpolate(t, [4.95, 6.2], [0, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp', easing: Easing.inOut(Easing.cubic)});
-    return {scale: 1.0 + 0.012 * p, ty: 330 + 40 * c};
+    return {scale: 1.0, ty: 330 + 10 * c};
   }
-  if (i === 3) {
-    const c = interpolate(t, [10.85, 11.5], [0, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp', easing: Easing.inOut(Easing.cubic)});
-    return {scale: 1.0 + 0.04 * c, ty: 370 - 40 * c};
-  }
-  return {scale: sc * (1 + 0.02 * p), ty};
+  return {scale: Math.min(MAX_SCALE, sc * (1 + 0.01 * p)), ty};
 };
 
 const Person: React.FC = () => {
@@ -70,16 +74,16 @@ const Person: React.FC = () => {
   return (
     <AbsoluteFill style={{transform: `translateY(${ty}px) scale(${scale})`, transformOrigin: '500px 720px'}}>
       <OffthreadVideo
-        src={staticFile('person.webm')}
+        src={staticFile('person_v2.webm')}
         transparent
         muted
         style={{position: 'absolute', width: 1080, height: 1920, filter: 'drop-shadow(0 0 18px rgba(120,170,255,0.55)) drop-shadow(0 30px 40px rgba(0,0,0,0.6))'}}
       />
       {/* lower body touches the source frame edges: keep it fully opaque so arms never thin out */}
       <OffthreadVideo
-        src={staticFile('source.mp4')}
+        src={staticFile('person_v2.webm')}
         muted
-        style={{position: 'absolute', width: 1080, height: 1920, WebkitMaskImage: 'linear-gradient(to bottom, transparent 1120px, black 1260px)', maskImage: 'linear-gradient(to bottom, transparent 1120px, black 1260px)', filter: 'contrast(1.06) saturate(1.06) brightness(1.02)'}}
+        style={{position: 'absolute', width: 1080, height: 1920, WebkitMaskImage: 'linear-gradient(to bottom, transparent 1120px, black 1260px)', maskImage: 'linear-gradient(to bottom, transparent 1120px, black 1260px)'}}
       />
     </AbsoluteFill>
   );
@@ -143,6 +147,7 @@ export const Reel: React.FC = () => {
     <AbsoluteFill style={{background: C.bg0}}>
       <style>{fontCss}</style>
       <World />
+      <HookFlash />
       <Person />
       <FrontFloaters />
       <Scenes />
