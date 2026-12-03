@@ -102,9 +102,9 @@ export const ProfileWall: React.FC = () => {
   const op = t < 4.9 ? 1 : 0.42 + 0.58 * full;
   const tiles = [
     {i: 'target', c: C.cyan, l: 'TARGETING'},
-    {i: 'chart', c: C.violet, l: 'ANALYTICS'},
-    {i: 'megaphone', c: C.pink, l: 'META ADS'},
-    {i: 'db', c: C.lime, l: 'DATA'},
+    {i: 'megaphone', c: C.violet, l: 'AD TIPS'},
+    {i: 'ad', c: C.pink, l: 'META ADS'},
+    {i: 'store', c: C.lime, l: 'BUSINESS'},
     {i: 'bulb', c: C.gold, l: 'TIPS'},
     {i: 'leads', c: C.cyan, l: 'LEADS'},
   ];
@@ -130,7 +130,7 @@ export const ProfileWall: React.FC = () => {
             </div>
             <div>
               <div style={{fontFamily: FONT_UI, fontWeight: 900, fontSize: 54, color: C.white, letterSpacing: '0.01em'}}>Jyo.analytics</div>
-              <div style={{fontFamily: FONT_UI, fontWeight: 600, fontSize: 28, color: '#b9c6ff', marginTop: 6}}>Digital Marketing · Data · AI</div>
+              <div style={{fontFamily: FONT_UI, fontWeight: 600, fontSize: 28, color: '#b9c6ff', marginTop: 6}}>Practical Digital Marketing Tips</div>
               <div style={{display: 'flex', gap: 12, marginTop: 16}}>
                 <div style={{padding: '10px 26px', borderRadius: 14, background: `linear-gradient(90deg, ${C.violet}, ${C.pink})`, fontFamily: FONT_UI, fontWeight: 800, fontSize: 24, color: '#fff'}}>Follow</div>
                 <div style={{padding: '10px 26px', borderRadius: 14, background: 'rgba(255,255,255,0.14)', fontFamily: FONT_UI, fontWeight: 800, fontSize: 24, color: '#fff'}}>Message</div>
@@ -142,8 +142,8 @@ export const ProfileWall: React.FC = () => {
             {[
               ['megaphone', 'Meta Ads', C.pink],
               ['target', 'Audience', C.cyan],
-              ['chart', 'Analytics', C.violet],
-              ['bulb', 'AI Tools', C.gold],
+              ['leads', 'Leads', C.violet],
+              ['store', 'Business', C.gold],
             ].map(([ic, lb, col], k) => (
               <div key={k} style={{display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 8, transform: `translateY(${Math.sin(t * 1.4 + k) * 5}px)`}}>
                 <div style={{width: 112, height: 112, borderRadius: '50%', border: `3px solid ${col}`, display: 'flex', alignItems: 'center', justifyContent: 'center', background: `${col}22`, boxShadow: `0 0 20px ${col}55`}}>

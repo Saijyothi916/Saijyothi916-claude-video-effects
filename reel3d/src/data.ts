@@ -24,11 +24,11 @@ export const LINES: Line[] = [
   {s: 48.72, e: 52.8, t: 'Right Audience + Right Ad = Better Chances of Getting Quality Leads.'},
   {s: 53.18, e: 56.76, t: 'మీ business కి Target Audience ఎలా select చేయాలో తెలుసుకోవాలా?'},
   {s: 57.12, e: 58.0, t: 'Comment చేయండి “AUDIENCE”.'},
-  {s: 58.0, e: 59.9, t: 'Follow Jyo.analytics'},
+  {s: 58.0, e: 59.9, t: 'Follow Jyo.analytics for practical Digital Marketing tips!'},
 ];
 
 // Words highlighted in subtitles (English keywords)
-export const KEYWORDS = ['Ads', 'Ad', 'customers', 'Target', 'Audience', 'audience', 'Hyderabad', 'Boutique', 'Meta', 'Location,', 'Age,', 'Interests', 'filters', 'actual', 'Right', 'Quality', 'Leads.', '“AUDIENCE”.', 'Jyo.analytics', 'people', 'people,', 'product', 'products', 'collection', 'select', 'targeting'];
+export const KEYWORDS = ['Ads', 'Ad', 'customers', 'Target', 'Audience', 'audience', 'Hyderabad', 'Boutique', 'Meta', 'Location,', 'Age,', 'Interests', 'filters', 'actual', 'Right', 'Quality', 'Leads.', '“AUDIENCE”.', 'Jyo.analytics', 'Digital', 'Marketing', 'people', 'people,', 'product', 'products', 'collection', 'select', 'targeting'];
 
 // Beats for the visuals (seconds)
 export const B = {
