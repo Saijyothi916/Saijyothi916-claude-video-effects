@@ -74,14 +74,14 @@ const Person: React.FC = () => {
   return (
     <AbsoluteFill style={{transform: `translateY(${ty}px) scale(${scale})`, transformOrigin: '500px 720px'}}>
       <OffthreadVideo
-        src={staticFile('person_v2.webm')}
+        src={staticFile('person_v3.webm')}
         transparent
         muted
-        style={{position: 'absolute', width: 1080, height: 1920, filter: 'drop-shadow(0 0 18px rgba(120,170,255,0.55)) drop-shadow(0 30px 40px rgba(0,0,0,0.6))'}}
+        style={{position: 'absolute', width: 1080, height: 1920, filter: 'drop-shadow(0 0 16px rgba(120,170,255,0.55))'}}
       />
       {/* lower body touches the source frame edges: keep it fully opaque so arms never thin out */}
       <OffthreadVideo
-        src={staticFile('person_v2.webm')}
+        src={staticFile('person_v3.webm')}
         muted
         style={{position: 'absolute', width: 1080, height: 1920, WebkitMaskImage: 'linear-gradient(to bottom, transparent 1120px, black 1260px)', maskImage: 'linear-gradient(to bottom, transparent 1120px, black 1260px)'}}
       />

@@ -93,11 +93,9 @@ export const Glass: React.FC<{style?: React.CSSProperties; children?: React.Reac
     style={{
       position: 'absolute',
       borderRadius: radius,
-      background: 'linear-gradient(150deg, rgba(150,180,255,0.20) 0%, rgba(60,80,200,0.10) 45%, rgba(20,20,60,0.35) 100%)',
+      background: 'linear-gradient(150deg, rgba(150,180,255,0.20) 0%, rgba(60,80,200,0.10) 45%, rgba(14,16,50,0.72) 100%)',
       border: `2px solid ${C.glassEdge}`,
       boxShadow: `0 30px 60px rgba(0,0,0,0.55), 0 0 40px ${glow}33, inset 0 2px 0 rgba(255,255,255,0.35), inset 0 -20px 40px rgba(0,0,0,0.25)`,
-      backdropFilter: 'blur(14px)',
-      WebkitBackdropFilter: 'blur(14px)',
       overflow: 'hidden',
       ...style,
     }}
