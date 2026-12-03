@@ -1,7 +1,7 @@
 import React from 'react';
 import {interpolate, Easing, random} from 'remotion';
 import {C, FONT_UI, FONT_DISPLAY, FONT_MONO, Glass, Icon, Text3D, Chip, useT, sp, ramp, rampOut, vis} from './ui';
-import {B} from './data';
+import {B, HOOK} from './data';
 
 // Stage = the zone above the head (y ~200-580). Sides: x 24-250 / 800-960 from y 600.
 const Stage: React.FC<{o: number; children: React.ReactNode; rx?: number; ry?: number; z?: number}> = ({o, children, rx = 0, ry = 0, z = 0}) =>
@@ -31,32 +31,39 @@ export const HookFlash: React.FC = () => {
   );
 };
 
-const Hook: React.FC = () => {
+// Hook words in Telugu, each revealed when the matching word is spoken (times from data.ts HOOK).
+const HookWord: React.FC<{w: string; at: number; color: string; side: string; size: number}> = ({w, at, color, side, size}) => {
   const {t, f, fps} = useT();
-  const o = vis(t, 0.0, 3.35, 0.05, 0.3);
-  const s1 = sp(f, fps, 0.08, 11);
-  const w2 = sp(f, fps, 1.0, 12);
-  const w3 = sp(f, fps, 1.3, 12);
-  const away = interpolate(t, [3.0, 3.35], [0, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp', easing: Easing.in(Easing.cubic)});
+  if (t < at - 0.02) return null; // never before it is spoken
+  const s = sp(f, fps, at, 12);
+  return (
+    <div style={{transform: `translateZ(${(1 - s) * -900}px) rotateX(${(1 - s) * 55}deg)`, opacity: Math.min(1, s * 1.6)}}>
+      <Text3D size={size} side={side} depth={14} color={color} font={`NotoTe, ${FONT_DISPLAY}`} ls={0}>
+        {w}
+      </Text3D>
+    </div>
+  );
+};
+
+const Hook: React.FC = () => {
+  const {t} = useT();
+  const end = HOOK.end;
+  const o = vis(t, 0.0, end, 0.05, 0.3);
+  const away = interpolate(t, [end - 0.3, end], [0, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp', easing: Easing.in(Easing.cubic)});
   const float = Math.sin(t * 2.2) * 6;
   return (
-    <Stage o={o} rx={Math.sin(t * 1.4) * 4 - away * 30} ry={Math.sin(t * 0.9) * 6} z={-away * 1400}>
-      <div style={{...center(196), transform: `translateZ(${(1 - s1) * -1400}px) rotateX(${(1 - s1) * 60}deg) translateY(${float}px)`, opacity: Math.min(1, s1 * 1.5)}}>
-        <Text3D size={124} side="#1b2a7a" depth={16} color={C.white}>
-          ADS <span style={{color: C.cyan}}>RUNNING</span>
-        </Text3D>
+    <Stage o={o} rx={Math.sin(t * 1.4) * 4 - away * 30} ry={Math.sin(t * 0.9) * 5} z={-away * 1400}>
+      <div style={{...center(190), gap: 20, transform: `translateY(${float}px)`}}>
+        <HookWord w="Ads కి" at={HOOK.w[0]} color={C.cyan} side="#0a3a66" size={104} />
+        <HookWord w="డబ్బులు" at={HOOK.w[1]} color={C.gold} side="#6a4a00" size={104} />
       </div>
-      <div style={{...center(352), gap: 22, transform: `translateY(${float * 0.6}px)`}}>
-        <div style={{transform: `translateZ(${(1 - w2) * -900}px) rotateY(${(1 - w2) * -70}deg)`, opacity: w2}}>
-          <Text3D size={104} side="#6a1556" depth={14} color={C.pink}>
-            NO RIGHT
-          </Text3D>
-        </div>
-        <div style={{transform: `translateZ(${(1 - w3) * -900}px) rotateY(${(1 - w3) * 70}deg)`, opacity: w3}}>
-          <Text3D size={104} side="#6a4a00" depth={14} color={C.gold}>
-            CUSTOMERS?
-          </Text3D>
-        </div>
+      <div style={{...center(330), gap: 20, transform: `translateY(${float * 0.8}px)`}}>
+        <HookWord w="పోతున్నాయా?" at={HOOK.w[2]} color={C.white} side="#26208a" size={96} />
+      </div>
+      <div style={{...center(462), gap: 18, transform: `translateY(${float * 0.6}px)`}}>
+        <HookWord w="కానీ" at={HOOK.w[3]} color={C.white} side="#26208a" size={72} />
+        <HookWord w="Customers" at={HOOK.w[4]} color={C.pink} side="#6a1556" size={72} />
+        <HookWord w="రావట్లేదా?" at={HOOK.w[5]} color={C.white} side="#26208a" size={72} />
       </div>
     </Stage>
   );
@@ -569,7 +576,6 @@ const CTA: React.FC = () => {
 export const Scenes: React.FC = () => (
   <>
     <Hook />
-    <Spend />
     <Reveal />
     <Everyone />
     <Target />

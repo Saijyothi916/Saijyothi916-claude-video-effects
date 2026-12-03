@@ -1,0 +1,1128 @@
+{
+"speed": 1.12,
+"segments": [
+[
+0.5333333333333333,
+2.1
+],
+[
+2.4,
+3.9
+],
+[
+4.133333333333334,
+6.1
+],
+[
+6.433333333333334,
+7.433333333333334
+],
+[
+7.5,
+8.033333333333333
+],
+[
+8.366666666666667,
+9.4
+],
+[
+9.466666666666667,
+10.9
+],
+[
+11.133333333333333,
+12.666666666666666
+],
+[
+12.9,
+18.366666666666667
+],
+[
+18.533333333333335,
+19.2
+],
+[
+19.2,
+20.833333333333332
+],
+[
+21.033333333333335,
+23.866666666666667
+],
+[
+24.1,
+25.833333333333332
+],
+[
+26.033333333333335,
+26.9
+],
+[
+26.966666666666665,
+27.833333333333332
+],
+[
+28.0,
+29.233333333333334
+],
+[
+29.333333333333332,
+32.03333333333333
+],
+[
+32.233333333333334,
+34.1
+],
+[
+34.3,
+38.43333333333333
+],
+[
+38.6,
+39.36666666666667
+],
+[
+39.46666666666667,
+40.86666666666667
+],
+[
+41.1,
+44.333333333333336
+],
+[
+44.6,
+47.46666666666667
+],
+[
+47.666666666666664,
+48.53333333333333
+],
+[
+48.666666666666664,
+49.56666666666667
+],
+[
+50.233333333333334,
+50.833333333333336
+],
+[
+50.833333333333336,
+52.93333333333333
+],
+[
+53.1,
+54.166666666666664
+],
+[
+54.2,
+56.86666666666667
+],
+[
+57.06666666666667,
+58.766666666666666
+]
+],
+"duration": 47.08333333333331,
+"words": [
+{
+"text": "అక్కా…",
+"start": 0.0,
+"end": 0.06,
+"src_start": 0.0,
+"src_end": 0.6,
+"line": 0
+},
+{
+"text": "నా",
+"start": 0.06,
+"end": 0.667,
+"src_start": 0.6,
+"src_end": 1.28,
+"line": 0
+},
+{
+"text": "Ads",
+"start": 0.685,
+"end": 1.024,
+"src_start": 1.3,
+"src_end": 1.68,
+"line": 0
+},
+{
+"text": "కి",
+"start": 1.068,
+"end": 1.345,
+"src_start": 1.73,
+"src_end": 2.04,
+"line": 0
+},
+{
+"text": "చాలా",
+"start": 1.452,
+"end": 1.81,
+"src_start": 2.46,
+"src_end": 2.861,
+"line": 0
+},
+{
+"text": "money",
+"start": 1.81,
+"end": 1.953,
+"src_start": 2.861,
+"src_end": 3.021,
+"line": 0
+},
+{
+"text": "spend",
+"start": 1.953,
+"end": 2.203,
+"src_start": 3.021,
+"src_end": 3.301,
+"line": 0
+},
+{
+"text": "చేస్తున్నాను.",
+"start": 2.203,
+"end": 2.614,
+"src_start": 3.301,
+"src_end": 3.761,
+"line": 0
+},
+{
+"text": "కానీ",
+"start": 2.614,
+"end": 3.102,
+"src_start": 3.761,
+"src_end": 4.541,
+"line": 1
+},
+{
+"text": "సరైన",
+"start": 3.102,
+"end": 3.495,
+"src_start": 4.541,
+"src_end": 4.981,
+"line": 1
+},
+{
+"text": "customers",
+"start": 3.495,
+"end": 3.924,
+"src_start": 4.981,
+"src_end": 5.461,
+"line": 1
+},
+{
+"text": "రావట్లేదు.",
+"start": 3.924,
+"end": 4.44,
+"src_start": 5.461,
+"src_end": 6.04,
+"line": 1
+},
+{
+"text": "ఏం",
+"start": 4.545,
+"end": 4.769,
+"src_start": 6.49,
+"src_end": 6.741,
+"line": 2
+},
+{
+"text": "చేయాలి",
+"start": 4.769,
+"end": 5.459,
+"src_start": 6.741,
+"src_end": 7.581,
+"line": 2
+},
+{
+"text": "అని?",
+"start": 5.459,
+"end": 5.656,
+"src_start": 7.581,
+"src_end": 7.801,
+"line": 2
+},
+{
+"text": "ఇది",
+"start": 5.674,
+"end": 5.789,
+"src_start": 7.821,
+"src_end": 7.95,
+"line": 3
+},
+{
+"text": "common",
+"start": 5.912,
+"end": 6.377,
+"src_start": 8.422,
+"src_end": 8.942,
+"line": 3
+},
+{
+"text": "doubt,",
+"start": 6.377,
+"end": 6.698,
+"src_start": 8.942,
+"src_end": 9.302,
+"line": 3
+},
+{
+"text": "అందరికీ",
+"start": 6.842,
+"end": 7.282,
+"src_start": 9.53,
+"src_end": 10.022,
+"line": 3
+},
+{
+"text": "వస్తుంది",
+"start": 7.282,
+"end": 7.657,
+"src_start": 10.022,
+"src_end": 10.442,
+"line": 3
+},
+{
+"text": "కదా.",
+"start": 7.657,
+"end": 8.003,
+"src_start": 10.442,
+"src_end": 10.83,
+"line": 3
+},
+{
+"text": "ఒకటి",
+"start": 8.098,
+"end": 8.395,
+"src_start": 11.17,
+"src_end": 11.502,
+"line": 4
+},
+{
+"text": "చెప్తాను,",
+"start": 8.395,
+"end": 8.77,
+"src_start": 11.502,
+"src_end": 11.922,
+"line": 4
+},
+{
+"text": "గుర్తుపెట్టుకోండి.",
+"start": 8.77,
+"end": 9.384,
+"src_start": 11.922,
+"src_end": 12.61,
+"line": 4
+},
+{
+"text": "మీ",
+"start": 9.508,
+"end": 9.722,
+"src_start": 12.982,
+"src_end": 13.222,
+"line": 5
+},
+{
+"text": "Ad",
+"start": 9.722,
+"end": 9.901,
+"src_start": 13.222,
+"src_end": 13.422,
+"line": 5
+},
+{
+"text": "అందరికీ",
+"start": 9.901,
+"end": 10.347,
+"src_start": 13.422,
+"src_end": 13.922,
+"line": 5
+},
+{
+"text": "కనిపించాల్సిన",
+"start": 10.347,
+"end": 10.955,
+"src_start": 13.922,
+"src_end": 14.603,
+"line": 5
+},
+{
+"text": "అవసరం",
+"start": 10.973,
+"end": 11.241,
+"src_start": 14.623,
+"src_end": 14.923,
+"line": 5
+},
+{
+"text": "లేదు.",
+"start": 11.241,
+"end": 11.526,
+"src_start": 14.923,
+"src_end": 15.243,
+"line": 5
+},
+{
+"text": "మీ",
+"start": 11.526,
+"end": 11.687,
+"src_start": 15.243,
+"src_end": 15.423,
+"line": 6
+},
+{
+"text": "product",
+"start": 11.687,
+"end": 12.077,
+"src_start": 15.423,
+"src_end": 15.86,
+"line": 6
+},
+{
+"text": "కొనగలిగే",
+"start": 12.131,
+"end": 12.634,
+"src_start": 15.92,
+"src_end": 16.483,
+"line": 6
+},
+{
+"text": "సరైన",
+"start": 12.634,
+"end": 13.062,
+"src_start": 16.483,
+"src_end": 16.963,
+"line": 6
+},
+{
+"text": "people",
+"start": 13.062,
+"end": 13.419,
+"src_start": 16.963,
+"src_end": 17.363,
+"line": 6
+},
+{
+"text": "కి",
+"start": 13.419,
+"end": 13.667,
+"src_start": 17.363,
+"src_end": 17.64,
+"line": 6
+},
+{
+"text": "కనిపించాలి.",
+"start": 13.693,
+"end": 14.396,
+"src_start": 17.67,
+"src_end": 18.623,
+"line": 6
+},
+{
+"text": "దీన్నే",
+"start": 14.396,
+"end": 14.839,
+"src_start": 18.623,
+"src_end": 19.12,
+"line": 7
+},
+{
+"text": "Target",
+"start": 14.955,
+"end": 15.42,
+"src_start": 19.25,
+"src_end": 19.77,
+"line": 7
+},
+{
+"text": "Audience",
+"start": 15.455,
+"end": 15.861,
+"src_start": 19.81,
+"src_end": 20.264,
+"line": 7
+},
+{
+"text": "అంటారు.",
+"start": 15.861,
+"end": 16.312,
+"src_start": 20.264,
+"src_end": 20.77,
+"line": 7
+},
+{
+"text": "For",
+"start": 16.411,
+"end": 16.504,
+"src_start": 21.08,
+"src_end": 21.184,
+"line": 8
+},
+{
+"text": "example,",
+"start": 16.504,
+"end": 16.982,
+"src_start": 21.184,
+"src_end": 21.72,
+"line": 8
+},
+{
+"text": "మీకు",
+"start": 17.071,
+"end": 17.218,
+"src_start": 21.82,
+"src_end": 21.984,
+"line": 8
+},
+{
+"text": "Hyderabad",
+"start": 17.218,
+"end": 17.611,
+"src_start": 21.984,
+"src_end": 22.424,
+"line": 8
+},
+{
+"text": "లో",
+"start": 17.611,
+"end": 17.771,
+"src_start": 22.424,
+"src_end": 22.604,
+"line": 8
+},
+{
+"text": "ఒక",
+"start": 17.789,
+"end": 18.057,
+"src_start": 22.624,
+"src_end": 22.924,
+"line": 8
+},
+{
+"text": "Boutique",
+"start": 18.057,
+"end": 18.361,
+"src_start": 22.924,
+"src_end": 23.264,
+"line": 8
+},
+{
+"text": "ఉందనుకోండి.",
+"start": 18.361,
+"end": 18.848,
+"src_start": 23.264,
+"src_end": 23.81,
+"line": 8
+},
+{
+"text": "మీ",
+"start": 18.974,
+"end": 19.135,
+"src_start": 24.184,
+"src_end": 24.364,
+"line": 9
+},
+{
+"text": "target",
+"start": 19.135,
+"end": 19.545,
+"src_start": 24.364,
+"src_end": 24.824,
+"line": 9
+},
+{
+"text": "audience",
+"start": 19.545,
+"end": 19.867,
+"src_start": 24.824,
+"src_end": 25.184,
+"line": 9
+},
+{
+"text": "ఎవరు?",
+"start": 19.97,
+"end": 20.51,
+"src_start": 25.3,
+"src_end": 26.105,
+"line": 9
+},
+{
+"text": "మీ",
+"start": 20.51,
+"end": 20.725,
+"src_start": 26.105,
+"src_end": 26.345,
+"line": 10
+},
+{
+"text": "products",
+"start": 20.725,
+"end": 21.158,
+"src_start": 26.345,
+"src_end": 26.83,
+"line": 10
+},
+{
+"text": "కొనడానికి",
+"start": 21.268,
+"end": 21.92,
+"src_start": 27.02,
+"src_end": 27.75,
+"line": 10
+},
+{
+"text": "interest",
+"start": 22.048,
+"end": 22.409,
+"src_start": 28.06,
+"src_end": 28.465,
+"line": 10
+},
+{
+"text": "ఉన్న",
+"start": 22.409,
+"end": 22.624,
+"src_start": 28.465,
+"src_end": 28.705,
+"line": 10
+},
+{
+"text": "people,",
+"start": 22.624,
+"end": 22.981,
+"src_start": 28.705,
+"src_end": 29.105,
+"line": 10
+},
+{
+"text": "మీ",
+"start": 22.981,
+"end": 23.338,
+"src_start": 29.105,
+"src_end": 29.605,
+"line": 11
+},
+{
+"text": "business",
+"start": 23.338,
+"end": 23.749,
+"src_start": 29.605,
+"src_end": 30.065,
+"line": 11
+},
+{
+"text": "location",
+"start": 23.749,
+"end": 24.213,
+"src_start": 30.065,
+"src_end": 30.585,
+"line": 11
+},
+{
+"text": "కి",
+"start": 24.213,
+"end": 24.427,
+"src_start": 30.585,
+"src_end": 30.825,
+"line": 11
+},
+{
+"text": "దగ్గరగా",
+"start": 24.427,
+"end": 24.892,
+"src_start": 30.825,
+"src_end": 31.346,
+"line": 11
+},
+{
+"text": "ఉండే",
+"start": 24.892,
+"end": 25.071,
+"src_start": 31.346,
+"src_end": 31.546,
+"line": 11
+},
+{
+"text": "customers,",
+"start": 25.071,
+"end": 25.458,
+"src_start": 31.546,
+"src_end": 31.98,
+"line": 11
+},
+{
+"text": "మీ",
+"start": 25.557,
+"end": 25.749,
+"src_start": 32.29,
+"src_end": 32.506,
+"line": 12
+},
+{
+"text": "collection",
+"start": 25.749,
+"end": 26.178,
+"src_start": 32.506,
+"src_end": 32.986,
+"line": 12
+},
+{
+"text": "కి",
+"start": 26.178,
+"end": 26.369,
+"src_start": 32.986,
+"src_end": 33.2,
+"line": 12
+},
+{
+"text": "సరిపోయే",
+"start": 26.396,
+"end": 26.785,
+"src_start": 33.23,
+"src_end": 33.666,
+"line": 12
+},
+{
+"text": "audience.",
+"start": 26.785,
+"end": 27.119,
+"src_start": 33.666,
+"src_end": 34.04,
+"line": 12
+},
+{
+"text": "Meta",
+"start": 27.214,
+"end": 27.41,
+"src_start": 34.346,
+"src_end": 34.566,
+"line": 13
+},
+{
+"text": "Ads",
+"start": 27.428,
+"end": 27.732,
+"src_start": 34.586,
+"src_end": 34.926,
+"line": 13
+},
+{
+"text": "లో",
+"start": 27.732,
+"end": 28.017,
+"src_start": 34.926,
+"src_end": 35.246,
+"line": 13
+},
+{
+"text": "Location,",
+"start": 28.017,
+"end": 28.535,
+"src_start": 35.246,
+"src_end": 35.826,
+"line": 13
+},
+{
+"text": "Age,",
+"start": 28.535,
+"end": 28.874,
+"src_start": 35.826,
+"src_end": 36.206,
+"line": 13
+},
+{
+"text": "Interests",
+"start": 28.874,
+"end": 29.482,
+"src_start": 36.206,
+"src_end": 36.887,
+"line": 13
+},
+{
+"text": "లాంటి",
+"start": 29.482,
+"end": 29.798,
+"src_start": 36.887,
+"src_end": 37.24,
+"line": 13
+},
+{
+"text": "targeting",
+"start": 29.887,
+"end": 30.357,
+"src_start": 37.34,
+"src_end": 37.867,
+"line": 13
+},
+{
+"text": "options",
+"start": 30.357,
+"end": 30.75,
+"src_start": 37.867,
+"src_end": 38.307,
+"line": 13
+},
+{
+"text": "use",
+"start": 30.75,
+"end": 31.137,
+"src_start": 38.307,
+"src_end": 38.907,
+"line": 14
+},
+{
+"text": "చేసి",
+"start": 31.137,
+"end": 31.497,
+"src_start": 38.907,
+"src_end": 39.31,
+"line": 14
+},
+{
+"text": "audience",
+"start": 31.604,
+"end": 31.941,
+"src_start": 39.53,
+"src_end": 39.907,
+"line": 14
+},
+{
+"text": "ని",
+"start": 31.941,
+"end": 32.048,
+"src_start": 39.907,
+"src_end": 40.027,
+"line": 14
+},
+{
+"text": "select",
+"start": 32.048,
+"end": 32.298,
+"src_start": 40.027,
+"src_end": 40.307,
+"line": 14
+},
+{
+"text": "చేసుకోవచ్చు.",
+"start": 32.298,
+"end": 32.744,
+"src_start": 40.307,
+"src_end": 40.807,
+"line": 14
+},
+{
+"text": "కానీ",
+"start": 32.833,
+"end": 33.072,
+"src_start": 41.14,
+"src_end": 41.407,
+"line": 15
+},
+{
+"text": "గుర్తుంచుకోండి,",
+"start": 33.072,
+"end": 33.619,
+"src_start": 41.407,
+"src_end": 42.02,
+"line": 15
+},
+{
+"text": "ఎక్కువ",
+"start": 33.717,
+"end": 34.019,
+"src_start": 42.13,
+"src_end": 42.468,
+"line": 15
+},
+{
+"text": "filters",
+"start": 34.019,
+"end": 34.412,
+"src_start": 42.468,
+"src_end": 42.908,
+"line": 15
+},
+{
+"text": "పెట్టడం",
+"start": 34.423,
+"end": 34.948,
+"src_start": 42.92,
+"src_end": 43.508,
+"line": 15
+},
+{
+"text": "ముఖ్యం",
+"start": 34.965,
+"end": 35.287,
+"src_start": 43.528,
+"src_end": 43.888,
+"line": 15
+},
+{
+"text": "కాదు.",
+"start": 35.287,
+"end": 35.763,
+"src_start": 43.888,
+"src_end": 44.688,
+"line": 15
+},
+{
+"text": "మీ",
+"start": 35.763,
+"end": 35.942,
+"src_start": 44.688,
+"src_end": 44.888,
+"line": 16
+},
+{
+"text": "actual",
+"start": 35.942,
+"end": 36.299,
+"src_start": 44.888,
+"src_end": 45.288,
+"line": 16
+},
+{
+"text": "customers",
+"start": 36.299,
+"end": 36.738,
+"src_start": 45.288,
+"src_end": 45.78,
+"line": 16
+},
+{
+"text": "ఎవరు",
+"start": 36.774,
+"end": 37.102,
+"src_start": 45.82,
+"src_end": 46.188,
+"line": 16
+},
+{
+"text": "అర్థం",
+"start": 37.102,
+"end": 37.388,
+"src_start": 46.188,
+"src_end": 46.508,
+"line": 16
+},
+{
+"text": "చేసుకోవడం",
+"start": 37.388,
+"end": 37.817,
+"src_start": 46.508,
+"src_end": 46.988,
+"line": 16
+},
+{
+"text": "ముఖ్యం.",
+"start": 37.835,
+"end": 38.167,
+"src_start": 47.008,
+"src_end": 47.38,
+"line": 16
+},
+{
+"text": "Right",
+"start": 38.3,
+"end": 38.603,
+"src_start": 47.729,
+"src_end": 48.069,
+"line": 17
+},
+{
+"text": "audience,",
+"start": 38.603,
+"end": 38.907,
+"src_start": 48.069,
+"src_end": 48.409,
+"line": 17
+},
+{
+"text": "right",
+"start": 38.907,
+"end": 38.952,
+"src_start": 48.409,
+"src_end": 48.46,
+"line": 17
+},
+{
+"text": "ad,",
+"start": 39.048,
+"end": 39.907,
+"src_start": 48.7,
+"src_end": 50.329,
+"line": 17
+},
+{
+"text": "best",
+"start": 39.907,
+"end": 40.283,
+"src_start": 50.329,
+"src_end": 50.75,
+"line": 18
+},
+{
+"text": "results",
+"start": 40.399,
+"end": 40.8,
+"src_start": 50.88,
+"src_end": 51.329,
+"line": 18
+},
+{
+"text": "and",
+"start": 40.8,
+"end": 41.139,
+"src_start": 51.329,
+"src_end": 51.709,
+"line": 18
+},
+{
+"text": "quality",
+"start": 41.158,
+"end": 41.496,
+"src_start": 51.73,
+"src_end": 52.109,
+"line": 18
+},
+{
+"text": "leads",
+"start": 41.496,
+"end": 41.746,
+"src_start": 52.109,
+"src_end": 52.389,
+"line": 18
+},
+{
+"text": "ఇస్తుంది.",
+"start": 41.746,
+"end": 42.158,
+"src_start": 52.389,
+"src_end": 52.85,
+"line": 18
+},
+{
+"text": "మీ",
+"start": 42.294,
+"end": 42.437,
+"src_start": 53.169,
+"src_end": 53.33,
+"line": 19
+},
+{
+"text": "business",
+"start": 42.437,
+"end": 42.804,
+"src_start": 53.33,
+"src_end": 53.74,
+"line": 19
+},
+{
+"text": "కి",
+"start": 42.839,
+"end": 43.134,
+"src_start": 53.78,
+"src_end": 54.11,
+"line": 19
+},
+{
+"text": "Target",
+"start": 43.238,
+"end": 43.568,
+"src_start": 54.26,
+"src_end": 54.63,
+"line": 19
+},
+{
+"text": "Audience",
+"start": 43.568,
+"end": 43.926,
+"src_start": 54.63,
+"src_end": 55.03,
+"line": 19
+},
+{
+"text": "ఎలా",
+"start": 43.943,
+"end": 44.158,
+"src_start": 55.05,
+"src_end": 55.29,
+"line": 19
+},
+{
+"text": "select",
+"start": 44.158,
+"end": 44.39,
+"src_start": 55.29,
+"src_end": 55.55,
+"line": 19
+},
+{
+"text": "చేయాలో",
+"start": 44.39,
+"end": 44.676,
+"src_start": 55.55,
+"src_end": 55.87,
+"line": 19
+},
+{
+"text": "తెలుసుకోవాలనుకుంటున్నారా?",
+"start": 44.676,
+"end": 45.854,
+"src_start": 55.87,
+"src_end": 57.39,
+"line": 20
+},
+{
+"text": "Comment",
+"start": 45.854,
+"end": 46.14,
+"src_start": 57.39,
+"src_end": 57.71,
+"line": 21
+},
+{
+"text": "చేయండి",
+"start": 46.14,
+"end": 46.533,
+"src_start": 57.71,
+"src_end": 58.15,
+"line": 21
+},
+{
+"text": "“AUDIENCE”.",
+"start": 46.533,
+"end": 47.033,
+"src_start": 58.15,
+"src_end": 58.71,
+"line": 21
+}
+],
+"lines": [
+"అక్కా… నా Ads కి చాలా money spend చేస్తున్నాను.",
+"కానీ సరైన customers రావట్లేదు.",
+"ఏం చేయాలి అని?",
+"ఇది common doubt, అందరికీ వస్తుంది కదా.",
+"ఒకటి చెప్తాను, గుర్తుపెట్టుకోండి.",
+"మీ Ad అందరికీ కనిపించాల్సిన అవసరం లేదు.",
+"మీ product కొనగలిగే సరైన people కి కనిపించాలి.",
+"దీన్నే Target Audience అంటారు.",
+"For example, మీకు Hyderabad లో ఒక Boutique ఉందనుకోండి.",
+"మీ target audience ఎవరు?",
+"మీ products కొనడానికి interest ఉన్న people,",
+"మీ business location కి దగ్గరగా ఉండే customers,",
+"మీ collection కి సరిపోయే audience.",
+"Meta Ads లో Location, Age, Interests లాంటి targeting options",
+"use చేసి audience ని select చేసుకోవచ్చు.",
+"కానీ గుర్తుంచుకోండి, ఎక్కువ filters పెట్టడం ముఖ్యం కాదు.",
+"మీ actual customers ఎవరు అర్థం చేసుకోవడం ముఖ్యం.",
+"Right audience, right ad,",
+"best results and quality leads ఇస్తుంది.",
+"మీ business కి Target Audience ఎలా select చేయాలో",
+"తెలుసుకోవాలనుకుంటున్నారా?",
+"Comment చేయండి “AUDIENCE”."
+]
+}

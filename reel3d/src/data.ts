@@ -55,3 +55,6 @@ export const B = {
   pinAt: 19.9,
   storeAt: 21.4,
 };
+
+// Hook words land on the spoken words (seconds): Ads, డబ్బులు, (ఖర్చవుతున్నాయి), కానీ, customers, రావట్లేదు
+export const HOOK = {w: [1.2, 2.55, 3.1, 4.2, 4.85, 5.35], end: 5.0};
