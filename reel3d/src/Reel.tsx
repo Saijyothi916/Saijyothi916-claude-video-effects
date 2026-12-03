@@ -1,9 +1,9 @@
 import React, {useEffect, useState} from 'react';
-import {AbsoluteFill, OffthreadVideo, staticFile, interpolate, Easing, continueRender, delayRender, getInputProps} from 'remotion';
+import {AbsoluteFill, Freeze, OffthreadVideo, staticFile, interpolate, Easing, continueRender, delayRender, getInputProps} from 'remotion';
 import {World, FrontFloaters} from './world';
 import {Scenes, HookFlash} from './scenes';
 import {C, FONT_TE, useT} from './ui';
-import {LINES, KEYWORDS} from './data';
+import {LINES, KEYWORDS, B, DURATION} from './data';
 
 const fontCss = `
 @font-face{font-family:'NotoTe';src:url('${staticFile('noto-sans-telugu-telugu-800-normal.woff2')}') format('woff2');font-weight:800;}
@@ -33,18 +33,18 @@ const useFonts = () => {
 const SHOTS: [number, number, number][] = [
   [0, 1.0, 330],
   [5.0, 1.0, 340],
-  [10.85, 1.02, 330],
-  [12.8, 1.0, 340],
-  [16.2, 1.03, 330],
-  [18.45, 1.0, 340],
-  [24.0, 1.03, 330],
-  [25.9, 1.0, 340],
-  [34.2, 1.02, 335],
-  [40.9, 1.03, 330],
-  [44.5, 1.0, 340],
-  [48.6, 1.02, 335],
-  [53.0, 1.0, 345],
-  [56.9, 1.03, 335],
+  [B.everyone[0], 1.02, 330],
+  [B.right[0], 1.0, 340],
+  [B.target[0], 1.03, 330],
+  [B.city[0], 1.0, 340],
+  [B.who[0], 1.03, 330],
+  [B.traits[0], 1.0, 340],
+  [B.panel[0], 1.02, 335],
+  [B.filters[0], 1.03, 330],
+  [B.actual[0], 1.0, 340],
+  [B.equation[0], 1.02, 335],
+  [B.how[0], 1.0, 345],
+  [B.cta[0], 1.03, 335],
 ];
 export const MAX_SCALE = 1.04;
 
@@ -57,7 +57,7 @@ const shotAt = (t: number) => {
   let i = 0;
   for (let k = 0; k < SHOTS.length; k++) if (t >= SHOTS[k][0]) i = k;
   const [st, sc, ty] = SHOTS[i];
-  const next = i + 1 < SHOTS.length ? SHOTS[i + 1][0] : 60;
+  const next = i + 1 < SHOTS.length ? SHOTS[i + 1][0] : DURATION;
   const p = Math.min(1, (t - st) / Math.max(0.5, next - st));
   if (i === 1) {
     // the reveal crane (5.0-6.2 s) moves the subject a little lower as the wall comes down
@@ -68,45 +68,52 @@ const shotAt = (t: number) => {
 };
 
 const Person: React.FC = () => {
-  const {t} = useT();
+  const {t, f} = useT();
+  const last = Math.floor(DURATION * 30) - 2;
   const {scale, ty} = shotAt(t);
   // scale anchored at the face centre (x 500, y 720 in the source)
   return (
+    <Freeze frame={last} active={f > last}>
     <AbsoluteFill style={{transform: `translateY(${ty}px) scale(${scale})`, transformOrigin: '500px 720px'}}>
       <OffthreadVideo
-        src={staticFile('person_v3.webm')}
+        src={staticFile('person_cut.webm')}
         transparent
         muted
         style={{position: 'absolute', width: 1080, height: 1920, filter: 'drop-shadow(0 0 16px rgba(120,170,255,0.55))'}}
       />
       {/* lower body touches the source frame edges: keep it fully opaque so arms never thin out */}
       <OffthreadVideo
-        src={staticFile('person_v3.webm')}
+        src={staticFile('person_cut.webm')}
         muted
         style={{position: 'absolute', width: 1080, height: 1920, WebkitMaskImage: 'linear-gradient(to bottom, transparent 1120px, black 1260px)', maskImage: 'linear-gradient(to bottom, transparent 1120px, black 1260px)'}}
       />
     </AbsoluteFill>
+    </Freeze>
   );
 };
 
-// Subtitles: Telugu as spoken, words revealed as they are said, English keywords in cyan.
+// Subtitles: exact word times from forced alignment; a word appears only when it is spoken.
+// The line stays up until the next line starts (max +0.9 s) so it can be read comfortably.
 const Subs: React.FC = () => {
   const {t} = useT();
-  const line = LINES.find((l) => t >= l.s - 0.05 && t < l.e + 0.25);
-  if (!line) return null;
-  const words = line.t.split(' ');
-  const total = words.reduce((a, w) => a + w.length, 0);
-  let acc = 0;
-  const dur = line.e - line.s;
-  const inP = interpolate(t, [line.s - 0.05, line.s + 0.15], [0, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'});
-  const long = line.t.length > 34;
+  let idx = -1;
+  for (let k = 0; k < LINES.length; k++) {
+    const next = k + 1 < LINES.length ? LINES[k + 1].s : 1e9;
+    if (t >= LINES[k].w[0][1] && t < Math.min(next, LINES[k].e + 0.9)) idx = k;
+  }
+  if (idx < 0) return null;
+  const line = LINES[idx];
+  const shown = line.w.filter(([, ws]) => t >= ws);
+  if (!shown.length) return null;
+  const inP = interpolate(t, [line.w[0][1], line.w[0][1] + 0.12], [0, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'});
+  const long = line.w.map((x) => x[0]).join(' ').length > 34;
   return (
-    <div style={{position: 'absolute', left: 50, right: 130, top: 1370, display: 'flex', justifyContent: 'center', opacity: inP, transform: `translateY(${(1 - inP) * 14}px)`}}>
+    <div style={{position: 'absolute', left: 50, right: 130, top: 1370, display: 'flex', justifyContent: 'center', opacity: inP}}>
       <div
         style={{
           padding: '14px 26px',
           borderRadius: 22,
-          background: 'linear-gradient(180deg, rgba(8,12,40,0.78), rgba(8,12,40,0.62))',
+          background: 'linear-gradient(180deg, rgba(8,12,40,0.80), rgba(8,12,40,0.66))',
           border: '1.5px solid rgba(160,190,255,0.35)',
           boxShadow: '0 16px 30px rgba(0,0,0,0.45)',
           textAlign: 'center',
@@ -118,15 +125,12 @@ const Subs: React.FC = () => {
           maxWidth: 900,
         }}
       >
-        {words.map((w, i) => {
-          const ws = line.s + (acc / total) * dur;
-          acc += w.length;
-          const on = t >= ws - 0.04;
+        {shown.map(([w, ws], i) => {
+          const p = interpolate(t, [ws, ws + 0.1], [0, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'});
           const kw = KEYWORDS.includes(w);
           return (
-            <span key={i} style={{opacity: on ? 1 : 0.28, color: kw ? C.cyan : C.white}}>
+            <span key={i} style={{display: 'inline-block', opacity: p, transform: `translateY(${(1 - p) * 8}px)`, color: kw ? C.cyan : C.white, marginRight: 12}}>
               {w}
-              {i < words.length - 1 ? ' ' : ''}
             </span>
           );
         })}

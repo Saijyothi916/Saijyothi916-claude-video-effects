@@ -1,293 +1,311 @@
 {
- "below_voice_db": 16,
- "sounds": [
-  {
-   "file": "edit/sql-reel/audio/impact.wav",
-   "at": 0.0,
-   "start": 0.0,
-   "what": "hook impact"
-  },
-  {
-   "file": "edit/sql-reel/audio/whoosh.wav",
-   "at": 0.08,
-   "start": 0.0,
-   "what": "ADS RUNNING slams in"
-  },
-  {
-   "file": "edit/sql-reel/audio/pop.wav",
-   "at": 1.0,
-   "start": 0.0,
-   "what": "NO RIGHT"
-  },
-  {
-   "file": "edit/sql-reel/audio/pop.wav",
-   "at": 1.3,
-   "start": 0.0,
-   "what": "CUSTOMERS?"
-  },
-  {
-   "file": "edit/sql-reel/audio/whoosh_down.wav",
-   "at": 3.0,
-   "start": 0.0,
-   "what": "hook flies away"
-  },
-  {
-   "file": "edit/sql-reel/audio/coins.wav",
-   "at": 3.45,
-   "start": 0.0,
-   "what": "ad spend coins"
-  },
-  {
-   "file": "edit/sql-reel/audio/pop.wav",
-   "at": 4.2,
-   "start": 0.0,
-   "what": "customers x"
-  },
-  {
-   "file": "edit/sql-reel/audio/impact.wav",
-   "at": 5.0,
-   "start": 0.0,
-   "what": "crane reveal"
-  },
-  {
-   "file": "edit/sql-reel/audio/whoosh.wav",
-   "at": 5.1,
-   "start": 0.0,
-   "what": "wall drops"
-  },
-  {
-   "file": "edit/sql-reel/audio/pop.wav",
-   "at": 5.6,
-   "start": 0.0,
-   "what": "audience card 1"
-  },
-  {
-   "file": "edit/sql-reel/audio/pop.wav",
-   "at": 6.45,
-   "start": 0.0,
-   "what": "audience card 2"
-  },
-  {
-   "file": "edit/sql-reel/audio/pop.wav",
-   "at": 7.3,
-   "start": 0.0,
-   "what": "audience card 3"
-  },
-  {
-   "file": "edit/sql-reel/audio/pop.wav",
-   "at": 8.15,
-   "start": 0.0,
-   "what": "audience card 4"
-  },
-  {
-   "file": "edit/sql-reel/audio/pop.wav",
-   "at": 9.0,
-   "start": 0.0,
-   "what": "audience card 5"
-  },
-  {
-   "file": "edit/sql-reel/audio/whoosh_down.wav",
-   "at": 10.85,
-   "start": 0.0,
-   "what": "cards fly out"
-  },
-  {
-   "file": "edit/sql-reel/audio/pop.wav",
-   "at": 13.6,
-   "start": 0.0,
-   "what": "right people light up"
-  },
-  {
-   "file": "edit/sql-reel/audio/whoosh.wav",
-   "at": 16.15,
-   "start": 0.0,
-   "what": "target title"
-  },
-  {
-   "file": "edit/sql-reel/audio/shimmer.wav",
-   "at": 16.6,
-   "start": 0.0,
-   "what": "arrow hits"
-  },
-  {
-   "file": "edit/sql-reel/audio/whoosh_down.wav",
-   "at": 19.6,
-   "start": 0.0,
-   "what": "pin drops"
-  },
-  {
-   "file": "edit/sql-reel/audio/pop.wav",
-   "at": 21.4,
-   "start": 0.0,
-   "what": "boutique card"
-  },
-  {
-   "file": "edit/sql-reel/audio/whoosh.wav",
-   "at": 23.9,
-   "start": 0.0,
-   "what": "question"
-  },
-  {
-   "file": "edit/sql-reel/audio/pop.wav",
-   "at": 26.1,
-   "start": 0.0,
-   "what": "trait 1"
-  },
-  {
-   "file": "edit/sql-reel/audio/pop.wav",
-   "at": 29.4,
-   "start": 0.0,
-   "what": "trait 2"
-  },
-  {
-   "file": "edit/sql-reel/audio/pop.wav",
-   "at": 32.32,
-   "start": 0.0,
-   "what": "trait 3"
-  },
-  {
-   "file": "edit/sql-reel/audio/whoosh.wav",
-   "at": 34.15,
-   "start": 0.0,
-   "what": "targeting panel"
-  },
-  {
-   "file": "edit/sql-reel/audio/click.wav",
-   "at": 35.0,
-   "start": 0.0,
-   "what": "panel row"
-  },
-  {
-   "file": "edit/sql-reel/audio/click.wav",
-   "at": 35.8,
-   "start": 0.0,
-   "what": "panel row"
-  },
-  {
-   "file": "edit/sql-reel/audio/click.wav",
-   "at": 36.5,
-   "start": 0.0,
-   "what": "panel row"
-  },
-  {
-   "file": "edit/sql-reel/audio/shimmer.wav",
-   "at": 39.6,
-   "start": 0.0,
-   "what": "select"
-  },
-  {
-   "file": "edit/sql-reel/audio/whoosh_down.wav",
-   "at": 41.4,
-   "start": 0.0,
-   "what": "filters drop"
-  },
-  {
-   "file": "edit/sql-reel/audio/impact.wav",
-   "at": 43.0,
-   "start": 0.0,
-   "what": "more filters != better"
-  },
-  {
-   "file": "edit/sql-reel/audio/whoosh.wav",
-   "at": 44.5,
-   "start": 0.0,
-   "what": "actual customers"
-  },
-  {
-   "file": "edit/sql-reel/audio/shimmer.wav",
-   "at": 46.4,
-   "start": 0.0,
-   "what": "check"
-  },
-  {
-   "file": "edit/sql-reel/audio/pop.wav",
-   "at": 48.72,
-   "start": 0.0,
-   "what": "equation block"
-  },
-  {
-   "file": "edit/sql-reel/audio/pop.wav",
-   "at": 50.3,
-   "start": 0.0,
-   "what": "equation block"
-  },
-  {
-   "file": "edit/sql-reel/audio/pop.wav",
-   "at": 50.9,
-   "start": 0.0,
-   "what": "equation block"
-  },
-  {
-   "file": "edit/sql-reel/audio/whoosh.wav",
-   "at": 53.0,
-   "start": 0.0,
-   "what": "wall forward"
-  },
-  {
-   "file": "edit/sql-reel/audio/whoosh.wav",
-   "at": 56.9,
-   "start": 0.0,
-   "what": "comment box"
-  },
-  {
-   "file": "edit/sql-reel/audio/click.wav",
-   "at": 57.3,
-   "start": 0.0,
-   "what": "typing"
-  },
-  {
-   "file": "edit/sql-reel/audio/click.wav",
-   "at": 57.4,
-   "start": 0.0,
-   "what": "typing"
-  },
-  {
-   "file": "edit/sql-reel/audio/click.wav",
-   "at": 57.5,
-   "start": 0.0,
-   "what": "typing"
-  },
-  {
-   "file": "edit/sql-reel/audio/click.wav",
-   "at": 57.599999999999994,
-   "start": 0.0,
-   "what": "typing"
-  },
-  {
-   "file": "edit/sql-reel/audio/click.wav",
-   "at": 57.699999999999996,
-   "start": 0.0,
-   "what": "typing"
-  },
-  {
-   "file": "edit/sql-reel/audio/click.wav",
-   "at": 57.8,
-   "start": 0.0,
-   "what": "typing"
-  },
-  {
-   "file": "edit/sql-reel/audio/click.wav",
-   "at": 57.9,
-   "start": 0.0,
-   "what": "typing"
-  },
-  {
-   "file": "edit/sql-reel/audio/click.wav",
-   "at": 58.0,
-   "start": 0.0,
-   "what": "typing"
-  },
-  {
-   "file": "edit/sql-reel/audio/pop.wav",
-   "at": 58.0,
-   "start": 0.0,
-   "what": "follow button"
-  },
-  {
-   "file": "edit/sql-reel/audio/click.wav",
-   "at": 59.0,
-   "start": 0.0,
-   "what": "follow click"
-  }
- ]
+"below_voice_db": 17,
+"sounds": [
+{
+"file": "edit/sql-reel/audio/impact.wav",
+"at": 0.0,
+"start": 0.0,
+"what": "hook impact"
+},
+{
+"file": "edit/sql-reel/audio/whoosh.wav",
+"at": 0.585,
+"start": 0.0,
+"what": "hook line 1"
+},
+{
+"file": "edit/sql-reel/audio/pop.wav",
+"at": 1.452,
+"start": 0.0,
+"what": "hook word"
+},
+{
+"file": "edit/sql-reel/audio/pop.wav",
+"at": 1.953,
+"start": 0.0,
+"what": "hook word"
+},
+{
+"file": "edit/sql-reel/audio/pop.wav",
+"at": 2.614,
+"start": 0.0,
+"what": "hook word"
+},
+{
+"file": "edit/sql-reel/audio/pop.wav",
+"at": 3.495,
+"start": 0.0,
+"what": "hook word"
+},
+{
+"file": "edit/sql-reel/audio/pop.wav",
+"at": 3.924,
+"start": 0.0,
+"what": "hook word"
+},
+{
+"file": "edit/sql-reel/audio/whoosh_down.wav",
+"at": 4.7,
+"start": 0.0,
+"what": "hook away"
+},
+{
+"file": "edit/sql-reel/audio/impact.wav",
+"at": 5.0,
+"start": 0.0,
+"what": "crane reveal"
+},
+{
+"file": "edit/sql-reel/audio/whoosh.wav",
+"at": 5.1,
+"start": 0.0,
+"what": "wall drops"
+},
+{
+"file": "edit/sql-reel/audio/pop.wav",
+"at": 5.5,
+"start": 0.0,
+"what": "audience card"
+},
+{
+"file": "edit/sql-reel/audio/pop.wav",
+"at": 6.25,
+"start": 0.0,
+"what": "audience card"
+},
+{
+"file": "edit/sql-reel/audio/pop.wav",
+"at": 7.0,
+"start": 0.0,
+"what": "audience card"
+},
+{
+"file": "edit/sql-reel/audio/pop.wav",
+"at": 7.75,
+"start": 0.0,
+"what": "audience card"
+},
+{
+"file": "edit/sql-reel/audio/pop.wav",
+"at": 8.5,
+"start": 0.0,
+"what": "audience card"
+},
+{
+"file": "edit/sql-reel/audio/whoosh_down.wav",
+"at": 9.408,
+"start": 0.0,
+"what": "cards out"
+},
+{
+"file": "edit/sql-reel/audio/click.wav",
+"at": 9.901,
+"start": 0.0,
+"what": "strike"
+},
+{
+"file": "edit/sql-reel/audio/pop.wav",
+"at": 12.634,
+"start": 0.0,
+"what": "right people"
+},
+{
+"file": "edit/sql-reel/audio/whoosh.wav",
+"at": 14.346,
+"start": 0.0,
+"what": "target title"
+},
+{
+"file": "edit/sql-reel/audio/shimmer.wav",
+"at": 14.796,
+"start": 0.0,
+"what": "arrow"
+},
+{
+"file": "edit/sql-reel/audio/whoosh_down.wav",
+"at": 16.968,
+"start": 0.0,
+"what": "pin"
+},
+{
+"file": "edit/sql-reel/audio/pop.wav",
+"at": 18.057,
+"start": 0.0,
+"what": "boutique"
+},
+{
+"file": "edit/sql-reel/audio/whoosh.wav",
+"at": 18.924,
+"start": 0.0,
+"what": "question"
+},
+{
+"file": "edit/sql-reel/audio/pop.wav",
+"at": 22.048,
+"start": 0.0,
+"what": "trait"
+},
+{
+"file": "edit/sql-reel/audio/pop.wav",
+"at": 23.749,
+"start": 0.0,
+"what": "trait"
+},
+{
+"file": "edit/sql-reel/audio/pop.wav",
+"at": 25.749,
+"start": 0.0,
+"what": "trait"
+},
+{
+"file": "edit/sql-reel/audio/whoosh.wav",
+"at": 27.164,
+"start": 0.0,
+"what": "panel"
+},
+{
+"file": "edit/sql-reel/audio/click.wav",
+"at": 28.017,
+"start": 0.0,
+"what": "row"
+},
+{
+"file": "edit/sql-reel/audio/click.wav",
+"at": 28.535,
+"start": 0.0,
+"what": "row"
+},
+{
+"file": "edit/sql-reel/audio/click.wav",
+"at": 28.874,
+"start": 0.0,
+"what": "row"
+},
+{
+"file": "edit/sql-reel/audio/shimmer.wav",
+"at": 32.048,
+"start": 0.0,
+"what": "select"
+},
+{
+"file": "edit/sql-reel/audio/whoosh_down.wav",
+"at": 33.717,
+"start": 0.0,
+"what": "filters"
+},
+{
+"file": "edit/sql-reel/audio/impact.wav",
+"at": 34.965,
+"start": 0.0,
+"what": "not better"
+},
+{
+"file": "edit/sql-reel/audio/whoosh.wav",
+"at": 35.713,
+"start": 0.0,
+"what": "actual"
+},
+{
+"file": "edit/sql-reel/audio/shimmer.wav",
+"at": 37.835,
+"start": 0.0,
+"what": "check"
+},
+{
+"file": "edit/sql-reel/audio/pop.wav",
+"at": 38.3,
+"start": 0.0,
+"what": "equation"
+},
+{
+"file": "edit/sql-reel/audio/pop.wav",
+"at": 38.907,
+"start": 0.0,
+"what": "equation"
+},
+{
+"file": "edit/sql-reel/audio/pop.wav",
+"at": 41.158,
+"start": 0.0,
+"what": "equation"
+},
+{
+"file": "edit/sql-reel/audio/shimmer.wav",
+"at": 39.907,
+"start": 0.0,
+"what": "best results"
+},
+{
+"file": "edit/sql-reel/audio/whoosh.wav",
+"at": 42.244,
+"start": 0.0,
+"what": "wall forward"
+},
+{
+"file": "edit/sql-reel/audio/whoosh.wav",
+"at": 45.804,
+"start": 0.0,
+"what": "comment box"
+},
+{
+"file": "edit/sql-reel/audio/click.wav",
+"at": 46.533,
+"start": 0.0,
+"what": "typing"
+},
+{
+"file": "edit/sql-reel/audio/click.wav",
+"at": 46.596,
+"start": 0.0,
+"what": "typing"
+},
+{
+"file": "edit/sql-reel/audio/click.wav",
+"at": 46.658,
+"start": 0.0,
+"what": "typing"
+},
+{
+"file": "edit/sql-reel/audio/click.wav",
+"at": 46.721,
+"start": 0.0,
+"what": "typing"
+},
+{
+"file": "edit/sql-reel/audio/click.wav",
+"at": 46.783,
+"start": 0.0,
+"what": "typing"
+},
+{
+"file": "edit/sql-reel/audio/click.wav",
+"at": 46.846,
+"start": 0.0,
+"what": "typing"
+},
+{
+"file": "edit/sql-reel/audio/click.wav",
+"at": 46.908,
+"start": 0.0,
+"what": "typing"
+},
+{
+"file": "edit/sql-reel/audio/click.wav",
+"at": 46.971,
+"start": 0.0,
+"what": "typing"
+},
+{
+"file": "edit/sql-reel/audio/pop.wav",
+"at": 47.183,
+"start": 0.0,
+"what": "follow button"
+},
+{
+"file": "edit/sql-reel/audio/click.wav",
+"at": 48.083,
+"start": 0.0,
+"what": "follow click"
+}
+]
 }

@@ -203,10 +203,10 @@ const Crowd: React.FC<{lit: number; strike: number}> = ({lit, strike}) => {
 const Everyone: React.FC = () => {
   const {t, f, fps} = useT();
   const o = vis(t, B.everyone[0], B.right[1], 0.4, 0.3);
-  const lit = ramp(t, 13.6, 0.6);
-  const strike = interpolate(t, [11.4, 11.9], [0, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'}) * (1 - lit);
+  const lit = ramp(t, B.lit, 0.5);
+  const strike = interpolate(t, [B.strike, B.strike + 0.45], [0, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'}) * (1 - lit);
   const s = sp(f, fps, B.everyone[0]);
-  const s2 = sp(f, fps, 13.6);
+  const s2 = sp(f, fps, B.lit);
   return (
     <Stage o={o} rx={interpolate(s, [0, 1], [50, 10])}>
       <div style={{...center(210), opacity: 1 - lit}}>
@@ -411,7 +411,7 @@ const Filters: React.FC = () => {
   const {t, f, fps} = useT();
   const o = vis(t, B.filters[0], B.filters[1], 0.4, 0.3);
   const names = ['Age', 'Gender', 'Income', 'Hobbies', 'Device', 'Job', 'Language', 'Behaviour'];
-  const cross = sp(f, fps, 43.0, 12);
+  const cross = sp(f, fps, B.filterCross, 12);
   return (
     <Stage o={o}>
       <div style={{position: 'absolute', left: 60, top: 220}}>
@@ -419,7 +419,7 @@ const Filters: React.FC = () => {
       </div>
       <div style={{position: 'absolute', left: 200, top: 210, width: 840, display: 'flex', flexWrap: 'wrap', gap: 12}}>
         {names.map((n, i) => {
-          const si = sp(f, fps, 41.5 + i * 0.12, 16);
+          const si = sp(f, fps, B.filterChips + i * 0.1, 16);
           return (
             <div key={n} style={{opacity: si, transform: `translateY(${(1 - si) * -80}px) rotate(${(random(`r${i}`) - 0.5) * 10}deg)`}}>
               <Chip color={C.violet} size={28}>
@@ -442,7 +442,7 @@ const Actual: React.FC = () => {
   const {t, f, fps} = useT();
   const o = vis(t, B.actual[0], B.actual[1], 0.4, 0.3);
   const s = sp(f, fps, B.actual[0] + 0.05, 14);
-  const k2 = sp(f, fps, 46.4, 14);
+  const k2 = sp(f, fps, B.actualCheck, 14);
   return (
     <Stage o={o}>
       <div style={{position: 'absolute', left: 80, top: 215, transform: `rotateY(${interpolate(s, [0, 1], [-90, -12])}deg)`, opacity: s}}>
@@ -460,7 +460,7 @@ const Actual: React.FC = () => {
       </div>
       <div style={{position: 'absolute', left: 450, top: 240}}>
         {['KNOW YOUR', 'ACTUAL', 'CUSTOMERS'].map((w, i) => {
-          const si = sp(f, fps, B.actual[0] + 0.2 + i * 0.3, 14);
+          const si = sp(f, fps, B.actualWords[i], 14);
           return (
             <div key={w} style={{opacity: si, transform: `translateX(${(1 - si) * 200}px)`, marginBottom: 8}}>
               <Text3D size={i === 0 ? 62 : 86} side={i === 1 ? '#2a5a10' : '#1b2a7a'} color={i === 1 ? C.lime : C.white} depth={12}>
@@ -504,8 +504,8 @@ const Equation: React.FC = () => {
         );
       })}
       {[0, 1].map((k) => {
-        const s = sp(f, fps, B.eqAt[k + 1] - 0.1, 12);
-        return t > B.eqAt[k + 1] - 0.15 ? (
+        const s = sp(f, fps, B.eqOps[k], 12);
+        return t > B.eqOps[k] - 0.05 ? (
           <div key={'op' + k} style={{position: 'absolute', left: 340 + k * 350 - 4, top: 350, opacity: s, transform: `scale(${s})`}}>
             <Text3D size={80} color={C.gold} side="#6a4a00" depth={8}>
               {k ? '=' : '+'}
@@ -513,8 +513,8 @@ const Equation: React.FC = () => {
           </div>
         ) : null;
       })}
-      <div style={{...center(196), opacity: ramp(t, 51.3, 0.5)}}>
-        <div style={{fontFamily: FONT_MONO, fontSize: 30, color: C.lime, letterSpacing: '0.2em'}}>BETTER CHANCES ↑</div>
+      <div style={{...center(196), opacity: ramp(t, B.eqBest, 0.4)}}>
+        <div style={{fontFamily: FONT_MONO, fontSize: 30, color: C.lime, letterSpacing: '0.2em'}}>BEST RESULTS ↑</div>
       </div>
     </Stage>
   );
@@ -541,14 +541,14 @@ const How: React.FC = () => {
 // CTA: comment AUDIENCE + follow
 const CTA: React.FC = () => {
   const {t, f, fps} = useT();
-  const o = vis(t, B.cta[0], 60.5, 0.4, 0.3);
+  const o = vis(t, B.cta[0], B.cta[1] + 1, 0.4, 0.3);
   const s = sp(f, fps, B.cta[0], 14);
   const word = 'AUDIENCE';
-  const n = Math.floor(interpolate(t, [B.cta[0] + 0.35, B.cta[0] + 1.15], [0, word.length], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'}));
+  const n = Math.floor(interpolate(t, [B.typeAt, B.typeEnd], [0, word.length], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'}));
   const caret = Math.floor(t * 3) % 2 === 0;
-  const fol = sp(f, fps, 58.0, 12);
-  const click = interpolate(t, [58.9, 59.05, 59.25], [1, 0.9, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'});
-  const followed = t > 59.0;
+  const fol = sp(f, fps, B.followAt, 12);
+  const click = interpolate(t, [B.followAt + 0.9, B.followAt + 1.05, B.followAt + 1.25], [1, 0.9, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'});
+  const followed = t > B.followAt + 1.0;
   return (
     <Stage o={o}>
       <div style={{position: 'absolute', left: 90, top: 220, width: 900, transform: `translateY(${(1 - s) * -120}px) rotateX(${(1 - s) * 60}deg)`, opacity: s}}>
@@ -567,6 +567,11 @@ const CTA: React.FC = () => {
         <div style={{display: 'flex', alignItems: 'center', gap: 20, padding: '16px 34px', borderRadius: 26, background: followed ? 'rgba(255,255,255,0.16)' : `linear-gradient(90deg, ${C.violet}, ${C.pink})`, border: '2px solid rgba(255,255,255,0.35)', boxShadow: `0 20px 40px rgba(0,0,0,0.5), 0 0 30px ${C.pink}66`}}>
           <Icon name={followed ? 'check' : 'plus'} size={50} color="#fff" stroke={3} />
           <div style={{fontFamily: FONT_UI, fontWeight: 900, fontSize: 52, color: '#fff'}}>{followed ? 'Following' : 'Follow'} @jyo.analytics</div>
+        </div>
+      </div>
+      <div style={{...center(530), opacity: fol}}>
+        <div style={{fontFamily: FONT_UI, fontWeight: 800, fontSize: 34, color: '#dfe6ff', letterSpacing: '0.02em'}}>
+          for practical <span style={{color: C.cyan}}>Digital Marketing</span> tips!
         </div>
       </div>
     </Stage>

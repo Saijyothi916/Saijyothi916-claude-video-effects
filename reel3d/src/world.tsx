@@ -98,7 +98,7 @@ export const ProfileWall: React.FC = () => {
   const ry = Math.sin(t * 0.25) * 6 * (1 - end);
   const z = interpolate(end, [0, 1], [-260, -60]);
   const glow = 0.5 + 0.5 * Math.sin(t * 2);
-  const full = Math.max(interpolate(t, [4.9, 5.6, 10.8, 11.4], [0, 1, 1, 0], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'}), interpolate(t, [B.how[0] - 0.3, B.how[0] + 0.3], [0, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'}));
+  const full = Math.max(interpolate(t, [4.9, 5.6, B.reveal[1] - 0.2, B.reveal[1] + 0.4], [0, 1, 1, 0], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'}), interpolate(t, [B.how[0] - 0.3, B.how[0] + 0.3], [0, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'}));
   const op = t < 4.9 ? 1 : 0.42 + 0.58 * full;
   const tiles = [
     {i: 'target', c: C.cyan, l: 'TARGETING'},
