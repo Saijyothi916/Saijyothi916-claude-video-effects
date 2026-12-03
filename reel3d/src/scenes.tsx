@@ -7,7 +7,7 @@ import {B} from './data';
 const Stage: React.FC<{o: number; children: React.ReactNode; rx?: number; ry?: number; z?: number}> = ({o, children, rx = 0, ry = 0, z = 0}) =>
   o <= 0.001 ? null : (
     <div style={{position: 'absolute', left: 0, top: 0, width: 1080, height: 1920, perspective: 1200, perspectiveOrigin: '50% 20%', opacity: Math.min(1, o * 1.4)}}>
-      <div style={{position: 'absolute', left: -200, top: 40, width: 1480, height: 760, background: 'radial-gradient(closest-side, rgba(4,6,20,0.86), rgba(4,6,20,0.6) 60%, rgba(4,6,20,0))'}} />
+      <div style={{position: 'absolute', left: -200, top: 40, width: 1480, height: 760, background: 'radial-gradient(closest-side, rgba(4,6,20,0.92), rgba(4,6,20,0.7) 60%, rgba(4,6,20,0))'}} />
       <div style={{position: 'absolute', inset: 0, transformStyle: 'preserve-3d', transform: `translateZ(${z}px) rotateX(${rx}deg) rotateY(${ry}deg)`}}>{children}</div>
     </div>
   );
@@ -53,7 +53,7 @@ const Hook: React.FC = () => {
           </Text3D>
         </div>
         <div style={{transform: `translateZ(${(1 - w3) * -900}px) rotateY(${(1 - w3) * 70}deg)`, opacity: w3}}>
-          <Text3D size={104} side="#6a4a00" depth={14} color={C.gold} reflect>
+          <Text3D size={104} side="#6a4a00" depth={14} color={C.gold}>
             CUSTOMERS?
           </Text3D>
         </div>
