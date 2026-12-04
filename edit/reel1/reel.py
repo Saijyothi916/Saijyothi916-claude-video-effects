@@ -51,7 +51,7 @@ T = dict(thousands=at('thousands'), why=at('Why'), insta=at('Instagram'), follow
          magic=at('magic'), kadu=at('కాదు'), post=at('Post'), end=WORDS[-1]['e'])
 
 # camera shots: (start, zoom_from, zoom_to, punch)   — hard cuts between shots, slow drift within
-SHOTS = [(0.0, 1.20, 1.14, 0), (T['thousands'] - 0.03, 1.0, 1.03, 0), (at('but') - 0.05, 1.12, 1.16, 0),
+SHOTS = [(0.0, 1.20, 1.14, 0), (T['thousands'] - 0.03, 1.0, 1.03, 0), (at('but') - 0.05, 1.0, 1.0, 0),
          (T['why'] - 0.03, 1.30, 1.33, 1), (T['insta'] - 0.06, 1.0, 1.04, 0), (T['new'] - 0.05, 1.16, 1.2, 0),
          (T['meta'] - 0.05, 1.0, 1.02, 0), (T['money'] - 0.35, 1.12, 1.15, 0), (T['choose'] - 0.05, 1.0, 1.02, 0), (at('Area') - 0.1, 1.0, 1.0, 0),
          (T['decide'] - 0.03, 1.28, 1.31, 1), (T['example'] - 0.06, 1.1, 1.13, 0), (T['hyd'] - 0.05, 1.0, 1.0, 0),
@@ -61,8 +61,8 @@ SHOTS = [(0.0, 1.20, 1.14, 0), (T['thousands'] - 0.03, 1.0, 1.03, 0), (at('but')
 FX = [  # effects from the repo engine (times in output seconds)
     dict(fx='backdrop-word', start=T['meta'] - 0.05, end=at('కొంచెం') - 0.1, text='META ADS', color='#FFC837'),
     dict(fx='apple-toggles', start=T['area'] - 0.45, end=at('అన్నీ') + 0.5, text='Area|Age|Interests',
-         ticks=f"{0.45}|{T['age'] - T['area'] + 0.45:.2f}|{T['interests'] - T['area'] + 0.45:.2f}", zoom='1.3', color='#34C759'),
-    dict(fx='headline-box', start=T['hyd'] - 0.05, end=T['same'] - 0.12, text='Hyderabad|Home Baker', zoom='1.12'),
+         ticks=f"{0.45}|{T['age'] - T['area'] + 0.45:.2f}|{T['interests'] - T['area'] + 0.45:.2f}", zoom='1.0', color='#34C759'),
+    dict(fx='headline-box', start=T['hyd'] - 0.05, end=T['same'] - 0.12, text='Hyderabad|Home Baker', zoom='1.0'),
     dict(fx='messages', start=T['enq'] - 0.1, end=T['kani'] - 0.1, title='New enquiry',
          text='Hi! Cake order teeskuntara?|1 kg cake price entha?', y='0.655'),
     dict(fx='huge-strike', start=T['magic'] - 0.12, end=at('Post') - 0.08, text='MAGIC', at=f"{T['kadu'] - T['magic'] + 0.12:.2f}"),
@@ -277,11 +277,22 @@ def shot_at(t):
     return cur, nxt_t
 
 def apply_camera(c, t):
+    if t >= at('but') - 0.05: return   # no camera zoom after the opening
     (s0, z0, z1, punch), s1 = shot_at(t)
     p = clamp((t - s0) / max(0.1, s1 - s0)); z = z0 + (z1 - z0) * ease_inout(p)
     if punch: z = 1 + (z - 1) * ease_out((t - s0) / 0.14)
     if z <= 1.002: return
     fx.face_cam(c, z, 0.40)
+
+def toggles_front(c, e):
+    """Repo toggles card, drawn smaller, in front of the hair and fully above the forehead."""
+    orig = fx.place
+    def pl(c_, im, cx, cy, scale=1.0, rot=0.0, alpha=1.0, behind=False, guard=False):
+        s_ = scale * 0.8
+        orig(c_, im, cx, 140 + im.height * 0.8 / 2, s_, rot, alpha, False, False)
+    fx.place = pl
+    try: fx.EFFECTS['apple-toggles'][0](c, e)
+    finally: fx.place = orig
 
 # ---------------- main loop ----------------
 def main():
@@ -325,7 +336,7 @@ def main():
         apply_camera(c, t)
         for f_ in fxs:
             if f_.start <= t < f_.end:
-                c.lt = t - f_.start; fx.EFFECTS[f_.name][0](c, f_)
+                c.lt = t - f_.start; (toggles_front if f_.name == 'apple-toggles' else fx.EFFECTS[f_.name][0])(c, f_)
         for d in CARDS: reach_card(c, d, t)
         sponsored(c, SPONSORED, t)
         for k, d in enumerate(TXT3D): draw3d(c, k, d, t)
