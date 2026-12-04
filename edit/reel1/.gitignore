@@ -1,0 +1,7 @@
+*.mp4
+*.wav
+*.npz
+*.log
+chk/
+fonts/
+__pycache__/
