@@ -1,8 +1,11 @@
 import React from 'react';
-import {AbsoluteFill, OffthreadVideo, staticFile, useCurrentFrame, useVideoConfig, interpolate, spring, Easing} from 'remotion';
+import {AbsoluteFill, Img, OffthreadVideo, staticFile, useCurrentFrame, useVideoConfig, interpolate, spring, Easing} from 'remotion';
 import caps from '../captions.json';
 
 const YEL = '#FFD21F';
+// medium-shot framing: whole source frame scaled to 0.84 (no crop, no stretch), bottom-aligned on an extended background plate
+const BOX = {x: 86, y: 307, w: 907, h: 1613};
+const FEATHER = 'linear-gradient(90deg, transparent 0px, #000 34px, #000 calc(100% - 34px), transparent 100%), linear-gradient(180deg, transparent 0px, #000 40px, #000 100%)';
 const fontCss = `
 @font-face{font-family:'Mont';src:url(${staticFile('Montserrat.ttf')});font-weight:100 900;}
 @font-face{font-family:'Anek';src:url(${staticFile('AnekTelugu.ttf')});font-weight:100 900;}
@@ -68,10 +71,10 @@ const Hook: React.FC<{t: number; fps: number}> = ({t, fps}) => {
   const sp = spring({frame: Math.round(t * fps) - 3, fps, config: {damping: 16, stiffness: 140}});
   const out = interpolate(t, [2.6, 2.9], [1, 0], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'});
   const bar = interpolate(t, [0.9, 1.3], [0, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp', easing: ease});
-  return (<div style={{position: 'absolute', top: 232, left: 60, width: 900, textAlign: 'center', fontFamily: FONT, opacity: out * Math.min(1, sp * 1.4),
+  return (<div style={{position: 'absolute', top: 300, left: 60, width: 900, textAlign: 'center', fontFamily: FONT, opacity: out * Math.min(1, sp * 1.4),
     transform: `perspective(900px) translateZ(${(1 - sp) * -260}px) rotateX(${(1 - sp) * 40}deg)`}}>
     <div style={{fontSize: 34, fontWeight: 800, letterSpacing: '0.22em', color: '#fff', opacity: 0.9}}>SMALL BUSINESS · META ADS</div>
-    <div style={{fontSize: 74, fontWeight: 900, color: '#fff', lineHeight: 1.15, marginTop: 6}}>
+    <div style={{fontSize: 92, fontWeight: 900, color: '#fff', lineHeight: 1.15, marginTop: 6}}>
       <span style={{position: 'relative', display: 'inline-block', color: '#1a1a1a', padding: '0 14px'}}>
         <span style={{position: 'absolute', left: 0, top: 6, bottom: 4, width: `${bar * 100}%`, background: YEL, borderRadius: 8, zIndex: -1}} />
         <span style={{position: 'relative', color: bar > 0.5 ? '#1a1a1a' : '#fff'}}>₹100/day</span>
@@ -85,7 +88,7 @@ const CTA: React.FC<{t: number; fps: number}> = ({t, fps}) => {
   const f = Math.round((t - 39.3) * fps);
   const sp = spring({frame: f, fps, config: {damping: 15, stiffness: 120}});
   const sp2 = spring({frame: f - 8, fps, config: {damping: 13, stiffness: 150}});
-  return (<div style={{position: 'absolute', top: 1150, left: 90, width: 880, textAlign: 'center', fontFamily: FONT, opacity: Math.min(1, sp * 1.5),
+  return (<div style={{position: 'absolute', top: 1235, left: 90, width: 880, textAlign: 'center', fontFamily: FONT, opacity: Math.min(1, sp * 1.5),
     transform: `perspective(1000px) rotateX(${(1 - sp) * 70}deg) translateY(${(1 - sp) * 40}px)`, transformOrigin: '50% 100%'}}>
     <div style={{fontSize: 48, fontWeight: 800, color: '#fff'}}>ఇలాంటి simple tips కోసం</div>
     <div style={{display: 'inline-flex', alignItems: 'center', gap: 22, marginTop: 22, padding: '18px 38px', borderRadius: 999,
@@ -98,12 +101,13 @@ const CTA: React.FC<{t: number; fps: number}> = ({t, fps}) => {
 
 export const Reel: React.FC = () => {
   const frame = useCurrentFrame(); const {fps} = useVideoConfig(); const t = frame / fps;
-  const {z, cy} = camAt(t);
   return (<AbsoluteFill style={{backgroundColor: '#000'}}>
     <style>{fontCss}</style>
-    <AbsoluteFill style={{transform: `translate(0px, ${(960 - cy) * z}px) scale(${z})`, transformOrigin: '540px 960px'}}>
-      <OffthreadVideo src={staticFile('base.mp4')} />
-    </AbsoluteFill>
+    <Img src={staticFile('plate.png')} style={{position: 'absolute', left: 0, top: 0, width: 1080, height: 1920}} />
+    <div style={{position: 'absolute', left: BOX.x, top: BOX.y, width: BOX.w, height: BOX.h,
+      WebkitMaskImage: FEATHER, maskImage: FEATHER, WebkitMaskComposite: 'source-in', maskComposite: 'intersect'}}>
+      <OffthreadVideo src={staticFile('base.mp4')} style={{width: BOX.w, height: BOX.h}} />
+    </div>
     <Light t={t} />
     <Hook t={t} fps={fps} />
     <Captions t={t} fps={fps} />
