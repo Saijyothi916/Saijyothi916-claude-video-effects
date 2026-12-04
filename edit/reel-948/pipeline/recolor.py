@@ -1,5 +1,5 @@
 import numpy as np, cv2
-def recolor(bgr, face_boxes=()):
+def recolor(bgr, face_boxes=(), mode='black'):
     hsv=cv2.cvtColor(bgr,cv2.COLOR_BGR2HSV_FULL).astype(np.float32)  # H 0-255
     H=hsv[...,0]*360/256; S=hsv[...,1]/255; V=hsv[...,2]/255
     # hue membership: full 300-334, soft edges to 288 / 342
@@ -10,9 +10,14 @@ def recolor(bgr, face_boxes=()):
     m=cv2.GaussianBlur(m,(0,0),2.0)
     Ht=343.0; Hn=Ht*256/360
     hsv2=hsv.copy()
-    hsv2[...,0]=Hn
-    hsv2[...,1]=np.clip(hsv[...,1]*0.88,0,255)
-    hsv2[...,2]=255*np.power(V,1.12)*0.66
-    out=cv2.cvtColor(hsv2.astype(np.uint8),cv2.COLOR_HSV2BGR_FULL).astype(np.float32)
+    if mode=='black':
+        # jet black: keep fabric texture as luminance detail, near-neutral (slightly cool) hue
+        hsv2[...,0]=220*256/360; hsv2[...,1]=18
+        hsv2[...,2]=255*(0.03+0.30*np.power(V,1.6))
+    else:
+        hsv2[...,0]=Hn
+        hsv2[...,1]=np.clip(hsv[...,1]*0.88,0,255)
+        hsv2[...,2]=255*np.power(V,1.12)*0.66
+    out=cv2.cvtColor(np.clip(hsv2,0,255).astype(np.uint8),cv2.COLOR_HSV2BGR_FULL).astype(np.float32)
     m3=m[...,None]
     return (bgr*(1-m3)+out*m3).astype(np.uint8), m
