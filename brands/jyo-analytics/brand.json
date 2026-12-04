@@ -1,0 +1,53 @@
+{
+ "schema": 2,
+ "slug": "jyo-analytics",
+ "name": "jyo.analytics",
+ "description": "Digital marketing & growth strategies for small businesses, explained simply in Telugu + English (Tenglish) talking-head Reels.",
+ "language": "te",
+ "voice": "friendly expert, simple Tenglish, practical examples from local businesses; honest, no hype (\"Ad అంటే magic కాదు\")",
+ "tagline": "Nerchukundamaa!!",
+ "tone": {"preset": "friendly", "overrides": {}},
+ "colors": {
+  "primary": "#0E0E12",
+  "accent": "#FFC837",
+  "light": "#FFFFFF",
+  "text_on_primary": "#FFFFFF",
+  "text_on_accent": "#16161A",
+  "extra": {
+   "gold_extrusion": "#965C0A",
+   "subtitle_plate": "#0C0C10",
+   "toggle_on": "#34C759",
+   "ig_blue": "#1877F2",
+   "ink": "#111111"
+  }
+ },
+ "fonts": {
+  "heading": {"family": "Anton", "weights": [400], "source": "repo fonts/Anton-Regular.ttf", "use": "big 3D gold titles"},
+  "body": {"family": "Anek Telugu", "weights": [800], "source": "assets/anek-telugu-*-800-normal.ttf", "use": "subtitles and mixed Telugu/English lines"},
+  "ui": {"family": "Inter", "source": "repo fonts/Inter.ttf", "use": "cards, toggles, message bubbles"},
+  "serif": {"family": "Playfair Display", "source": "repo fonts/PlayfairDisplay.ttf", "use": "huge-strike word only"}
+ },
+ "logos": {"on_dark": null, "on_light": null, "mark_on_dark": null, "mark_on_light": null},
+ "lut": {"hald": null, "cube": null, "strength": 0.7},
+ "rules": "rules.md",
+ "guide": "guide.md",
+ "cta_library": null,
+ "styles": {"default": "brand-3d-gold", "allowed": ["brand-3d-gold"]},
+ "subtitles_default": "accent",
+ "motion": null,
+ "forbidden_imagery": ["fake dashboards with invented numbers", "competitor logos"],
+ "forbidden_imagery_en": ["fake dashboards with invented numbers", "competitor logos"],
+ "forbidden_words": ["guaranteed sales", "overnight results", "100% results"],
+ "cta": {"site": null, "handle": "@jyo.analytics", "code_word": null},
+ "approver": "Saijyothi",
+ "account": "creator",
+ "music_policy": "synthesized license-free bed only, ~18 LU under the voice and ducked; no copyrighted tracks burned in",
+ "memes_policy": "none",
+ "meme_size": null,
+ "inserts": {},
+ "reference_video": "edit/reel1 (Meta Ads reel, 11.7K views in 20 min)",
+ "unverified": [],
+ "created": "2026-12-04",
+ "updated": "2026-12-04",
+ "last_used": "2026-12-04"
+}

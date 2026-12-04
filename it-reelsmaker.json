@@ -1,0 +1,6 @@
+{
+ "project_root": "/home/user/Saijyothi916-claude-video-effects",
+ "remotion_dir": "",
+ "assets_dir": "",
+ "face_model": "models/yunet.onnx"
+}
