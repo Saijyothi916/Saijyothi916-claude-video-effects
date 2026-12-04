@@ -1,0 +1,4 @@
+# large intermediates (regenerable from the source video with pipeline/)
+base_video_full.mp4
+premaster.mov
+*.wav
