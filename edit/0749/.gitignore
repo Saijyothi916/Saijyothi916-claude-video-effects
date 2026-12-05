@@ -1,0 +1,8 @@
+*.mp4
+*.mov
+*.wav
+*.npy
+build/
+transcripts/
+audio16k-*
+*.log
