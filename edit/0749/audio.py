@@ -60,14 +60,15 @@ def bp_fast(x, lo, hi):
 def voice():
     src = os.path.join(HERE, 'source.mp4'); out = os.path.join(B, 'voice.wav')
     chain = ','.join([
-        'highpass=f=75',
-        'afftdn=nr=12:nf=-50:tn=1',                 # fan / room hiss, gentle so the voice stays natural
-        'anlmdn=s=4:p=0.002:r=0.006',               # light non-local denoise on residual noise
-        'equalizer=f=140:t=q:w=1.0:g=2.5',          # subtle warmth / bass
-        'equalizer=f=320:t=q:w=1.2:g=-2',           # less boxiness
-        'equalizer=f=3200:t=q:w=1.4:g=2.5',         # presence / clarity
-        'equalizer=f=7000:t=q:w=2:g=-1.5',          # tame sibilance a little
-        'acompressor=threshold=-24dB:ratio=3:attack=8:release=120:makeup=4',
+        'highpass=f=90',
+        'afftdn=nr=8:nf=-52:tn=1',                  # gentle: removes fan hiss without dulling the voice
+        'equalizer=f=220:t=q:w=1.2:g=-3',           # less boom / muddiness (the phone mic is dull)
+        'equalizer=f=450:t=q:w=1.4:g=-2',           # less "boxy / blocked" sound
+        'equalizer=f=2500:t=q:w=1.2:g=3',           # intelligibility
+        'equalizer=f=4500:t=q:w=1.4:g=5',           # clarity / presence
+        'highshelf=f=8000:g=4',                     # air
+        'deesser=i=0.3',                            # keep the brighter 's' sounds smooth
+        'acompressor=threshold=-26dB:ratio=2.5:attack=10:release=150:makeup=5',
         'alimiter=limit=0.89',
     ])
     run(['ffmpeg', '-v', 'error', '-y', '-ss', str(T0), '-t', str(DUR), '-i', src, '-vn', '-af', chain,
@@ -205,8 +206,8 @@ def main():
     from scipy.ndimage import maximum_filter1d, uniform_filter1d
     e = np.abs(v.mean(1)); e = maximum_filter1d(e, int(0.12 * SR)); e = uniform_filter1d(e, int(0.15 * SR))
     speaking = np.clip((20 * np.log10(e + 1e-6) + 45) / 12, 0, 1)
-    duck = 1 - 0.45 * speaking
-    mus_gain = db(-15)
+    duck = 1 - 0.55 * speaking
+    mus_gain = db(-21)
     mix = v + m * mus_gain * duck[:, None] + s
     write(os.path.join(B, 'music.wav'), m * mus_gain); write(os.path.join(B, 'sfx.wav'), s)
     write(os.path.join(B, 'mix.wav'), mix * 0.8)

@@ -388,6 +388,7 @@ else:
 
 def recolor_dress(rgb, face):
     """magenta dress -> soft elegant light green; skin, lips, nails, background untouched."""
+    if os.environ.get('REEL_DRESS') == 'original': return rgb   # keep the real dress colour
     y0 = 860  # the dress lives below the chin; skip the top of the frame entirely
     roi = rgb[y0:]
     hsv = cv2.cvtColor(roi, cv2.COLOR_RGB2HSV)
