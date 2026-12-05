@@ -6,3 +6,6 @@ build/
 transcripts/
 audio16k-*
 *.log
+*.jpg
+*.png
+*.srt.bak
