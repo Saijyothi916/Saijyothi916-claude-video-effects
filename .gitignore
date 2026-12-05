@@ -10,3 +10,4 @@ src/
 edit/*/render_va.mov
 edit/*/audio/
 edit/*/*.wav
+output/*.mp4
