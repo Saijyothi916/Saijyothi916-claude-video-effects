@@ -17,7 +17,11 @@ SRC = os.path.join(HERE, 'source.mp4')
 B = os.path.join(HERE, 'build'); os.makedirs(B, exist_ok=True)
 W, H, FPS = 1080, 1920, 30
 T_END = 45.1
-FREEZE_AT = 43.85                      # freeze-frame on the smile under the CTA
+FREEZE_AT = 43.85
+LANG = os.environ.get('REEL_LANG', 'te')   # 'en' = English subtitles and on-screen text (audio unchanged)
+
+
+def tr(te, en): return en if LANG == 'en' else te                      # freeze-frame on the smile under the CTA
 
 # ---------------------------------------------------------------- palette / fonts
 INK = (18, 26, 22); WHITE = (255, 255, 255); YEL = (255, 212, 40); MINT = (150, 232, 160)
@@ -223,6 +227,70 @@ def draw_captions(img, t):
             return
 
 
+# English subtitles: (start, end, text). Times are the Telugu phrase's own start/end, so each line is on screen
+# exactly while that phrase is spoken. {word|t|style} = the word lights up (k yellow, g mint, r red) at second t,
+# when the matching Telugu word is said.
+CAP_EN = [
+    (3.67, 6.05, "So if you show your {ad|4.53|k} to {everyone,|5.03|k}"),
+    (6.09, 7.75, "you're just {wasting|6.65|r} your {money!|6.43|k}"),
+    (7.91, 9.75, "Because not {everyone|8.41|k} is going to {buy|9.13|r} from you!"),
+    (9.83, 12.18, "With {Meta|9.83|k} {Ads,|10.15|k} who sees your ad..."),
+    (12.21, 13.85, "{you|12.21|k} get to {choose!|12.73|g}"),
+    (13.95, 15.85, "For that, ask {3|14.57|k} {questions.|14.73|k}"),
+    (15.90, 18.12, "{First,|15.90|k} where do your {customers|16.70|k} live?"),
+    (18.16, 19.26, "If you have a {shop,|18.66|k}"),
+    (19.28, 21.90, "just {3|20.00|k} to {5|20.70|k} {km|20.82|k} around it is enough!"),
+    (22.00, 23.28, "{Second,|22.00|k} how {old|22.72|k} are they?"),
+    (23.30, 24.68, "{Third,|23.30|k} what do they {love?|24.28|k}"),
+    (24.71, 25.60, "For {example,|25.03|k}"),
+    (25.65, 27.35, "say you own a {gym.|26.14|k}"),
+    (27.43, 29.35, "People within {3|27.99|k} {km|28.19|k} of it,"),
+    (29.37, 31.74, "aged {20|29.37|k} to {40,|30.47|k}"),
+    (31.77, 33.39, "who are into {fitness...|31.77|k}"),
+    (33.41, 34.95, "show your ad {only|33.41|k} to them!"),
+    (34.99, 36.13, "That way, your {money|35.99|k}"),
+    (36.15, 37.95, "goes to the {right|36.15|g} {people!|36.73|g}"),
+]
+_cape = {}
+
+
+def parse_en(text):
+    out = []
+    for tok in text.split(' '):
+        if tok.startswith('{'):
+            w, t, st = tok[1:-1].split('|'); out.append((w, float(t), st))
+        else: out.append((tok, None, None))
+    return out
+
+
+def caption_img_en(pi, t):
+    words = parse_en(CAP_EN[pi][2]); lit = tuple(w[1] is not None and t >= w[1] for w in words)
+    k = (pi, lit)
+    if k in _cape: return _cape[k]
+    size = 70; maxw = 900; lines, cur = [], []
+    for j, wd in enumerate(words):
+        test = ' '.join(x[0] for _, x in cur + [(j, wd)])
+        if cur and text_w(test, size) > maxw: lines.append(cur); cur = []
+        cur.append((j, wd))
+    if len(lines) == 1 and len(cur) == 1 and len(lines[0]) > 2: cur.insert(0, lines[0].pop())  # no lone last word
+    lines.append(cur)
+    rows = [hstack([text_img(wd[0], size, COL[wd[2]] if lit[j] else WHITE) for j, wd in ln], gap=int(size * 0.27)) for ln in lines]
+    lh = int(size * 1.12)
+    body = Image.new('RGBA', (max(r.width for r in rows), lh * len(rows)), (0, 0, 0, 0))
+    for i, r in enumerate(rows): body.alpha_composite(r, ((body.width - r.width) // 2, i * lh + (lh - r.height) // 2))
+    plate = rrect(body.width + 56, body.height + 26, 28, (12, 20, 16, 170))
+    plate.alpha_composite(body, (28, 13)); _cape[k] = plate
+    return plate
+
+
+def draw_captions_en(img, t):
+    for pi, (t0, t1, _) in enumerate(CAP_EN):
+        if t0 <= t < t1:
+            p = clamp((t - t0) / 0.15)
+            place(img, caption_img_en(pi, t), W / 2, CAP_Y + 14 * (1 - e_out(p)), 1.0, 0, e_out(p) * clamp((t1 - t) / 0.08))
+            return
+
+
 # ---------------------------------------------------------------- virtual camera / layout
 # (t, z0, z1, layout, transition seconds) — z eases z0->z1 across the segment; layout 0 = full, 1 = lower
 SEG = [
@@ -358,9 +426,9 @@ A = {}
 def assets():
     if A: return A
     A['uncle'] = emoji('👨‍🦲', 118)
-    l1 = hstack([emoji('👨‍🦲', 84), label('గుండు uncle ఏమన్నారో తెలుసా?', 60, WHITE)], 16)
+    l1 = hstack([emoji('👨‍🦲', 84), label(tr('గుండు uncle ఏమన్నారో తెలుసా?', 'You know what Gundu Uncle says?'), 60, WHITE)], 16)
     A['hook1'] = card(l1, (30, 18), 28, (12, 20, 16, 215), shadow=False)
-    t2 = label('డబ్బులు ఎవరికీ ఊరికే రావు!', 72, INK)
+    t2 = label(tr('డబ్బులు ఎవరికీ ఊరికే రావు!', 'Nobody gets money for free!'), tr(72, 70), INK)
     A['hook2_text'] = t2
     A['money'] = emoji('💸', 120); A['cash'] = emoji('💰', 120); A['fire'] = emoji('🔥', 100)
     A['crowd'] = [emoji(e, 108) for e in ['🧑', '👩', '👨‍🦳', '👧', '🧔', '👵']]
@@ -374,8 +442,8 @@ def assets():
     col = Image.new('RGBA', (max(meta.width, sub.width), meta.height + sub.height + 14), (0, 0, 0, 0))
     col.alpha_composite(meta, (0, 0)); col.alpha_composite(sub, (0, meta.height + 14))
     A['meta'] = card(col, (48, 32), 38)
-    A['choose_off'] = card(hstack([label('మీరే choose చేయొచ్చు', 60, INK)]), (38, 20), 40, (255, 255, 255, 235))
-    A['choose_on'] = card(hstack([label('మీరే choose చేయొచ్చు', 60, INK), emoji('✅', 58)], 12), (38, 20), 40, MINT + (255,))
+    A['choose_off'] = card(hstack([label(tr('మీరే choose చేయొచ్చు', 'You get to choose'), 60, INK)]), (38, 20), 40, (255, 255, 255, 235))
+    A['choose_on'] = card(hstack([label(tr('మీరే choose చేయొచ్చు', 'You get to choose'), 60, INK), emoji('✅', 58)], 12), (38, 20), 40, MINT + (255,))
     A['cursor'] = emoji('👆', 86)
     # 3 questions
     three = rrect(150, 150, 75, YEL + (255,)); tl = label('3', 110, INK); three.alpha_composite(tl, ((150 - tl.width) // 2, (150 - tl.height) // 2 + 4))
@@ -386,9 +454,9 @@ def assets():
         on = card(hstack([label(n, 54, INK), emoji(e, 62)], 10), (28, 14), 34, MINT + (255,), shadow=False)
         off = card(hstack([label(n, 54, (90, 100, 95)), emoji(e, 62)], 10), (28, 14), 34, (255, 255, 255, 120), shadow=False)
         A['q'].append((on, off))
-    A['q1'] = card(hstack([emoji('📍', 58), label('Customers ఎక్కడ ఉంటారు?', 62, INK)], 12), (34, 20), 30, bar=GREEN)
-    A['q2'] = card(hstack([emoji('🎂', 58), label('వాళ్ళ age ఎంత?', 66, INK)], 12), (34, 20), 30, bar=GREEN)
-    A['q3'] = card(hstack([emoji('❤️', 54), label('వాళ్ళకి ఏం ఇష్టం?', 66, INK)], 12), (34, 20), 30, bar=GREEN)
+    A['q1'] = card(hstack([emoji('📍', 58), label(tr('Customers ఎక్కడ ఉంటారు?', 'Where do your customers live?'), tr(62, 60), INK)], 12), (34, 20), 30, bar=GREEN)
+    A['q2'] = card(hstack([emoji('🎂', 58), label(tr('వాళ్ళ age ఎంత?', 'How old are they?'), 66, INK)], 12), (34, 20), 30, bar=GREEN)
+    A['q3'] = card(hstack([emoji('❤️', 54), label(tr('వాళ్ళకి ఏం ఇష్టం?', 'What do they love?'), 66, INK)], 12), (34, 20), 30, bar=GREEN)
     A['shop'] = emoji('🏪', 92); A['pin'] = emoji('📍', 70)
     A['km'] = card(label('3 – 5 km', 52, INK), (26, 10), 26, YEL + (255,), shadow=False)
     A['ages'] = [card(label(s, 50, INK), (24, 10), 26, (255, 255, 255, 240), shadow=False) for s in ['18–24', '25–34', '35–44', '45+']]
@@ -396,7 +464,7 @@ def assets():
                   for e, s in [('💪', 'Fitness'), ('🍕', 'Food'), ('✈️', 'Travel')]]
     A['example'] = card(hstack([emoji('💡', 60), label('Example', 54, INK), label('·', 54, DIM), emoji('🏋️', 62), label('Gym', 58, INK)], 12), (34, 18), 34, bar=YEL)
     # targeting panel rows
-    A['aud_title'] = hstack([emoji('🎯', 72), label('మీ Audience', 74, WHITE)], 14)
+    A['aud_title'] = hstack([emoji('🎯', 72), label(tr('మీ Audience', 'Your Audience'), 74, WHITE)], 14)
     rows = [('📍', 'Location', 'Gym + 3 km'), ('🎂', 'Age', '20 – 40'), ('💪', 'Interest', 'Fitness')]
     A['rows'] = []
     for e, k, v in rows:
@@ -406,13 +474,13 @@ def assets():
     A['target'] = emoji('🎯', 150); A['coin'] = emoji('💰', 92)
     A['right'] = card(hstack([emoji('✅', 50), label('Right people', 50, INK)], 10), (28, 14), 30, MINT + (255,))
     # final comparison
-    mm = label('ఎక్కువ మందికి', 78, WHITE); A['many'] = rrect(mm.width + 60, mm.height + 32, 24, (12, 20, 16, 200)); A['many'].alpha_composite(mm, (30, 16)); A['x'] = emoji('❌', 70)
-    A['right2'] = label('సరైన వాళ్ళకి', 86, INK); A['tick'] = emoji('✅', 76)
-    A['remember'] = card(hstack([emoji('📌', 48), label('గుర్తుపెట్టుకోండి', 50, INK)], 10), (26, 12), 26, YEL + (255,))
+    mm = label(tr('ఎక్కువ మందికి', 'More people'), tr(78, 80), WHITE); A['many'] = rrect(mm.width + 60, mm.height + 32, 24, (12, 20, 16, 200)); A['many'].alpha_composite(mm, (30, 16)); A['x'] = emoji('❌', 70)
+    A['right2'] = label(tr('సరైన వాళ్ళకి', 'Only the RIGHT people'), tr(86, 74), INK); A['tick'] = emoji('✅', 76)
+    A['remember'] = card(hstack([emoji('📌', 48), label(tr('గుర్తుపెట్టుకోండి', 'Remember this'), tr(50, 52), INK)], 10), (26, 12), 26, YEL + (255,))
     # CTA
     av = rrect(120, 120, 60, MINT + (255,)); j = label('J', 80, INK); av.alpha_composite(j, ((120 - j.width) // 2, (120 - j.height) // 2 + 4))
     A['avatar'] = av
-    A['handle'] = label('@jyo.analytics', 54, INK); A['tips'] = label('ఇలాంటి simple tips కోసం', 50, (80, 90, 85), 700)
+    A['handle'] = label('@jyo.analytics', 54, INK); A['tips'] = label(tr('ఇలాంటి simple tips కోసం', 'for more simple tips like this'), tr(50, 46), (80, 90, 85), 700)
     A['follow'] = card(label('Follow', 46, WHITE), (36, 12), 26, BLUE + (255,), shadow=False)
     A['following'] = card(hstack([label('Following', 46, INK), emoji('✅', 40)], 8), (30, 12), 26, (225, 232, 228, 255), shadow=False)
     return A
@@ -628,7 +696,7 @@ def main():
         if fl: img += (1 - img) * fl
         graphics(img, t, s, bx, by, L, bx + s * fx, by + s * fy)
         hide = t < 3.6 or t >= 38.99
-        if not hide: draw_captions(img, t)
+        if not hide: (draw_captions_en if LANG == 'en' else draw_captions)(img, t)
         out = (np.clip(img, 0, 1) * 255 + 0.5).astype(np.uint8)
         if stills is not None:
             if i in stills:
