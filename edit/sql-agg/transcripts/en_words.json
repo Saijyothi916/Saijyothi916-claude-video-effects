@@ -1,0 +1,797 @@
+[
+{
+"text": "In",
+"start": 0.0,
+"end": 0.2
+},
+{
+"text": "SQL",
+"start": 0.2,
+"end": 0.58
+},
+{
+"text": "interviews,",
+"start": 0.58,
+"end": 1.26
+},
+{
+"text": "there",
+"start": 1.58,
+"end": 1.58
+},
+{
+"text": "are",
+"start": 1.58,
+"end": 1.58
+},
+{
+"text": "many",
+"start": 1.58,
+"end": 1.58
+},
+{
+"text": "chances",
+"start": 1.58,
+"end": 1.58
+},
+{
+"text": "to",
+"start": 1.58,
+"end": 1.58
+},
+{
+"text": "ask",
+"start": 1.58,
+"end": 1.58
+},
+{
+"text": "about",
+"start": 1.58,
+"end": 1.58
+},
+{
+"text": "aggregate",
+"start": 1.58,
+"end": 1.94
+},
+{
+"text": "functions.",
+"start": 1.94,
+"end": 3.36
+},
+{
+"text": "What",
+"start": 4.76,
+"end": 5.08
+},
+{
+"text": "are",
+"start": 5.08,
+"end": 5.34
+},
+{
+"text": "aggregate",
+"start": 5.34,
+"end": 5.78
+},
+{
+"text": "functions?",
+"start": 5.78,
+"end": 6.4
+},
+{
+"text": "Let's",
+"start": 7.64,
+"end": 7.78
+},
+{
+"text": "assume",
+"start": 7.78,
+"end": 7.78
+},
+{
+"text": "that",
+"start": 7.78,
+"end": 8.54
+},
+{
+"text": "we",
+"start": 8.54,
+"end": 8.54
+},
+{
+"text": "have",
+"start": 8.54,
+"end": 8.54
+},
+{
+"text": "an",
+"start": 8.54,
+"end": 8.76
+},
+{
+"text": "employee",
+"start": 8.76,
+"end": 9.1
+},
+{
+"text": "table.",
+"start": 9.1,
+"end": 9.64
+},
+{
+"text": "There",
+"start": 10.44,
+"end": 10.78
+},
+{
+"text": "are",
+"start": 10.78,
+"end": 10.96
+},
+{
+"text": "100",
+"start": 10.96,
+"end": 11.36
+},
+{
+"text": "members",
+"start": 11.36,
+"end": 11.78
+},
+{
+"text": "of",
+"start": 11.78,
+"end": 12.06
+},
+{
+"text": "employee",
+"start": 12.06,
+"end": 12.46
+},
+{
+"text": "salaries",
+"start": 12.46,
+"end": 12.88
+},
+{
+"text": "in",
+"start": 12.88,
+"end": 13.5
+},
+{
+"text": "it.",
+"start": 13.5,
+"end": 13.5
+},
+{
+"text": "Now",
+"start": 13.6,
+"end": 14.02
+},
+{
+"text": "we",
+"start": 14.02,
+"end": 14.1
+},
+{
+"text": "will",
+"start": 14.1,
+"end": 14.1
+},
+{
+"text": "use",
+"start": 14.1,
+"end": 14.1
+},
+{
+"text": "COUNT",
+"start": 14.1,
+"end": 14.1
+},
+{
+"text": "to",
+"start": 14.1,
+"end": 14.1
+},
+{
+"text": "know",
+"start": 14.1,
+"end": 14.1
+},
+{
+"text": "how",
+"start": 14.1,
+"end": 14.86
+},
+{
+"text": "many",
+"start": 14.86,
+"end": 15.02
+},
+{
+"text": "employees",
+"start": 15.02,
+"end": 15.58
+},
+{
+"text": "are",
+"start": 15.58,
+"end": 16.52
+},
+{
+"text": "there.",
+"start": 16.52,
+"end": 16.52
+},
+{
+"text": "We",
+"start": 17.82,
+"end": 18.4
+},
+{
+"text": "will",
+"start": 18.4,
+"end": 18.4
+},
+{
+"text": "use",
+"start": 18.4,
+"end": 21.06
+},
+{
+"text": "SUM",
+"start": 21.06,
+"end": 22.24
+},
+{
+"text": "to",
+"start": 22.24,
+"end": 22.24
+},
+{
+"text": "know",
+"start": 22.24,
+"end": 22.24
+},
+{
+"text": "how",
+"start": 22.24,
+"end": 22.24
+},
+{
+"text": "many",
+"start": 22.24,
+"end": 22.24
+},
+{
+"text": "salaries",
+"start": 22.24,
+"end": 22.24
+},
+{
+"text": "are",
+"start": 22.24,
+"end": 22.24
+},
+{
+"text": "there.",
+"start": 22.24,
+"end": 22.24
+},
+{
+"text": "We",
+"start": 22.64,
+"end": 23.5
+},
+{
+"text": "will",
+"start": 23.5,
+"end": 24.6
+},
+{
+"text": "use",
+"start": 24.6,
+"end": 24.72
+},
+{
+"text": "AVG",
+"start": 24.72,
+"end": 26.46
+},
+{
+"text": "to",
+"start": 26.46,
+"end": 26.46
+},
+{
+"text": "know",
+"start": 26.46,
+"end": 26.46
+},
+{
+"text": "how",
+"start": 26.46,
+"end": 26.46
+},
+{
+"text": "many",
+"start": 26.46,
+"end": 26.46
+},
+{
+"text": "average",
+"start": 26.46,
+"end": 26.46
+},
+{
+"text": "salaries",
+"start": 26.46,
+"end": 26.46
+},
+{
+"text": "are",
+"start": 26.46,
+"end": 26.46
+},
+{
+"text": "there.",
+"start": 26.46,
+"end": 26.46
+},
+{
+"text": "We",
+"start": 26.46,
+"end": 26.72
+},
+{
+"text": "will",
+"start": 26.72,
+"end": 26.72
+},
+{
+"text": "use",
+"start": 26.72,
+"end": 26.72
+},
+{
+"text": "MAX",
+"start": 26.72,
+"end": 26.72
+},
+{
+"text": "to",
+"start": 26.72,
+"end": 26.72
+},
+{
+"text": "know",
+"start": 26.72,
+"end": 26.72
+},
+{
+"text": "how",
+"start": 26.72,
+"end": 27.32
+},
+{
+"text": "many",
+"start": 27.32,
+"end": 27.32
+},
+{
+"text": "highest",
+"start": 27.32,
+"end": 27.38
+},
+{
+"text": "salaries",
+"start": 27.38,
+"end": 27.76
+},
+{
+"text": "are",
+"start": 27.76,
+"end": 29.02
+},
+{
+"text": "there.",
+"start": 29.02,
+"end": 29.02
+},
+{
+"text": "We",
+"start": 29.26,
+"end": 29.72
+},
+{
+"text": "will",
+"start": 29.72,
+"end": 29.76
+},
+{
+"text": "use",
+"start": 29.76,
+"end": 30.22
+},
+{
+"text": "MIN",
+"start": 30.22,
+"end": 30.82
+},
+{
+"text": "to",
+"start": 30.82,
+"end": 31.32
+},
+{
+"text": "know",
+"start": 31.32,
+"end": 31.32
+},
+{
+"text": "how",
+"start": 31.32,
+"end": 31.32
+},
+{
+"text": "many",
+"start": 31.32,
+"end": 31.32
+},
+{
+"text": "lowest",
+"start": 31.32,
+"end": 31.32
+},
+{
+"text": "salaries",
+"start": 31.32,
+"end": 31.32
+},
+{
+"text": "are",
+"start": 31.32,
+"end": 31.52
+},
+{
+"text": "there.",
+"start": 31.52,
+"end": 31.52
+},
+{
+"text": "Let's",
+"start": 31.94,
+"end": 32.28
+},
+{
+"text": "see",
+"start": 32.28,
+"end": 32.34
+},
+{
+"text": "the",
+"start": 32.34,
+"end": 32.54
+},
+{
+"text": "query.",
+"start": 32.54,
+"end": 32.9
+},
+{
+"text": "SELECT,",
+"start": 33.36,
+"end": 34.12
+},
+{
+"text": "COUNTSTART,",
+"start": 34.18,
+"end": 35.7
+},
+{
+"text": "SUM",
+"start": 36.38,
+"end": 36.86
+},
+{
+"text": "OF",
+"start": 36.86,
+"end": 37.06
+},
+{
+"text": "SALARY,",
+"start": 37.06,
+"end": 37.44
+},
+{
+"text": "AVERAGE",
+"start": 38.2,
+"end": 38.74
+},
+{
+"text": "OF",
+"start": 38.74,
+"end": 38.9
+},
+{
+"text": "SALARY,",
+"start": 38.9,
+"end": 39.4
+},
+{
+"text": "MAX",
+"start": 40.12,
+"end": 40.46
+},
+{
+"text": "OF",
+"start": 40.46,
+"end": 40.66
+},
+{
+"text": "SALARY,",
+"start": 40.66,
+"end": 41.04
+},
+{
+"text": "MIN",
+"start": 41.64,
+"end": 41.94
+},
+{
+"text": "OF",
+"start": 41.94,
+"end": 42.3
+},
+{
+"text": "SALARY",
+"start": 42.3,
+"end": 42.82
+},
+{
+"text": "FROM",
+"start": 42.82,
+"end": 43.2
+},
+{
+"text": "EMPLOYEE",
+"start": 43.2,
+"end": 43.78
+},
+{
+"text": "SEMICONNEL.",
+"start": 43.78,
+"end": 44.54
+},
+{
+"text": "Did",
+"start": 44.68,
+"end": 45.06
+},
+{
+"text": "you",
+"start": 45.06,
+"end": 45.06
+},
+{
+"text": "see?",
+"start": 45.06,
+"end": 45.06
+},
+{
+"text": "There",
+"start": 46.2,
+"end": 46.96
+},
+{
+"text": "is",
+"start": 46.96,
+"end": 46.96
+},
+{
+"text": "no",
+"start": 46.96,
+"end": 46.96
+},
+{
+"text": "need",
+"start": 46.96,
+"end": 46.96
+},
+{
+"text": "to",
+"start": 46.96,
+"end": 46.96
+},
+{
+"text": "write",
+"start": 46.96,
+"end": 46.96
+},
+{
+"text": "5",
+"start": 46.96,
+"end": 47.3
+},
+{
+"text": "different",
+"start": 47.3,
+"end": 47.7
+},
+{
+"text": "queries",
+"start": 47.7,
+"end": 48.14
+},
+{
+"text": "for",
+"start": 48.14,
+"end": 48.34
+},
+{
+"text": "5",
+"start": 48.34,
+"end": 48.34
+},
+{
+"text": "different",
+"start": 48.34,
+"end": 48.34
+},
+{
+"text": "calculations.",
+"start": 48.34,
+"end": 48.34
+},
+{
+"text": "You",
+"start": 49.36,
+"end": 49.36
+},
+{
+"text": "can",
+"start": 49.36,
+"end": 49.36
+},
+{
+"text": "know",
+"start": 49.36,
+"end": 49.36
+},
+{
+"text": "everything",
+"start": 49.36,
+"end": 49.36
+},
+{
+"text": "in",
+"start": 49.36,
+"end": 49.36
+},
+{
+"text": "one",
+"start": 49.36,
+"end": 49.66
+},
+{
+"text": "query.",
+"start": 49.66,
+"end": 50.3
+},
+{
+"text": "Now",
+"start": 51.0,
+"end": 51.56
+},
+{
+"text": "tell",
+"start": 51.56,
+"end": 51.8
+},
+{
+"text": "me,",
+"start": 51.8,
+"end": 52.08
+},
+{
+"text": "if",
+"start": 52.26,
+"end": 52.26
+},
+{
+"text": "you",
+"start": 52.26,
+"end": 52.32
+},
+{
+"text": "want",
+"start": 52.32,
+"end": 52.32
+},
+{
+"text": "a",
+"start": 52.32,
+"end": 52.32
+},
+{
+"text": "second",
+"start": 52.32,
+"end": 52.74
+},
+{
+"text": "highest",
+"start": 52.74,
+"end": 53.08
+},
+{
+"text": "salary,",
+"start": 53.08,
+"end": 53.32
+},
+{
+"text": "will",
+"start": 53.9,
+"end": 53.9
+},
+{
+"text": "you",
+"start": 53.9,
+"end": 54.2
+},
+{
+"text": "use",
+"start": 54.2,
+"end": 54.76
+},
+{
+"text": "MAX?",
+"start": 54.76,
+"end": 54.76
+},
+{
+"text": "Or",
+"start": 55.26,
+"end": 55.5
+},
+{
+"text": "is",
+"start": 55.5,
+"end": 55.54
+},
+{
+"text": "there",
+"start": 55.54,
+"end": 55.64
+},
+{
+"text": "any",
+"start": 55.64,
+"end": 56.06
+},
+{
+"text": "other",
+"start": 56.06,
+"end": 56.16
+},
+{
+"text": "method?",
+"start": 56.16,
+"end": 56.34
+},
+{
+"text": "Comment",
+"start": 56.74,
+"end": 57.02
+},
+{
+"text": "your",
+"start": 57.02,
+"end": 57.24
+},
+{
+"text": "answer.",
+"start": 57.24,
+"end": 57.68
+}
+]

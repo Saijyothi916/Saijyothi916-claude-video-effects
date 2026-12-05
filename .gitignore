@@ -3,3 +3,10 @@ __pycache__/
 *.pyc
 .DS_Store
 scripts/fx_private.py
+reels/node_modules/
+reels/out/
+reels/public/sqlagg/
+src/
+edit/*/render_va.mov
+edit/*/audio/
+edit/*/*.wav

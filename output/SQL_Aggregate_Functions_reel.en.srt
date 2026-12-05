@@ -1,0 +1,99 @@
+1
+00:00:00,240 --> 00:00:04,270
+Aggregate Functions have a very high chance of coming up in SQL interviews.
+
+2
+00:00:04,620 --> 00:00:07,380
+So what exactly are Aggregate Functions?
+
+3
+00:00:07,700 --> 00:00:10,120
+Let's say we have an Employees table.
+
+4
+00:00:10,360 --> 00:00:13,300
+It has the salaries of 100 employees.
+
+5
+00:00:13,540 --> 00:00:16,620
+To find how many employees there are in total,
+
+6
+00:00:16,620 --> 00:00:17,700
+we use COUNT.
+
+7
+00:00:17,900 --> 00:00:21,100
+To find the total of everyone's salaries,
+
+8
+00:00:21,100 --> 00:00:22,200
+SUM.
+
+9
+00:00:22,330 --> 00:00:24,700
+To find the average salary,
+
+10
+00:00:24,700 --> 00:00:25,700
+AVG.
+
+11
+00:00:25,770 --> 00:00:28,300
+And to find the highest salary,
+
+12
+00:00:28,300 --> 00:00:29,050
+MAX.
+
+13
+00:00:29,100 --> 00:00:30,450
+For the lowest salary,
+
+14
+00:00:30,450 --> 00:00:31,600
+we use MIN.
+
+15
+00:00:31,850 --> 00:00:32,950
+Let's see the query!
+
+16
+00:00:33,200 --> 00:00:44,300
+SELECT COUNT(*), SUM(Salary), AVG(Salary), MAX(Salary), MIN(Salary) FROM Employees;
+
+17
+00:00:44,620 --> 00:00:45,350
+See that?
+
+18
+00:00:45,420 --> 00:00:47,050
+For five different calculations,
+
+19
+00:00:47,050 --> 00:00:49,200
+you don't need five different queries.
+
+20
+00:00:49,360 --> 00:00:51,050
+You get it all in ONE query!
+
+21
+00:00:51,280 --> 00:00:52,150
+Now tell me,
+
+22
+00:00:52,150 --> 00:00:53,700
+if you want the second highest salary,
+
+23
+00:00:53,700 --> 00:00:55,100
+will you use MAX?
+
+24
+00:00:55,180 --> 00:00:56,550
+Or is there another method?
+
+25
+00:00:56,550 --> 00:00:57,750
+Comment your answer!
