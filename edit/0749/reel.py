@@ -377,8 +377,13 @@ def make_grade_lut():
 
 
 GLUT = make_grade_lut()
-DRESS_L_A, DRESS_L_B = 0.55, 55.0          # new L = A*L + B  (lighter)
-DRESS_AB = (-19.0, 15.0)                   # soft light green in Lab
+LOOK = os.environ.get('REEL_LOOK', 'v1')   # 'dslr' = reference lime-green outfit + portrait depth of field
+if LOOK == 'dslr':   # measured on the reference kurta: Lab median (75.8, -26.3, 54.4)
+    DRESS_L_A, DRESS_L_B = 0.60, 51.0
+    DRESS_AB = (-26.0, 54.0)
+else:
+    DRESS_L_A, DRESS_L_B = 0.55, 55.0      # new L = A*L + B  (lighter)
+    DRESS_AB = (-19.0, 15.0)               # soft light green in Lab
 
 
 def recolor_dress(rgb, face):
@@ -409,7 +414,42 @@ def recolor_dress(rgb, face):
     return np.clip(out, 0, 255).astype(np.uint8)
 
 
-def treat(rgb, face):
+_disk = cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (17, 17)).astype(np.float32); _disk /= _disk.sum()
+
+
+def portrait(rgb, m, face):
+    """Lens-style background blur (no halo: the person is left out of the blur) + soft key light on the face."""
+    m = cv2.resize(m, (W, H), interpolation=cv2.INTER_LINEAR).astype(np.float32) / 255.0
+    m = np.clip((m - 0.15) / 0.7, 0, 1)
+    small = cv2.resize(rgb, (W // 2, H // 2), interpolation=cv2.INTER_AREA).astype(np.float32)
+    bw = 1 - cv2.resize(m, (W // 2, H // 2), interpolation=cv2.INTER_AREA)
+    bw = cv2.erode(bw, np.ones((9, 9), np.uint8))          # keep the person's edge colours out of the blur
+    num = cv2.filter2D(small * bw[..., None], -1, _disk); den = cv2.filter2D(bw, -1, _disk)[..., None]
+    num = cv2.filter2D(num, -1, _disk); den = cv2.filter2D(den[..., 0], -1, _disk)[..., None]
+    bg = num / np.maximum(den, 1e-3)
+    bg = cv2.resize(bg, (W, H), interpolation=cv2.INTER_LINEAR) * 0.94   # background a touch darker: subject separation
+    f = rgb.astype(np.float32)
+    if face is not None:
+        fx, fy, fw = face; yy, xx = np.ogrid[0:H, 0:W]
+        d = ((xx - fx) / (fw * 1.25)) ** 2 + ((yy - fy) / (fw * 1.6)) ** 2
+        key = 1 + 0.07 * np.exp(-d)[..., None] * m[..., None]
+        f = np.clip(f * key, 0, 255)
+    mm = m[..., None]
+    return (f * mm + bg * (1 - mm)).astype(np.uint8), m
+
+
+def treat(rgb, face, mask=None):
+    if LOOK == 'dslr' and mask is not None:
+        rgb = recolor_dress(rgb, face)
+        rgb, m = portrait(rgb, mask, face)
+        rgb = cv2.LUT(rgb, GLUT)
+        hsv = cv2.cvtColor(rgb, cv2.COLOR_RGB2HSV).astype(np.float32)
+        hsv[..., 1] = np.clip(hsv[..., 1] * 1.03, 0, 255)
+        rgb = cv2.cvtColor(hsv.astype(np.uint8), cv2.COLOR_HSV2RGB)
+        bl = cv2.GaussianBlur(rgb, (0, 0), 1.1)
+        sharp = cv2.addWeighted(rgb, 1.35, bl, -0.35, 0)        # detail only on the person, not the bokeh
+        mm = m[..., None]
+        return (sharp * mm + rgb * (1 - mm)).astype(np.uint8)
     rgb = recolor_dress(rgb, face)
     rgb = cv2.LUT(rgb, GLUT)
     hsv = cv2.cvtColor(rgb, cv2.COLOR_RGB2HSV).astype(np.float32)
@@ -631,7 +671,7 @@ def flash(t):  # tiny white flash on the freeze-frame
 
 # ---------------------------------------------------------------- frames
 def read_frames(path):
-    p = subprocess.Popen(['ffmpeg', '-v', 'error', '-i', path, '-t', str(T_END), '-vf', f'fps={FPS},crop=1080:1920:0:1,format=rgb24',
+    p = subprocess.Popen(['ffmpeg', '-v', 'error', '-i', path, '-t', str(T_END), '-vf', f'fps={FPS},crop=1080:1920:0:1,' + ('hqdn3d=1.5:1.2:3:3,' if LOOK == 'dslr' else '') + 'format=rgb24',
                           '-f', 'rawvideo', '-'], stdout=subprocess.PIPE, bufsize=10 ** 8)
     n = W * H * 3
     while True:
@@ -668,6 +708,11 @@ def main():
     ap = argparse.ArgumentParser(); ap.add_argument('--still'); ap.add_argument('--out', default=os.path.join(B, 'picture.mp4'))
     a_ = ap.parse_args()
     faces = track_faces()
+    seg = None
+    if LOOK == 'dslr':
+        sys.path.insert(0, os.path.join(ROOT, 'scripts')); from fx import Tracker
+        seg = Tracker(540, 960)
+    fbase = None
     cam = smooth(faces, 0.7)     # camera follows slowly (no jitter)
     fast = smooth(faces, 0.12)   # dress-recolour face guard follows closely
     stills = sorted({int(round(float(s) * FPS)) for s in a_.still.split(',')}) if a_.still else None
@@ -688,7 +733,11 @@ def main():
             fr, k = frozen
         else: k = i
         fx, fy, fw = cam[min(k, len(cam) - 1)]
-        base = treat(fr, tuple(fast[min(k, len(fast) - 1)]))
+        if t >= FREEZE_AT and fbase is not None: base = fbase
+        else:
+            mask = seg(np.ascontiguousarray(cv2.resize(fr, (540, 960), interpolation=cv2.INTER_AREA)), int(t * 1000))[0] if seg else None
+            base = treat(fr, tuple(fast[min(k, len(fast) - 1)]), mask)
+            if t >= FREEZE_AT: fbase = base
         img = apply_camera(base, t, fx, fy)
         s, bx, by, L = transform(t, fx, fy)
         vignette(img, vignette_amt(t))
