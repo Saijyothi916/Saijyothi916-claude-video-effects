@@ -11,9 +11,17 @@ FONTS = "/home/user/Saijyothi916-claude-video-effects/fonts/"
 MAIN = U + "7e6586b5-VID_20261206_223805_354_30MB.mp4"
 BROLL_HAIR = U + "2455356f-VID-20261206-WA0044.mp4"
 BROLL_MEHNDI = U + "e477652d-VID-20261206-WA0035.mp4"
-# Her own photos: FINAL REVEAL ONLY
-PEACH = U + "a7864fd8-image.jpg"
-LAVENDER = U + "26c7ed5d-image.webp"
+BROLL_PREP = U + "3db63af2-VID-20261206-WA0052.mp4"
+# Her own photos: FINAL REVEAL ONLY (in reveal order)
+REVEAL = [
+    (U + "e11df74a-image.png", "The bridal sister's makeover ✨", "THE REVEAL"),
+    (U + "a7864fd8-image.jpg", "Fresh, glowing & so me!", "LOOK 1"),
+    (U + "47fc492d-image.jpg", "Your special day deserves a special look!", "LOOK 2"),
+    (U + "32da885b-image.jpg", "Your special day deserves a special look!", "LOOK 2"),
+    (U + "5137212a-image.jpg", None, None),
+]
+REVEAL_T = [38.9, 41.6, 44.3, 47.0, 49.4]
+LAVENDER = U + "26c7ed5d-image.webp"  # Madhu Makeovers client -> portfolio gallery
 # Madhu Makeovers portfolio (purple/orange checked saree set deliberately excluded)
 PORTFOLIO = [
     (U + "c64425f5-image.webp", 1320),   # crop away burned-in "BRIDAL LOOK" text
@@ -21,6 +29,7 @@ PORTFOLIO = [
     (U + "a6b66ea5-image.webp", None),
     (U + "f473f0d7-image.webp", 1395),   # crop away "FINAL LOOK ..." text
     (U + "23909b0d-image.webp", None),
+    (LAVENDER, None),
 ]
 
 W, H, FPS = 1080, 1920, 30
@@ -262,6 +271,7 @@ def load_photo(path, crop_bottom=None):
 PIP_W, PIP_H = 400, 711
 broll_hair = [Image.fromarray(f) for f in read_video(BROLL_HAIR, PIP_W, PIP_H)]
 broll_mehndi = [Image.fromarray(f) for f in read_video(BROLL_MEHNDI, PIP_W, PIP_H)]
+broll_prep = [Image.fromarray(f) for f in read_video(BROLL_PREP, PIP_W, PIP_H)]
 
 BG = gradient_bg()
 
@@ -287,19 +297,20 @@ def build_column(items):
 
 
 colA, loopA = build_column([PORTFOLIO[0], PORTFOLIO[2], PORTFOLIO[4]])
-colB, loopB = build_column([PORTFOLIO[1], PORTFOLIO[3], PORTFOLIO[2], PORTFOLIO[0]])
+colB, loopB = build_column([PORTFOLIO[1], PORTFOLIO[5], PORTFOLIO[3], PORTFOLIO[4]])
 
-# reveal photos (high-res -> 1080 wide, no retouching)
-peach_src = load_photo(PEACH)
-cw = int(peach_src.height * W / H)
-x0 = (peach_src.width - cw) // 2
-peach_big = peach_src.crop((x0, 0, x0 + cw, peach_src.height)).resize((int(W * 1.08), int(H * 1.08)), Image.LANCZOS)
-lav_src = load_photo(LAVENDER)
-lav_w = W - 100
-lav_h = int(lav_src.height * lav_w / lav_src.width)
-lav_card = framed(lav_src.resize((lav_w, lav_h), Image.LANCZOS), r=36, border=5)
-lav_bg = ImageOps.fit(lav_src, (W, H), Image.LANCZOS).filter(ImageFilter.GaussianBlur(40))
-lav_bg = Image.blend(lav_bg, Image.new("RGB", (W, H), (60, 20, 40)), 0.35).convert("RGBA")
+# reveal photos: shown whole (no crop of the person), on a soft blurred backdrop
+def reveal_assets(path):
+    src = load_photo(path)
+    maxw, maxh = W - 100, 1450
+    sc = min(maxw / src.width, maxh / src.height)
+    card = framed(src.resize((int(src.width * sc), int(src.height * sc)), Image.LANCZOS), r=36, border=5)
+    bg = ImageOps.fit(src, (W, H), Image.LANCZOS).filter(ImageFilter.GaussianBlur(40))
+    bg = Image.blend(bg, Image.new("RGB", (W, H), (60, 20, 40)), 0.35).convert("RGBA")
+    return card, bg
+
+
+REVEAL_ASSETS = [reveal_assets(p) for p, _, _ in REVEAL]
 
 
 # ---------------------------------------------------------------- scenes
@@ -468,16 +479,17 @@ def pip_frames(lt_clip, frames):
 
 
 BROLL_PLAN = [  # (start, end, frames, clip_offset_s, label)
-    (19.0, 22.35, broll_hair, 0.0, "Makeup that complements your skin tone"),
-    (22.35, 25.1, broll_mehndi, 0.0, "It's not just makeup, it's skin preparation!"),
-    (25.1, 27.45, broll_hair, 2.45, "Beauty begins with the right skin preparation"),
+    (19.0, 21.4, broll_prep, 0.0, "Makeup that complements your skin tone"),
+    (21.4, 23.7, broll_prep, 4.0, "It's not just makeup, it's skin preparation!"),
+    (23.7, 25.6, broll_mehndi, 0.0, "Beauty begins with the right skin preparation"),
+    (25.6, 27.45, broll_hair, 2.0, "Every detail matters ✨"),
 ]
 
 
 @functools.lru_cache(None)
 def side_label(text, sub=None):
     f = font("PlayfairDisplay.ttf", 50, "SemiBold")
-    lines = wrap(text, f, 430)
+    lines = wrap(text, f, 400)
     w, lh = 520, 64
     h = lh * len(lines) + 90 + (50 if sub else 0)
     im = Image.new("RGBA", (w + 60, h + 60), (0, 0, 0, 0))
@@ -490,7 +502,7 @@ def side_label(text, sub=None):
     sparkle(d, 172, 66, 12, GOLD + (255,))
     y = 92
     for l in lines:
-        d.text((70, y), l, font=f, fill=MAROON)
+        text_line(im, 70, y, l, f, MAROON)
         y += lh
     if sub:
         text_line(im, 70, y + 4, sub, font("PlayfairDisplay-Italic.ttf", 40, "Italic"), (150, 110, 60))
@@ -515,8 +527,7 @@ def scene_broll(t, canvas):
         x = W - 40 - card.width + 36 + dx + int((1 - s) * card.width / 2)
         y = 1095 - 36 + int((1 - s) * card.height / 2)
         canvas.alpha_composite(fade(card, v), (x, y))
-        sub = "Every detail matters ✨" if last else None
-        lab = side_label(label, sub)
+        lab = side_label(label)
         lv = env(t, a + 0.15, b, 0.5, 0.25)
         if lv > 0:
             lab2 = wipe_alpha(lab, ease_out((t - a - 0.15) / 0.8))
@@ -525,49 +536,42 @@ def scene_broll(t, canvas):
     return canvas
 
 
-def scene_reveal(t, out_canvas_from_prev):
-    """38.9-53: her own peach & lavender makeover photos (final section only)."""
-    a = 38.9
-    lt = t - a
-    if t < 44.2:
-        z = 1.0 + 0.05 * ease(lt / 5.3)
-        sw, sh_ = int(W * 1.08 / z * 1.0 / 1.08 * 1.08), 0
-        cw_ = W * 1.08 / (z * 1.0) / 1.08 * 1.0
-        # crop window in peach_big coordinates, anchored to upper third (face)
-        bw, bh = peach_big.size
-        ww, hh = bw / (1.08 * z) * 1.0, bh / (1.08 * z)
-        cx_, cy_ = bw / 2, bh * 0.42
-        box = (cx_ - ww / 2, max(0, cy_ - hh * 0.42), 0, 0)
-        box = (box[0], box[1], box[0] + ww, box[1] + hh)
-        frame = peach_big.resize((W, H), Image.BICUBIC, box=box).convert("RGBA")
-        # bottom gradient for title
-        g = np.zeros((H, W, 4), np.uint8)
-        g[..., :3] = (40, 8, 22)
-        al = np.zeros(H)
-        al[-640:] = np.linspace(0, 200, 640)
-        g[..., 3] = al[:, None].astype(np.uint8)
-        frame.alpha_composite(Image.fromarray(g))
-        place_caption(frame, reveal_title("The bridal sister's makeover ✨", "LOOK 1 · PEACH"), t, a + 0.7, 44.4, 1640, wipe=True)
+def reveal_frame(i, t):
+    card, bg = REVEAL_ASSETS[i]
+    a = REVEAL_T[i]
+    b = REVEAL_T[i + 1] if i + 1 < len(REVEAL_T) else 53.5
+    frame = bg.copy()
+    z = 1.0 + 0.035 * ease((t - a) / (b - a + 0.6))
+    c = card.resize((int(card.width * z), int(card.height * z)), Image.BICUBIC)
+    top = 100 + (1450 - card.height) // 2 + 36 - 36
+    frame.alpha_composite(c, ((W - c.width) // 2, top + (card.height - c.height) // 2))
+    g = np.zeros((H, W, 4), np.uint8)
+    g[..., :3] = (40, 8, 22)
+    al = np.zeros(H)
+    al[-640:] = np.linspace(0, 215, 640)
+    g[..., 3] = al[:, None].astype(np.uint8)
+    frame.alpha_composite(Image.fromarray(g))
+    _, title, sub = REVEAL[i]
+    if title:
+        # keep the caption steady across consecutive photos with the same title
+        ca = a
+        while ca > REVEAL_T[0] and REVEAL[REVEAL_T.index(ca) - 1][1] == title:
+            ca = REVEAL_T[REVEAL_T.index(ca) - 1]
+        cb = b
+        place_caption(frame, reveal_title(title, sub), t, ca + 0.5, cb + 0.6, 1650)
     else:
-        lt2 = t - 44.2
-        frame = lav_bg.copy()
-        z = 1.0 + 0.03 * ease(lt2 / 8.8)
-        card = lav_card if z < 1.001 else lav_card.resize((int(lav_card.width * z), int(lav_card.height * z)), Image.BICUBIC)
-        frame.alpha_composite(card, ((W - card.width) // 2, 120 + int((lav_card.height - card.height) / 2)))
-        g = np.zeros((H, W, 4), np.uint8)
-        g[..., :3] = (40, 8, 22)
-        al = np.zeros(H)
-        al[-700:] = np.linspace(0, 225, 700)
-        g[..., 3] = al[:, None].astype(np.uint8)
-        frame.alpha_composite(Image.fromarray(g))
-        place_caption(frame, reveal_title("Your special day deserves a special look!", "LOOK 2 · LAVENDER"), t, 44.6, 49.3, 1650)
-        if t >= 49.3:
-            place_caption(frame, end_card(), t, 49.3, 53.6, 1640)
-        # crossfade from peach
-        if lt2 < 0.6:
-            prev = scene_reveal(44.19, None)
-            frame = Image.blend(prev, frame, ease(lt2 / 0.6))
-    # soft golden flash at the very start of the reveal
+        place_caption(frame, end_card(), t, a + 0.3, 53.6, 1640)
+    return frame
+
+
+def scene_reveal(t, _=None):
+    """38.9-53: her own makeover photos (final section only)."""
+    i = max(k for k, x in enumerate(REVEAL_T) if t >= x)
+    frame = reveal_frame(i, t)
+    if i > 0 and t - REVEAL_T[i] < 0.5:
+        prev = reveal_frame(i - 1, t)
+        frame = Image.blend(prev, frame, ease((t - REVEAL_T[i]) / 0.5))
+    lt = t - REVEAL_T[0]
     if 0 <= lt < 0.7:
         fl = math.sin(math.pi * lt / 0.7) * 0.55
         frame = Image.blend(frame, Image.new("RGBA", (W, H), (255, 240, 215, 255)), fl)
