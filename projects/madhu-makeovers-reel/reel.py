@@ -303,9 +303,19 @@ lav_bg = Image.blend(lav_bg, Image.new("RGB", (W, H), (60, 20, 40)), 0.35).conve
 
 
 # ---------------------------------------------------------------- scenes
+import json
+FACE = json.load(open(sys.argv[0].rsplit("/", 1)[0] + "/face_track.json"))
+CUR_T = [0.0]
+
+
 def speaker_bubble(main_im, d=300):
-    """Circular face bubble from the talking-head frame."""
-    face = main_im.crop((210, 170, 870, 830)).resize((d, d), Image.LANCZOS).convert("RGBA")
+    """Circular face bubble, centred on the tracked face every frame."""
+    fx, fy, fs = FACE[min(len(FACE) - 1, int(round(CUR_T[0] * FPS)))]
+    side = fs * 1.4
+    cx, cy = fx, fy - fs * 0.04
+    x0 = min(max(0, cx - side / 2), W - side)
+    y0 = min(max(0, cy - side / 2), H - side)
+    face = main_im.resize((d, d), Image.LANCZOS, box=(x0, y0, x0 + side, y0 + side)).convert("RGBA")
     m = Image.new("L", (d, d), 0)
     ImageDraw.Draw(m).ellipse((0, 0, d - 1, d - 1), fill=255)
     out = Image.new("RGBA", (d + 60, d + 60), (0, 0, 0, 0))
@@ -599,6 +609,7 @@ def speaker_caption(t, canvas):
 
 
 def compose(t, main_arr):
+    CUR_T[0] = t
     main_im = Image.fromarray(main_arr)
     if 12.0 <= t < 15.8:
         out = scene_search(t, main_im)
