@@ -11,3 +11,4 @@ edit/*/*.wav
 edit/*/render_noaudio.mp4
 edit/*/transcript.json
 edit/*/matte.log
+edit/*/render.log
