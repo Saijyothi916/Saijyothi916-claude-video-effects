@@ -3,3 +3,11 @@ __pycache__/
 *.pyc
 .DS_Store
 scripts/fx_private.py
+edit/*/source.mp4
+edit/*/matte/
+edit/*/keys/
+edit/*/verify/
+edit/*/*.wav
+edit/*/render_noaudio.mp4
+edit/*/transcript.json
+edit/*/matte.log
