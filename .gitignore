@@ -3,3 +3,10 @@ __pycache__/
 *.pyc
 .DS_Store
 scripts/fx_private.py
+edit/**/*.mp4
+edit/**/*.wav
+edit/**/*.png
+edit/**/*.task
+edit/**/*.json
+!edit/**/cuts.json
+edit/**/*.log
