@@ -19,7 +19,8 @@ cd studio
 ```
 
 You need Python 3.10+, Node 18+ and FFmpeg 5+ built with libx264, libass and vid.stab. Most
-distro and Homebrew builds include these, and `setup.sh` warns if they are missing.
+distro and Homebrew builds include these, and `setup.sh` warns if they are missing. On Linux,
+the background effects (MediaPipe) also need `libegl1 libgles2` from your package manager.
 
 Options:
 

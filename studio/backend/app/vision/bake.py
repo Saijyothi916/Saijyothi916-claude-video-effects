@@ -108,10 +108,7 @@ def _segment(job, src: str, out: Path, bg: dict, info: dict, bg_image: str | Non
                 back = replacement
             elif bg.get("mode") == "dim":
                 # soft "spotlight": background darkened and gently softened, person untouched
-                k = 4
-                sm = cv2.resize(fr, (w // k, h // k), interpolation=cv2.INTER_AREA)
-                sm = cv2.GaussianBlur(sm, (0, 0), 1.5)
-                back = cv2.resize(sm, (w, h), interpolation=cv2.INTER_LINEAR).astype(np.float32) * 0.55
+                back = cv2.GaussianBlur(fr, (0, 0), 2.0).astype(np.float32) * 0.5
             else:
                 k = 4
                 sm = cv2.resize(fr, (w // k, h // k), interpolation=cv2.INTER_AREA)

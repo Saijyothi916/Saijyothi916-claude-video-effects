@@ -10,6 +10,9 @@ filters=$(ffmpeg -hide_banner -filters 2>/dev/null)
 grep -q " ass " <<<"$filters" || echo "warning: FFmpeg lacks libass: captions and text graphics will not render"
 grep -q "vidstabdetect" <<<"$filters" || echo "warning: FFmpeg lacks vid.stab: stabilisation will not work"
 
+if [[ "$(uname)" == "Linux" ]] && ! ldconfig -p 2>/dev/null | grep -q libEGL.so.1; then
+  echo "warning: libEGL is missing; MediaPipe background effects need it (apt install libegl1 libgles2)"
+fi
 python3 -m pip install -r backend/requirements.txt
 (cd frontend && npm install --no-audit --no-fund && npm run build)
 
