@@ -166,6 +166,11 @@ yy, xx = np.mgrid[0:H, 0:W].astype(np.float32)
 vign = 1 - 0.16 * np.clip(((xx - 540) / 760) ** 2 + ((yy - 860) / 1150) ** 2, 0, 1)
 chair = ((xx > 740) & (yy > 470) & (yy < 1000)).astype(np.float32)
 chair = cv2.GaussianBlur(chair, (51, 51), 0)
+xlim = 775 + np.clip(yy - 700, 0, None) * 0.85   # hair flows outward going down
+hairshape = np.clip((xlim - xx) / 26 + 0.5, 0, 1)
+hairshape = np.where((yy > 640) & (yy < 1000), hairshape, 1.0).astype(np.float32)
+hairshape = cv2.GaussianBlur(hairshape, (0, 0), 10)
+edgez = cv2.GaussianBlur(((xx > 770) & (xx < 1000) & (yy > 640) & (yy < 820)).astype(np.float32), (0, 0), 25)
 
 def guided(I, p, r, eps):
     mI = cv2.boxFilter(I, -1, (r, r)); mp = cv2.boxFilter(p, -1, (r, r))
@@ -199,6 +204,23 @@ def grade(rgb):
     x = Lx + (x - Lx) * 1.04
     return np.clip(x, 0, 1)
 
+import glob as _g
+KEYS = sorted((int(os.path.basename(f)[1:6]), f) for f in _g.glob(f'{E}/keys/k*_m.png'))
+_kc = {}
+def keymask(n):
+    if n not in _kc:
+        f = dict(KEYS)[n]
+        m = cv2.resize(cv2.imread(f, 0), (SW, SH)).astype(np.float32) / 255
+        m = cv2.dilate((m > 0.4).astype(np.float32), cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (31, 31)))
+        _kc[n] = cv2.GaussianBlur(m, (0, 0), 6)[1:1921]
+    return _kc[n]
+def bire(i):
+    ks = [k for k, _ in KEYS]
+    lo = max([k for k in ks if k <= i], default=ks[0]); hi = min([k for k in ks if k >= i], default=ks[-1])
+    if lo == hi: return keymask(lo)
+    w = (i - lo) / (hi - lo)
+    return np.maximum(keymask(lo), keymask(hi)) if 0 < w < 1 else keymask(lo)
+
 def matte(i):
     ms = []
     for j in (i - 1, i, i + 1):
@@ -227,8 +249,12 @@ def compose(i, fr):
     dark = np.clip((0.36 - Ls) / 0.12, 0, 1)  # in the chair zone only dark hair stays foreground
     blue = np.clip((src[..., 2] - src[..., 0] - 0.08) / 0.1, 0, 1)
     a = a * (1 - chair * (1 - np.maximum(dark, blue)))
+    a = a * (1 - chair * (1 - bire(i)))
     a = np.clip(guided(Ls, a, 9, 2e-3), 0, 1)
     a = np.clip((a - 0.08) / 0.84, 0, 1)
+    soft = cv2.GaussianBlur(a, (0, 0), 16) * 0.9
+    a = a * (1 - edgez) + np.minimum(a, soft) * edgez
+    a = a * hairshape
     fg = grade(src)
     z = zoom_at(t)
     zb = 1 + (z - 1) * 0.45  # background moves less: depth
