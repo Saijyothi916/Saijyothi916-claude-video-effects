@@ -32,6 +32,14 @@ def save_upload(pid: str, aid: str, filename: str, fileobj) -> Path:
 
 
 def ingest(job, pid: str, aid: str, src: str) -> dict:
+    try:
+        return _ingest(job, pid, aid, src)
+    except Exception as e:
+        storage.update_asset(pid, aid, status="error", ready=False, error=str(e)[-400:])
+        raise
+
+
+def _ingest(job, pid: str, aid: str, src: str) -> dict:
     src_path = Path(src)
     d = storage.media_dir(pid, aid)
     job.update(0.02, "Reading file")

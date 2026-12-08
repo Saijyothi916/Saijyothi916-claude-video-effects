@@ -308,10 +308,10 @@ def stabilize(ctx: Ctx, p: dict, strength: int = 5) -> dict:
 
 
 @op("background", "Optional background effect on the speaker's clips: none, blur (person stays sharp), replace.",
-    {"mode": "none | blur | replace", "blur": "strength 5..40", "color": "#hex for replace"})
+    {"mode": "none | blur | replace | dim (darken background, soft spotlight)", "blur": "strength 5..40", "color": "#hex for replace"})
 def background(ctx: Ctx, p: dict, mode: str = "blur", blur: int = 18, color: str | None = None) -> dict:
     for c in p["tracks"]["main"]["clips"]:
-        c["background"]["mode"] = mode if mode in ("none", "blur", "replace", "chroma") else "none"
+        c["background"]["mode"] = mode if mode in ("none", "blur", "replace", "dim", "chroma") else "none"
         c["background"]["blur"] = int(blur)
         if color:
             c["background"]["color"] = color

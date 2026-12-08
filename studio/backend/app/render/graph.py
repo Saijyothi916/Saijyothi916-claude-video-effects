@@ -61,7 +61,7 @@ class Graph:
 def derived_key(clip: dict) -> str | None:
     st = int(clip["enhance"].get("stabilize") or 0)
     bg = clip["background"]
-    seg = bg.get("mode") in ("blur", "replace")
+    seg = bg.get("mode") in ("blur", "replace", "dim")
     if not st and not seg:
         return None
     parts = {"st": st}

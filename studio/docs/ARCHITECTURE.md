@@ -6,14 +6,14 @@ and local models, and a React editor in the browser.
 
 ```
 ┌──────────────────────────── Browser (React + Vite + TypeScript) ───────────────────────────┐
-│  Left: Media / Captions / Text / Audio / Effects / AI tools   Right: Inspector (properties) │
+│  Left: AI / Media / Captions / Text / Stickers / Effects / Enhance / Audio  Right: Inspector│
 │  Centre: Preview (live <video> + caption/text overlay; exact server frame when paused)      │
 │  Bottom: multitrack timeline (video, overlay, audio, captions, text, effects, stickers)     │
 │  State: one Project JSON document + undo/redo history (patch-free snapshots)               │
 └───────────────▲─────────────────────────────────────────────────────────▲──────────────────┘
                 │ REST (JSON)                                              │ media (Range requests)
 ┌───────────────┴──────────────── FastAPI backend (Python) ───────────────┴──────────────────┐
-│ api/        routes: projects, media, analysis, captions, assistant, render, jobs             │
+│ main.py     routes: projects, media, analysis, ops, assistant, frame, preview, export, jobs │
 │ jobs.py     background thread pool + progress for long work (ingest, Whisper, render)       │
 │ media/      probe (ffprobe), proxy (720p H.264 for smooth preview), thumbnails, waveform    │
 │ captions/   faster-whisper (word timestamps, EN/TE), keyword scoring, ASS writer (libass)  │
@@ -70,23 +70,29 @@ The render compiler turns the project into:
 studio/
   README.md                 feature guide: how each feature works, library, local/API, limits
   docs/ARCHITECTURE.md      this file
-  setup.sh                  installs Python + Node deps, builds the frontend, optional models
-  run.sh                    starts the backend (serves the built frontend on :8000)
+  setup.sh                  installs Python + Node deps, builds the frontend, optional RNNoise model
+  run.sh                    starts the backend (serves the built frontend on :8000); --dev for Vite
   backend/
     requirements.txt
     app/
-      main.py config.py jobs.py storage.py schema.py
-      api/ (routes_*.py)
-      media/ captions/ vision/ audio/ render/ assistant/
-      assets/fonts/         bundled OFL fonts incl. Noto Sans Telugu
-    tests/
+      main.py               FastAPI routes (projects, media, jobs, ops, assistant, frame, export)
+      config.py jobs.py storage.py schema.py ffutil.py
+      media/ingest.py       probe, proxy, thumbnail sprite, waveform
+      captions/             transcribe.py (faster-whisper), keywords.py, ass.py (animated ASS), fonts.py
+      vision/               analyze.py (YuNet face, tilt, colour), luts.py (looks), bake.py (stabilise, segmentation)
+      audio/                enhance.py (voice chain), silence.py (pause detection/removal)
+      render/               timeline.py, geometry.py, color.py, faces.py, graph.py (FFmpeg graph), export.py
+      assistant/            ops.py (operation registry), planner.py (local + Claude planner)
+      assets/               bundled OFL fonts incl. Noto Sans Telugu, YuNet + selfie segmenter models
+    tests/                  fixtures.py (generated media), test_core.py, test_media.py, test_api.py
   frontend/
     src/
-      api.ts types.ts
-      state/ (store, undo/redo, timeline layout mirror)
-      components/ (TopBar, LeftPanel tools, Preview, Inspector, Timeline, Export, Assistant)
-      preview/ (caption + text animation renderer shared by the live preview)
-    e2e/ (Playwright)
+      api.ts types.ts App.tsx Dashboard.tsx styles.css
+      state/                store.tsx (project, undo/redo, autosave, jobs), layout.ts (timeline/geometry mirror)
+      ui/controls.tsx       sliders, toggles, segmented controls
+      editor/               Editor, Preview, Timeline, Inspector, ExportDialog, LeftPanel, actions.ts, stickers.tsx
+      editor/panels/        Assistant, Media, Captions (+ transcript editor), Graphics, Enhance, Audio
+    e2e/editor.e2e.mjs      Playwright end-to-end test of the real app
 ```
 
 ## Development plan (phases)

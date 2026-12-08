@@ -10,14 +10,14 @@ from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import FileResponse, JSONResponse, Response
 from fastapi.staticfiles import StaticFiles
 
-from . import ffutil, jobs, storage
+from . import ffutil, jobs, schema, storage
 from .assistant import planner
 from .assistant.ops import describe_ops, run_ops
 from .audio.enhance import PRESETS as AUDIO_PRESETS
 from .captions.ass import CAPTION_PRESETS, STICKER_LABELS
 from .captions.fonts import FONTS
 from .captions.transcribe import MODEL_SIZES
-from .config import FRONTEND_DIST, WHISPER_MODEL, hw_encoders, rnnoise_available
+from .config import FONTS_DIR, FRONTEND_DIST, WHISPER_MODEL, hw_encoders, rnnoise_available
 from .media.ingest import AUDIO_EXT, IMAGE_EXT, VIDEO_EXT, ingest, save_upload
 from .render import export as exporter
 from .render.graph import TRANSITIONS
@@ -59,10 +59,21 @@ def health():
 def catalog():
     return {
         "aspects": list(ASPECTS), "captionPresets": CAPTION_PRESETS, "looks": LOOKS, "transitions": TRANSITIONS,
-        "stickers": STICKER_LABELS, "fonts": list(FONTS), "audioPresets": AUDIO_PRESETS,
+        "stickers": STICKER_LABELS, "fonts": list(FONTS), "fontFiles": FONTS, "audioPresets": AUDIO_PRESETS,
         "exportPresets": exporter.PRESETS, "resolutions": list(exporter.RESOLUTIONS), "whisperModels": MODEL_SIZES,
         "ops": describe_ops(),
+        "defaults": {"clip": schema.DEFAULT_CLIP, "overlay": schema.DEFAULT_OVERLAY_CLIP,
+                     "audio": schema.DEFAULT_AUDIO_CLIP, "text": schema.DEFAULT_TEXT,
+                     "stickers": schema.DEFAULT_STICKER, "effects": schema.DEFAULT_EFFECT},
     }
+
+
+@app.get("/api/fonts/{name}")
+def font_file(name: str):
+    files = {f for pair in FONTS.values() for f in pair if f}
+    if name not in files:
+        raise HTTPException(404)
+    return FileResponse(FONTS_DIR / name, media_type="font/ttf", headers={"Cache-Control": "max-age=86400"})
 
 
 # ------------------------------------------------------------------ projects
@@ -208,6 +219,23 @@ def bake(pid: str, body: dict = Body(...)):
                        project=pid, label="Processing clips (stabilise / background)").to_dict()
 
 
+@app.post("/api/projects/{pid}/derived-status")
+def derived_status(pid: str, body: dict = Body(...)):
+    """For clips that need processing (stabilise / background), whether it is done."""
+    from .render.graph import derived_key
+    p = _full(pid, body.get("project"))
+    d = storage.cache_dir(pid) / "derived"
+    out = {}
+    for track in ("main", "overlay"):
+        for c in p["tracks"][track]["clips"]:
+            key = derived_key(c)
+            if key:
+                out[c["id"]] = {"key": key, "ready": (d / f"{key}.mp4").is_file(),
+                                "proxy": f"/api/projects/{pid}/derived/{key}_proxy.mp4"
+                                if (d / f"{key}_proxy.mp4").is_file() else None}
+    return out
+
+
 # ------------------------------------------------------------------ render
 
 @app.post("/api/projects/{pid}/frame")
@@ -269,6 +297,8 @@ if FRONTEND_DIST.is_dir():
 
     @app.get("/{path:path}")
     def spa(path: str):
+        if path == "api" or path.startswith("api/"):
+            raise HTTPException(404)
         f = FRONTEND_DIST / path
         if path and f.is_file() and FRONTEND_DIST in f.resolve().parents:
             return FileResponse(f)

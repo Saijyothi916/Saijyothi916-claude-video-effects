@@ -2,7 +2,7 @@
 
 - Stabilisation: ffmpeg vid.stab two-pass (motion analysis, then smoothed transform with
   automatic zoom so no black borders appear).
-- Background blur / replace: MediaPipe Selfie Segmenter per frame, edge-aware mask
+- Background blur / replace / dim: MediaPipe Selfie Segmenter per frame, edge-aware mask
   refinement (guided filter) and temporal smoothing, then the person is composited over a
   blurred copy of the frame (or a colour/image). The person's pixels are never altered.
 """
@@ -106,6 +106,12 @@ def _segment(job, src: str, out: Path, bg: dict, info: dict, bg_image: str | Non
             f32 = fr.astype(np.float32)
             if replacement is not None:
                 back = replacement
+            elif bg.get("mode") == "dim":
+                # soft "spotlight": background darkened and gently softened, person untouched
+                k = 4
+                sm = cv2.resize(fr, (w // k, h // k), interpolation=cv2.INTER_AREA)
+                sm = cv2.GaussianBlur(sm, (0, 0), 1.5)
+                back = cv2.resize(sm, (w, h), interpolation=cv2.INTER_LINEAR).astype(np.float32) * 0.55
             else:
                 k = 4
                 sm = cv2.resize(fr, (w // k, h // k), interpolation=cv2.INTER_AREA)
@@ -138,7 +144,7 @@ def bake_clip(job, pid: str, clip: dict, asset: dict, assets: dict, cache: Path,
     src = asset["path"]
     st = int(clip["enhance"].get("stabilize") or 0)
     bg = clip["background"]
-    seg = bg.get("mode") in ("blur", "replace")
+    seg = bg.get("mode") in ("blur", "replace", "dim")
     tmp_st = d / f"{key}_st.mp4"
     part = out.with_suffix(".part.mp4")
     if st:
