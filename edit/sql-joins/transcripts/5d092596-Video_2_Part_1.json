@@ -1,0 +1,673 @@
+{
+ "language_code": "en",
+ "text": "Suppose you have two tables. One has the employees details and the other has the department's details. Then how do you want all the records in one table? That's where left join and right join come in. First, let's see left join. Let's assume that all the employees in the employees table want all the details. Even if the department is not matched, all the employees should come. If the employees are not matched, then left join is used. And in right join, if the employees are not matched, then left join is used.",
+ "words": [
+  {
+   "text": "Suppose",
+   "start": 0.0,
+   "end": 0.1,
+   "type": "word",
+   "p": 0.075
+  },
+  {
+   "text": "you",
+   "start": 0.1,
+   "end": 1.18,
+   "type": "word",
+   "p": 0.701
+  },
+  {
+   "text": "have",
+   "start": 1.18,
+   "end": 1.34,
+   "type": "word",
+   "p": 0.963
+  },
+  {
+   "text": "two",
+   "start": 1.34,
+   "end": 1.62,
+   "type": "word",
+   "p": 0.755
+  },
+  {
+   "text": "tables.",
+   "start": 1.62,
+   "end": 2.2,
+   "type": "word",
+   "p": 0.95
+  },
+  {
+   "text": "One",
+   "start": 2.8,
+   "end": 2.94,
+   "type": "word",
+   "p": 0.478
+  },
+  {
+   "text": "has",
+   "start": 2.94,
+   "end": 3.7,
+   "type": "word",
+   "p": 0.224
+  },
+  {
+   "text": "the",
+   "start": 3.7,
+   "end": 4.02,
+   "type": "word",
+   "p": 0.343
+  },
+  {
+   "text": "employees",
+   "start": 4.02,
+   "end": 4.24,
+   "type": "word",
+   "p": 0.499
+  },
+  {
+   "text": "details",
+   "start": 4.24,
+   "end": 4.62,
+   "type": "word",
+   "p": 0.583
+  },
+  {
+   "text": "and",
+   "start": 4.62,
+   "end": 5.0,
+   "type": "word",
+   "p": 0.558
+  },
+  {
+   "text": "the",
+   "start": 5.0,
+   "end": 5.0,
+   "type": "word",
+   "p": 0.511
+  },
+  {
+   "text": "other",
+   "start": 5.0,
+   "end": 5.42,
+   "type": "word",
+   "p": 0.967
+  },
+  {
+   "text": "has",
+   "start": 5.42,
+   "end": 5.78,
+   "type": "word",
+   "p": 0.714
+  },
+  {
+   "text": "the",
+   "start": 5.78,
+   "end": 5.92,
+   "type": "word",
+   "p": 0.734
+  },
+  {
+   "text": "department's",
+   "start": 5.92,
+   "end": 6.5,
+   "type": "word",
+   "p": 0.527
+  },
+  {
+   "text": "details.",
+   "start": 6.5,
+   "end": 6.84,
+   "type": "word",
+   "p": 0.944
+  },
+  {
+   "text": "Then",
+   "start": 7.66,
+   "end": 7.94,
+   "type": "word",
+   "p": 0.127
+  },
+  {
+   "text": "how",
+   "start": 7.94,
+   "end": 8.04,
+   "type": "word",
+   "p": 0.355
+  },
+  {
+   "text": "do",
+   "start": 8.04,
+   "end": 8.04,
+   "type": "word",
+   "p": 0.439
+  },
+  {
+   "text": "you",
+   "start": 8.04,
+   "end": 8.04,
+   "type": "word",
+   "p": 0.678
+  },
+  {
+   "text": "want",
+   "start": 8.04,
+   "end": 8.04,
+   "type": "word",
+   "p": 0.406
+  },
+  {
+   "text": "all",
+   "start": 8.04,
+   "end": 8.04,
+   "type": "word",
+   "p": 0.748
+  },
+  {
+   "text": "the",
+   "start": 8.04,
+   "end": 8.74,
+   "type": "word",
+   "p": 0.89
+  },
+  {
+   "text": "records",
+   "start": 8.74,
+   "end": 9.22,
+   "type": "word",
+   "p": 0.957
+  },
+  {
+   "text": "in",
+   "start": 9.22,
+   "end": 10.02,
+   "type": "word",
+   "p": 0.659
+  },
+  {
+   "text": "one",
+   "start": 10.02,
+   "end": 10.02,
+   "type": "word",
+   "p": 0.575
+  },
+  {
+   "text": "table?",
+   "start": 10.02,
+   "end": 10.02,
+   "type": "word",
+   "p": 0.981
+  },
+  {
+   "text": "That's",
+   "start": 11.0,
+   "end": 11.48,
+   "type": "word",
+   "p": 0.729
+  },
+  {
+   "text": "where",
+   "start": 11.48,
+   "end": 11.66,
+   "type": "word",
+   "p": 0.839
+  },
+  {
+   "text": "left",
+   "start": 11.66,
+   "end": 12.0,
+   "type": "word",
+   "p": 0.368
+  },
+  {
+   "text": "join",
+   "start": 12.0,
+   "end": 12.24,
+   "type": "word",
+   "p": 0.704
+  },
+  {
+   "text": "and",
+   "start": 12.24,
+   "end": 12.56,
+   "type": "word",
+   "p": 0.957
+  },
+  {
+   "text": "right",
+   "start": 12.56,
+   "end": 12.92,
+   "type": "word",
+   "p": 0.98
+  },
+  {
+   "text": "join",
+   "start": 12.92,
+   "end": 13.18,
+   "type": "word",
+   "p": 0.989
+  },
+  {
+   "text": "come",
+   "start": 13.18,
+   "end": 13.58,
+   "type": "word",
+   "p": 0.716
+  },
+  {
+   "text": "in.",
+   "start": 13.58,
+   "end": 13.98,
+   "type": "word",
+   "p": 0.951
+  },
+  {
+   "text": "First,",
+   "start": 14.2,
+   "end": 14.44,
+   "type": "word",
+   "p": 0.462
+  },
+  {
+   "text": "let's",
+   "start": 14.56,
+   "end": 14.62,
+   "type": "word",
+   "p": 0.853
+  },
+  {
+   "text": "see",
+   "start": 14.62,
+   "end": 14.62,
+   "type": "word",
+   "p": 0.495
+  },
+  {
+   "text": "left",
+   "start": 14.62,
+   "end": 14.96,
+   "type": "word",
+   "p": 0.783
+  },
+  {
+   "text": "join.",
+   "start": 14.96,
+   "end": 15.52,
+   "type": "word",
+   "p": 0.971
+  },
+  {
+   "text": "Let's",
+   "start": 16.88,
+   "end": 16.98,
+   "type": "word",
+   "p": 0.776
+  },
+  {
+   "text": "assume",
+   "start": 16.98,
+   "end": 16.98,
+   "type": "word",
+   "p": 0.454
+  },
+  {
+   "text": "that",
+   "start": 16.98,
+   "end": 16.98,
+   "type": "word",
+   "p": 0.493
+  },
+  {
+   "text": "all",
+   "start": 16.98,
+   "end": 17.58,
+   "type": "word",
+   "p": 0.536
+  },
+  {
+   "text": "the",
+   "start": 17.58,
+   "end": 17.58,
+   "type": "word",
+   "p": 0.648
+  },
+  {
+   "text": "employees",
+   "start": 17.58,
+   "end": 18.02,
+   "type": "word",
+   "p": 0.987
+  },
+  {
+   "text": "in",
+   "start": 18.02,
+   "end": 18.02,
+   "type": "word",
+   "p": 0.825
+  },
+  {
+   "text": "the",
+   "start": 18.02,
+   "end": 18.02,
+   "type": "word",
+   "p": 0.942
+  },
+  {
+   "text": "employees",
+   "start": 18.02,
+   "end": 18.02,
+   "type": "word",
+   "p": 0.586
+  },
+  {
+   "text": "table",
+   "start": 18.02,
+   "end": 18.02,
+   "type": "word",
+   "p": 0.939
+  },
+  {
+   "text": "want",
+   "start": 18.02,
+   "end": 18.3,
+   "type": "word",
+   "p": 0.465
+  },
+  {
+   "text": "all",
+   "start": 18.3,
+   "end": 18.5,
+   "type": "word",
+   "p": 0.446
+  },
+  {
+   "text": "the",
+   "start": 18.5,
+   "end": 18.76,
+   "type": "word",
+   "p": 0.966
+  },
+  {
+   "text": "details.",
+   "start": 18.76,
+   "end": 19.34,
+   "type": "word",
+   "p": 0.948
+  },
+  {
+   "text": "Even",
+   "start": 20.0,
+   "end": 20.0,
+   "type": "word",
+   "p": 0.229
+  },
+  {
+   "text": "if",
+   "start": 20.0,
+   "end": 20.0,
+   "type": "word",
+   "p": 0.843
+  },
+  {
+   "text": "the",
+   "start": 20.0,
+   "end": 20.08,
+   "type": "word",
+   "p": 0.486
+  },
+  {
+   "text": "department",
+   "start": 20.08,
+   "end": 20.68,
+   "type": "word",
+   "p": 0.784
+  },
+  {
+   "text": "is",
+   "start": 20.68,
+   "end": 20.98,
+   "type": "word",
+   "p": 0.439
+  },
+  {
+   "text": "not",
+   "start": 20.98,
+   "end": 21.7,
+   "type": "word",
+   "p": 0.758
+  },
+  {
+   "text": "matched,",
+   "start": 21.7,
+   "end": 21.88,
+   "type": "word",
+   "p": 0.597
+  },
+  {
+   "text": "all",
+   "start": 22.38,
+   "end": 22.6,
+   "type": "word",
+   "p": 0.478
+  },
+  {
+   "text": "the",
+   "start": 22.6,
+   "end": 22.82,
+   "type": "word",
+   "p": 0.805
+  },
+  {
+   "text": "employees",
+   "start": 22.82,
+   "end": 22.92,
+   "type": "word",
+   "p": 0.993
+  },
+  {
+   "text": "should",
+   "start": 22.92,
+   "end": 23.8,
+   "type": "word",
+   "p": 0.598
+  },
+  {
+   "text": "come.",
+   "start": 23.8,
+   "end": 23.8,
+   "type": "word",
+   "p": 0.752
+  },
+  {
+   "text": "If",
+   "start": 23.8,
+   "end": 23.8,
+   "type": "word",
+   "p": 0.01
+  },
+  {
+   "text": "the",
+   "start": 23.8,
+   "end": 23.8,
+   "type": "word",
+   "p": 0.097
+  },
+  {
+   "text": "employees",
+   "start": 23.8,
+   "end": 23.8,
+   "type": "word",
+   "p": 0.0
+  },
+  {
+   "text": "are",
+   "start": 23.8,
+   "end": 23.82,
+   "type": "word",
+   "p": 0.349
+  },
+  {
+   "text": "not",
+   "start": 23.82,
+   "end": 23.82,
+   "type": "word",
+   "p": 0.226
+  },
+  {
+   "text": "matched,",
+   "start": 23.82,
+   "end": 23.9,
+   "type": "word",
+   "p": 0.0
+  },
+  {
+   "text": "then",
+   "start": 24.4,
+   "end": 24.9,
+   "type": "word",
+   "p": 0.368
+  },
+  {
+   "text": "left",
+   "start": 24.9,
+   "end": 25.32,
+   "type": "word",
+   "p": 0.055
+  },
+  {
+   "text": "join",
+   "start": 25.32,
+   "end": 25.56,
+   "type": "word",
+   "p": 0.741
+  },
+  {
+   "text": "is",
+   "start": 25.56,
+   "end": 25.6,
+   "type": "word",
+   "p": 0.475
+  },
+  {
+   "text": "used.",
+   "start": 25.6,
+   "end": 26.24,
+   "type": "word",
+   "p": 0.373
+  },
+  {
+   "text": "And",
+   "start": 26.98,
+   "end": 27.48,
+   "type": "word",
+   "p": 0.283
+  },
+  {
+   "text": "in",
+   "start": 27.48,
+   "end": 27.48,
+   "type": "word",
+   "p": 0.181
+  },
+  {
+   "text": "right",
+   "start": 27.48,
+   "end": 27.8,
+   "type": "word",
+   "p": 0.513
+  },
+  {
+   "text": "join,",
+   "start": 27.8,
+   "end": 28.24,
+   "type": "word",
+   "p": 0.929
+  },
+  {
+   "text": "if",
+   "start": 28.82,
+   "end": 28.82,
+   "type": "word",
+   "p": 0.1
+  },
+  {
+   "text": "the",
+   "start": 28.82,
+   "end": 29.12,
+   "type": "word",
+   "p": 0.627
+  },
+  {
+   "text": "employees",
+   "start": 29.12,
+   "end": 29.28,
+   "type": "word",
+   "p": 0.149
+  },
+  {
+   "text": "are",
+   "start": 29.28,
+   "end": 29.28,
+   "type": "word",
+   "p": 0.891
+  },
+  {
+   "text": "not",
+   "start": 29.28,
+   "end": 29.3,
+   "type": "word",
+   "p": 0.771
+  },
+  {
+   "text": "matched,",
+   "start": 29.3,
+   "end": 29.6,
+   "type": "word",
+   "p": 0.426
+  },
+  {
+   "text": "then",
+   "start": 29.94,
+   "end": 29.94,
+   "type": "word",
+   "p": 0.761
+  },
+  {
+   "text": "left",
+   "start": 29.94,
+   "end": 29.94,
+   "type": "word",
+   "p": 0.351
+  },
+  {
+   "text": "join",
+   "start": 29.94,
+   "end": 29.94,
+   "type": "word",
+   "p": 0.993
+  },
+  {
+   "text": "is",
+   "start": 29.94,
+   "end": 29.94,
+   "type": "word",
+   "p": 0.933
+  },
+  {
+   "text": "used.",
+   "start": 29.94,
+   "end": 29.94,
+   "type": "word",
+   "p": 0.928
+  }
+ ],
+ "source": "5d092596-Video_2_Part_1.mp4",
+ "source_identity": {
+  "path": "/root/.claude/uploads/7bb7d929-ffaa-5abb-bcbb-48b5135ae74f/5d092596-Video_2_Part_1.mp4",
+  "size": 29146714,
+  "mtime_ns": 1796814677375937627
+ },
+ "model": "faster-whisper medium int8",
+ "timeline": "video",
+ "audio_offset": 0.0
+}
