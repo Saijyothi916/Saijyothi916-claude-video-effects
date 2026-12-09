@@ -10,7 +10,7 @@ scripts/fx_private.py
 reels/node_modules/
 reels/out/
 reels/.kit-backup/
-src/
+/src/
 edit/*/verify/
 *.m4a
 edit/*/te/
