@@ -1,0 +1,11 @@
+{"effects": [
+ {"fx": "locked-on", "start": 0.0, "end": 2.6, "zoom": 1.18, "text": "DIGITAL MARKETING"},
+ {"fx": "backdrop-word", "start": 5.8, "end": 8.0, "text": "5 STRATEGIES", "color": "#D4FF3A"},
+ {"fx": "orbit", "start": 8.3, "end": 12.25, "images": "/tmp/claude-0/s/188260631966/scratchpad/cards", "count": 6, "speed": 1.2, "size": 0.17},
+ {"fx": "todo", "start": 12.5, "end": 27.1, "title": "LOW BUDGET PLAN", "text": "Instagram Stories|Reels|Customer Reviews|Local Collabs|Offers on Status", "ticks": "12.55|15.45|18.1|22.0|27.0"},
+ {"fx": "lean-in", "start": 27.5, "end": 28.65, "zoom": 1.15},
+ {"fx": "liquid-glass-graph", "start": 31.4, "end": 36.0, "text": "AD TEST", "value": "RESULTS", "from": "0", "to": "100"},
+ {"fx": "slow-push", "start": 36.4, "end": 42.0, "zoom": 1.22, "blur": 0.004},
+ {"fx": "comment-box", "start": 45.9, "end": 47.65, "text": "LOW BUDGET", "look": "bar"},
+ {"fx": "tap", "start": 47.7, "end": 51.0, "at": 49.0}
+]}
