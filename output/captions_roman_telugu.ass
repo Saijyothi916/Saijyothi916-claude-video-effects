@@ -1,0 +1,46 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1080
+PlayResY: 1920
+WrapStyle: 0
+ScaledBorderAndShadow: yes
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Cap,TeluguReel800,74,&H00FFFFFF,&H00FFFFFF,&H90000000,&HA0000000,0,0,0,0,100,100,0,0,1,3.2,2,2,70,70,630,1
+Style: End,TeluguReel800,82,&H00FFFFFF,&H00FFFFFF,&H90000000,&HA0000000,0,0,0,0,100,100,0,0,1,3.2,2,2,70,70,470,1
+Style: EndSub,TeluguReel700,52,&H00FFFFFF,&H00FFFFFF,&H90000000,&HA0000000,0,0,0,0,100,100,0,0,1,3,2,2,70,70,400,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.11,0:00:01.45,Cap,,0,0,0,,{\blur2.5\fad(70,60)\fscx86\fscy86\t(0,140,\fscx100\fscy100)}{\c&H3AFFD4&}Business{\c&HFFFFFF&} ni promote cheyadaniki
+Dialogue: 0,0:00:01.45,0:00:02.95,Cap,,0,0,0,,{\blur2.5\fad(70,60)\fscx86\fscy86\t(0,140,\fscx100\fscy100)}velallo dabbulu kharchu pettala?
+Dialogue: 0,0:00:02.95,0:00:04.08,Cap,,0,0,0,,{\blur2.5\fad(70,60)\fscx86\fscy86\t(0,140,\fscx100\fscy100)}Assalu avasaram ledu!
+Dialogue: 0,0:00:04.48,0:00:05.65,Cap,,0,0,0,,{\blur2.5\fad(70,60)\fscx86\fscy86\t(0,140,\fscx100\fscy100)}Meeru takkuva {\c&H3AFFD4&}budget{\c&HFFFFFF&} lo kuda
+Dialogue: 0,0:00:05.65,0:00:08.00,Cap,,0,0,0,,{\blur2.5\fad(70,60)\fscx86\fscy86\t(0,140,\fscx100\fscy100)}ee 5 {\c&H3AFFD4&\fscx118\fscy118}Strategies{\c&HFFFFFF&\fscx100\fscy100} try cheyandi
+Dialogue: 0,0:00:08.41,0:00:10.00,Cap,,0,0,0,,{\blur2.5\fad(70,60)\fscx86\fscy86\t(0,140,\fscx100\fscy100)}Roju {\c&H3AFFD4&}Instagram Stories{\c&HFFFFFF&} lo
+Dialogue: 0,0:00:10.00,0:00:12.27,Cap,,0,0,0,,{\blur2.5\fad(70,60)\fscx86\fscy86\t(0,140,\fscx100\fscy100)}mee {\c&H3AFFD4&}products{\c&HFFFFFF&} ni showcase cheyandi
+Dialogue: 0,0:00:12.64,0:00:14.00,Cap,,0,0,0,,{\blur2.5\fad(70,60)\fscx86\fscy86\t(0,140,\fscx100\fscy100)}{\c&H3AFFD4&}Reels{\c&HFFFFFF&} dwara
+Dialogue: 0,0:00:14.00,0:00:15.45,Cap,,0,0,0,,{\blur2.5\fad(70,60)\fscx86\fscy86\t(0,140,\fscx100\fscy100)}mee product {\c&H3AFFD4&}benefits{\c&HFFFFFF&} ni choopinchandi
+Dialogue: 0,0:00:15.89,0:00:16.65,Cap,,0,0,0,,{\blur2.5\fad(70,60)\fscx86\fscy86\t(0,140,\fscx100\fscy100)}Happy {\c&H3AFFD4&}customers{\c&HFFFFFF&}
+Dialogue: 0,0:00:16.65,0:00:18.09,Cap,,0,0,0,,{\blur2.5\fad(70,60)\fscx86\fscy86\t(0,140,\fscx100\fscy100)}{\c&H3AFFD4&}reviews{\c&HFFFFFF&} ni share cheyandi
+Dialogue: 0,0:00:18.51,0:00:20.20,Cap,,0,0,0,,{\blur2.5\fad(70,60)\fscx86\fscy86\t(0,140,\fscx100\fscy100)}Mee {\c&H3AFFD4&}niche{\c&HFFFFFF&} ki sambandhinchina
+Dialogue: 0,0:00:20.20,0:00:20.80,Cap,,0,0,0,,{\blur2.5\fad(70,60)\fscx86\fscy86\t(0,140,\fscx100\fscy100)}local {\c&H3AFFD4&}creators{\c&HFFFFFF&} tho
+Dialogue: 0,0:00:20.80,0:00:21.99,Cap,,0,0,0,,{\blur2.5\fad(70,60)\fscx86\fscy86\t(0,140,\fscx100\fscy100)}{\c&H3AFFD4&}collaborations{\c&HFFFFFF&} cheyandi
+Dialogue: 0,0:00:22.41,0:00:23.34,Cap,,0,0,0,,{\blur2.5\fad(70,60)\fscx86\fscy86\t(0,140,\fscx100\fscy100)}{\c&H3AFFD4&}WhatsApp Status{\c&HFFFFFF&}
+Dialogue: 0,0:00:23.71,0:00:25.30,Cap,,0,0,0,,{\blur2.5\fad(70,60)\fscx86\fscy86\t(0,140,\fscx100\fscy100)}mariyu {\c&H3AFFD4&}Instagram Stories{\c&HFFFFFF&}
+Dialogue: 0,0:00:25.30,0:00:27.09,Cap,,0,0,0,,{\blur2.5\fad(70,60)\fscx86\fscy86\t(0,140,\fscx100\fscy100)}dwara {\c&H3AFFD4&}offers{\c&HFFFFFF&} ni promote cheyandi
+Dialogue: 0,0:00:27.55,0:00:28.65,Cap,,0,0,0,,{\blur2.5\fad(70,60)\fscx86\fscy86\t(0,140,\fscx100\fscy100)}Inko important thing…
+Dialogue: 0,0:00:29.09,0:00:30.90,Cap,,0,0,0,,{\blur2.5\fad(70,60)\fscx86\fscy86\t(0,140,\fscx100\fscy100)}{\c&H3AFFD4&}Paid Ads{\c&HFFFFFF&} run cheyalanukunte
+Dialogue: 0,0:00:30.90,0:00:32.50,Cap,,0,0,0,,{\blur2.5\fad(70,60)\fscx86\fscy86\t(0,140,\fscx100\fscy100)}munduga {\c&H3AFFD4&}small budget{\c&HFFFFFF&} tho
+Dialogue: 0,0:00:32.50,0:00:33.24,Cap,,0,0,0,,{\blur2.5\fad(70,60)\fscx86\fscy86\t(0,140,\fscx100\fscy100)}{\c&H3AFFD4&}test{\c&HFFFFFF&} cheyandi
+Dialogue: 0,0:00:33.69,0:00:36.03,Cap,,0,0,0,,{\blur2.5\fad(70,60)\fscx86\fscy86\t(0,140,\fscx100\fscy100)}chesi {\c&H3AFFD4&}results{\c&HFFFFFF&} vachaka analyse cheyandi
+Dialogue: 0,0:00:36.44,0:00:37.55,Cap,,0,0,0,,{\blur2.5\fad(70,60)\fscx86\fscy86\t(0,140,\fscx100\fscy100)}{\c&H3AFFD4&}Marketing{\c&HFFFFFF&} ante
+Dialogue: 0,0:00:37.55,0:00:39.00,Cap,,0,0,0,,{\blur2.5\fad(70,60)\fscx86\fscy86\t(0,140,\fscx100\fscy100)}ekkuva dabbulu kharchu cheyadam kaadu…
+Dialogue: 0,0:00:39.46,0:00:40.55,Cap,,0,0,0,,{\blur2.5\fad(70,60)\fscx86\fscy86\t(0,140,\fscx100\fscy100)}Saraina {\c&H3AFFD4&}customers{\c&HFFFFFF&} ki
+Dialogue: 0,0:00:40.55,0:00:42.01,Cap,,0,0,0,,{\blur2.5\fad(70,60)\fscx86\fscy86\t(0,140,\fscx100\fscy100)}mee {\c&H3AFFD4&}products{\c&HFFFFFF&} ni choopinchadam!
+Dialogue: 0,0:00:42.42,0:00:43.80,Cap,,0,0,0,,{\blur2.5\fad(70,60)\fscx86\fscy86\t(0,140,\fscx100\fscy100)}Mee {\c&H3AFFD4&}Business{\c&HFFFFFF&} ki marinni
+Dialogue: 0,0:00:43.80,0:00:45.91,Cap,,0,0,0,,{\blur2.5\fad(70,60)\fscx86\fscy86\t(0,140,\fscx100\fscy100)}{\c&H3AFFD4&}low-budget marketing{\c&HFFFFFF&} ideas kavalante
+Dialogue: 0,0:00:46.31,0:00:47.65,Cap,,0,0,0,,{\blur2.5\fad(70,60)\fscx86\fscy86\t(0,140,\fscx100\fscy100)}Comment cheyandi “{\c&H3AFFD4&}LOW BUDGET{\c&HFFFFFF&}”
+Dialogue: 0,0:00:47.75,0:00:51.00,End,,0,0,0,,{\blur2.5\fad(150,0)\fscx86\fscy86\t(0,180,\fscx100\fscy100)}Follow {\c&H3AFFD4&}Jyo.analytics
+Dialogue: 0,0:00:48.10,0:00:51.00,EndSub,,0,0,0,,{\blur2\fad(200,0)}for practical {\c&H3AFFD4&}Digital Marketing{\c&HFFFFFF&} tips!
