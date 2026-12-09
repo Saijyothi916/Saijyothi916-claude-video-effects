@@ -1,0 +1,28 @@
+=== Instagram Reels ===
+LEFT JOIN vs RIGHT JOIN – Telugu lo simple ga! 🔍
+
+📌 LEFT JOIN → left table lo unna ANNI records
+📌 RIGHT JOIN → right table lo unna ANNI records
+✅ Match unte → details vastaayi
+❌ Match lekapothe → NULL vastundi
+
+Quick quiz 🤔 Employees andaroo kaavaalante ee JOIN use chestaaru?
+Comment your answer 👇 and follow for more SQL concepts!
+
+💾 Save this for your next interview.
+
+#SQL #SQLJoins #LeftJoin #RightJoin #SQLinTelugu #TeluguTech #DataAnalytics #DataAnalyst #LearnSQL #MySQL #Database #TechInTelugu #CodingInTelugu #InterviewPrep #DataScience
+
+=== YouTube Shorts ===
+Title: LEFT JOIN vs RIGHT JOIN in Telugu | SQL Joins Explained Simply #shorts
+
+Description:
+LEFT JOIN vs RIGHT JOIN – Telugu lo simple ga!
+LEFT JOIN → left table lo unna anni records + matching data.
+RIGHT JOIN → right table lo unna anni records + matching data.
+Match lekapothe other table columns lo NULL vastundi.
+
+Employees andaroo kaavaalante ee JOIN use chestaaru? Comment your answer 👇
+Subscribe for more SQL concepts in Telugu!
+
+#SQL #SQLJoins #SQLinTelugu #DataAnalytics #shorts
