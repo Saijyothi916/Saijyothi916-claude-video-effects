@@ -1,10 +1,11 @@
 # Claude Effects and Animations
 
-Three free collections in one repo:
+Four free collections in one repo:
 
 1. **51 video effects** for your own footage, by [Vibha Ramprakash](https://github.com/Vibha-Ramprakash/claude-video-effects)
 2. **11 animation skills** that need no footage, by [Artem Novitckii](https://github.com/artemnovitckii/claude-animation-skills), in `animations/`
 3. **A full video editor**: cuts, captions, color grading and narrated explainers, by [Assaf Kipnis](https://github.com/assafkip/claude-video-editor), in `video-editor/`
+4. **Remotion cinematic product videos**: kinetic brand and launch videos built in code, by [Vibha Ramprakash](https://github.com/Vibha-Ramprakash/remotion-cinematic-skill), in `cinematic/`
 
 ## Part 1: 51 Free Video Effects
 
@@ -154,6 +155,20 @@ Then, inside Claude Code, from that folder:
 See `video-editor/README.md` for how to start a project.
 
 **Licence:** MIT with the Commons Clause, see `video-editor/LICENSE`. You may use it to make videos, including paid client work, but you may not sell the software itself or offer it as a paid service.
+
+## Part 4: Remotion cinematic product videos (built in code)
+
+The `cinematic/` folder holds [Vibha Ramprakash's Remotion cinematic product video skill](https://github.com/Vibha-Ramprakash/remotion-cinematic-skill). Describe your product and Claude builds a premium, kinetic brand video in [Remotion](https://www.remotion.dev): word-by-word sliding text, fluid backgrounds, glass cards, product UI mockups that fill in field by field, and music-synced cuts. It renders 16:9 and 9:16 (and 1:1) MP4s plus matching thumbnail PNGs. It ships 8 scene templates (`HookScene`, `BrandRevealScene`, `ProductDashboardScene` and more), motion-language references and a starter project.
+
+It needs Node.js 18+. After cloning this repo, link it in as its own skill:
+
+```bash
+ln -s ~/.claude/skills/effects/cinematic ~/.claude/skills/remotion-cinematic
+```
+
+Then restart Claude Code and ask: *"Make me a cinematic product launch video in Remotion for my app."* Claude runs a short intake, shows a storyboard and then builds the video. See `cinematic/README.md` for the full workflow.
+
+**Licence:** PolyForm Noncommercial 1.0.0, see `cinematic/LICENSE`. Personal, non-commercial use only: no commercial use and no reselling.
 
 ## If something goes wrong
 Just tell Claude what you see ("the word covers my face", "it's too fast"). It will fix the plan and render again.
