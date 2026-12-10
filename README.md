@@ -1,10 +1,11 @@
 # Claude Effects and Animations
 
-Three free collections in one repo:
+Three free collections in one repo, plus a linked guide:
 
 1. **51 video effects** for your own footage, by [Vibha Ramprakash](https://github.com/Vibha-Ramprakash/claude-video-effects)
 2. **11 animation skills** that need no footage, by [Artem Novitckii](https://github.com/artemnovitckii/claude-animation-skills), in `animations/`
 3. **A full video editor**: cuts, captions, color grading and narrated explainers, by [Assaf Kipnis](https://github.com/assafkip/claude-video-editor), in `video-editor/`
+4. **Change the room behind you** without reshooting, a guide by [Vibha Ramprakash](https://github.com/Vibha-Ramprakash/change-your-video-background) (linked, not copied)
 
 ## Part 1: 51 Free Video Effects
 
@@ -154,6 +155,17 @@ Then, inside Claude Code, from that folder:
 See `video-editor/README.md` for how to start a project.
 
 **Licence:** MIT with the Commons Clause, see `video-editor/LICENSE`. You may use it to make videos, including paid client work, but you may not sell the software itself or offer it as a paid service.
+
+## Part 4: Change the room behind you (linked guide)
+
+**[Change your video background, without reshooting](https://vibha-ramprakash.github.io/change-your-video-background/)** by [@vibha.in.progress](https://instagram.com/vibha.in.progress) shows two ways to swap the room behind you in a talking video:
+
+- **Claude** (on your Pro plan): Claude cuts you out of your video, puts a photo behind you and matches the colours. Best for a new background.
+- **Higgsfield Genjutsu** (uses credits): swaps the room, your outfit and the light on your face. Best when it has to look completely real.
+
+The guide has the exact prompts, steps and filming tips. Source: [Vibha-Ramprakash/change-your-video-background](https://github.com/Vibha-Ramprakash/change-your-video-background).
+
+**Licence:** PolyForm Noncommercial 1.0.0. It's free for your own videos, but it can't be resold or repackaged, and the photos of Vibha aren't for reuse. That's why it's linked here and not copied into this repo.
 
 ## If something goes wrong
 Just tell Claude what you see ("the word covers my face", "it's too fast"). It will fix the plan and render again.
