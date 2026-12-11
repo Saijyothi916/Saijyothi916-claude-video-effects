@@ -3,3 +3,9 @@ __pycache__/
 *.pyc
 .DS_Store
 scripts/fx_private.py
+edit/*/remotion/node_modules/
+edit/*/remotion/public/*.mp4
+edit/*/remotion/public/*.png
+edit/*/remotion/public/*.ttf
+edit/*/remotion/out/
+edit/*/*.mp4
