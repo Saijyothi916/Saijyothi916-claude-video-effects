@@ -1,24 +1,320 @@
 {
- "fps": 30, "end": 56.2, "crop_h": 1462,
+ "fps": 30,
+ "end": 52.37,
+ "crop_h": 1462,
  "sections": [
-  {"id":"hero",     "start":0.0,   "pieces":[["hold",0.0,2.0],["play",0.0,0.95],["hold",0.95,null]], "label":"Your one-path career gateway",
-   "focus":[540,900], "hl":[{"box":[20,760,1060,1060],"from":2.4,"to":5.2}]},
-  {"id":"comeback", "start":5.35,  "pieces":[["play",1.9,3.4],["hold",3.4,null]], "label":"Built for comebacks", "focus":[540,800],
-   "hl":[{"box":[20,420,1060,600],"from":7.0,"to":8.2},{"box":[20,920,1060,1120],"from":8.2,"to":9.2},{"box":[20,1420,1060,1620],"from":9.2,"to":10.4}]},
-  {"id":"platform", "start":10.5,  "pieces":[["play",4.0,5.6],["hold",5.6,null]], "label":"Free career learning platform", "focus":[540,700],
-   "hl":[{"box":[30,410,1050,960],"from":12.2,"to":16.4}], "tap":[{"x":480,"y":896,"t":15.0}]},
-  {"id":"roadmaps", "start":16.55, "pieces":[["play",8.6,10.1],["hold",10.1,1.35],["play",10.1,12.1],["hold",12.1,null]], "label":"Career roadmaps", "focus":[540,700],
-   "badge":{"text":"16 career paths","t":21.4}},
-  {"id":"phases",   "start":23.0,  "pieces":[["play",14.4,15.4],["hold",15.4,null]], "label":"Step-by-step roadmap", "focus":[540,500],
-   "hl":[{"box":[20,280,1060,500],"from":23.6,"to":25.05}]},
-  {"id":"daily",    "start":25.05, "pieces":[["play",15.4,16.9],["hold",16.9,null]], "label":"Daily lesson tracker", "focus":[540,1150],
-   "check":{"x":124,"y":1328,"t":27.62}, "hl":[{"box":[20,1270,1060,1400],"from":26.9,"to":28.15}]},
-  {"id":"progress", "start":28.15, "pieces":[["play",6.4,7.25],["hold",7.25,null]], "label":"Progress updates automatically", "focus":[540,850],
-   "hl":[{"box":[30,740,1050,960],"from":29.2,"to":31.5}]},
-  {"id":"aihub",    "start":31.5,  "pieces":[["play",21.0,24.6],["hold",24.6,null]], "label":"Interview prep · AI prompts · LinkedIn", "focus":[540,700]},
-  {"id":"youtube",  "start":35.3,  "pieces":[["play",17.9,20.3],["hold",20.3,null]], "label":"Free YouTube learning", "focus":[540,600]},
-  {"id":"creator",  "start":39.25, "pieces":[["play",24.9,27.6],["hold",27.6,null]], "label":"Built by Saijyothi", "focus":[540,1000],
-   "hl":[{"box":[150,1100,930,1210],"from":43.4,"to":46.2}]},
-  {"id":"end",      "start":53.4,  "pieces":[["hold",27.6,null]], "label":null, "focus":[540,700]}
- ]
+  {
+   "id": "hero",
+   "start": 0.0,
+   "pieces": [
+    [
+     "hold",
+     0.0,
+     10.6
+    ],
+    [
+     "play",
+     0.0,
+     0.95
+    ],
+    [
+     "hold",
+     0.95,
+     null
+    ]
+   ],
+   "label": "Your one-path career gateway",
+   "focus": [
+    540,
+    900
+   ],
+   "hl": [
+    {
+     "box": [
+      20,
+      760,
+      1060,
+      1060
+     ],
+     "from": 11.6,
+     "to": 12.7
+    }
+   ]
+  },
+  {
+   "id": "platform",
+   "start": 12.72,
+   "pieces": [
+    [
+     "play",
+     4.0,
+     5.6
+    ],
+    [
+     "hold",
+     5.6,
+     null
+    ]
+   ],
+   "label": "Free career learning platform",
+   "focus": [
+    540,
+    700
+   ],
+   "hl": [
+    {
+     "box": [
+      30,
+      410,
+      1050,
+      960
+     ],
+     "from": 13.5,
+     "to": 15.55
+    }
+   ],
+   "tap": [
+    {
+     "x": 480,
+     "y": 896,
+     "t": 14.6
+    }
+   ]
+  },
+  {
+   "id": "roadmaps",
+   "start": 15.667,
+   "pieces": [
+    [
+     "play",
+     8.6,
+     10.1
+    ],
+    [
+     "hold",
+     10.1,
+     1.35
+    ],
+    [
+     "play",
+     10.1,
+     12.1
+    ],
+    [
+     "hold",
+     12.1,
+     null
+    ]
+   ],
+   "label": "Career roadmaps",
+   "focus": [
+    540,
+    700
+   ],
+   "badge": {
+    "text": "16 career paths",
+    "t": 19.62
+   }
+  },
+  {
+   "id": "phases",
+   "start": 21.267,
+   "pieces": [
+    [
+     "play",
+     14.4,
+     15.4
+    ],
+    [
+     "hold",
+     15.4,
+     null
+    ]
+   ],
+   "label": "Step-by-step roadmap",
+   "focus": [
+    540,
+    500
+   ],
+   "hl": [
+    {
+     "box": [
+      20,
+      280,
+      1060,
+      500
+     ],
+     "from": 21.767,
+     "to": 23.2
+    }
+   ]
+  },
+  {
+   "id": "daily",
+   "start": 23.2,
+   "pieces": [
+    [
+     "play",
+     15.4,
+     16.9
+    ],
+    [
+     "hold",
+     16.9,
+     null
+    ]
+   ],
+   "label": "Daily lesson tracker",
+   "focus": [
+    540,
+    1150
+   ],
+   "check": {
+    "x": 124,
+    "y": 1328,
+    "t": 25.487
+   },
+   "hl": [
+    {
+     "box": [
+      20,
+      1270,
+      1060,
+      1400
+     ],
+     "from": 24.967,
+     "to": 26.0
+    }
+   ]
+  },
+  {
+   "id": "progress",
+   "start": 26.0,
+   "pieces": [
+    [
+     "play",
+     6.4,
+     7.25
+    ],
+    [
+     "hold",
+     7.25,
+     null
+    ]
+   ],
+   "label": "Progress updates automatically",
+   "focus": [
+    540,
+    850
+   ],
+   "hl": [
+    {
+     "box": [
+      30,
+      740,
+      1050,
+      960
+     ],
+     "from": 27.033,
+     "to": 29.3
+    }
+   ]
+  },
+  {
+   "id": "aihub",
+   "start": 29.3,
+   "pieces": [
+    [
+     "play",
+     21.0,
+     24.6
+    ],
+    [
+     "hold",
+     24.6,
+     null
+    ]
+   ],
+   "label": "Interview prep \u00b7 AI prompts",
+   "focus": [
+    540,
+    700
+   ]
+  },
+  {
+   "id": "youtube",
+   "start": 32.733,
+   "pieces": [
+    [
+     "play",
+     17.9,
+     20.3
+    ],
+    [
+     "hold",
+     20.3,
+     null
+    ]
+   ],
+   "label": "Free YouTube learning",
+   "focus": [
+    540,
+    600
+   ]
+  },
+  {
+   "id": "creator",
+   "start": 36.533,
+   "pieces": [
+    [
+     "play",
+     24.9,
+     27.6
+    ],
+    [
+     "hold",
+     27.6,
+     null
+    ]
+   ],
+   "label": "Built by Saijyothi",
+   "focus": [
+    540,
+    1000
+   ],
+   "hl": [
+    {
+     "box": [
+      150,
+      1100,
+      930,
+      1210
+     ],
+     "from": 40.233,
+     "to": 42.933
+    }
+   ]
+  },
+  {
+   "id": "end",
+   "start": 49.567,
+   "pieces": [
+    [
+     "hold",
+     27.6,
+     null
+    ]
+   ],
+   "label": null,
+   "focus": [
+    540,
+    700
+   ]
+  }
+ ],
+ "speech_end": 49.567,
+ "cta": 42.980000000000004,
+ "cta_word": 48.149,
+ "intro_t": 10.15,
+ "intro_d": 0.8
 }

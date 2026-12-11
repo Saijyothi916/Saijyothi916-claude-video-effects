@@ -5,7 +5,7 @@ U = "/root/.claude/uploads/af202dc0-2983-5f7a-a9d7-63e288ef7c2b"
 SRC = {"p1": f"{U}/431523c1-career_part1.mp4", "p2": f"{U}/3f338e88-career_part2.mp4"}
 SCR = sys.argv[1]           # scratch dir with p1.wav, p2.wav, words_te.json
 OUT = sys.argv[2]           # remotion public dir
-PRE, POST, MAXGAP = 0.09, 0.13, 0.35
+PRE, POST, MAXGAP = 0.05, 0.07, 0.15
 
 def env(k):
     w = wave.open(f"{SCR}/{k}.wav"); a = np.frombuffer(w.readframes(w.getnframes()), np.int16).astype(np.float32) / 32768
@@ -18,9 +18,9 @@ def chunks(k):
         if not v and s is not None: out.append([s/100, i/100]); s = None
     m = []
     for a, b in out:
-        if m and a - m[-1][1] < 0.25: m[-1][1] = b
+        if m and a - m[-1][1] < 0.12: m[-1][1] = b
         else: m.append([a, b])
-    return [x for x in m if x[1] - x[0] >= 0.11]
+    return [x for x in m if x[1] - x[0] >= 0.06]
 
 # lines: (part, src_start, src_end, caption text)
 LINES = [
@@ -122,10 +122,10 @@ for i, s in enumerate(edl):
     fc.append(f"[{idx}:a]atrim={s['src_start']}:{s['src_end']},asetpts=PTS-STARTPTS,afade=t=in:d=0.015,afade=t=out:st={d-0.015:.4f}:d=0.015[a{i}]")
     vi.append(f"[v{i}]"); ai.append(f"[a{i}]")
 n = len(edl)
-fc.append("".join(vi) + f"concat=n={n}:v=1:a=0,crop=560:560:100:235,scale=720:720:flags=lanczos,eq=contrast=1.06:brightness=0.015:saturation=1.04,unsharp=5:5:0.45:5:5:0,format=yuv420p[vo]")
+fc.append("".join(vi) + f"concat=n={n}:v=1:a=0,scale=1080:1920:flags=lanczos,eq=contrast=1.06:brightness=0.015:saturation=1.04,unsharp=5:5:0.5:5:5:0,format=yuv420p[vo]")
 fc.append("".join(ai) + f"concat=n={n}:v=0:a=1[ao]")
 subprocess.run(["ffmpeg","-v","error","-y","-i",SRC["p1"],"-i",SRC["p2"],"-filter_complex",";".join(fc),
-  "-map","[vo]","-c:v","libx264","-crf","16","-preset","medium","-r","30",f"{OUT}/presenter.mp4",
+  "-map","[vo]","-c:v","libx264","-crf","16","-preset","medium","-r","30",f"{OUT}/presenter_full.mp4",
   "-map","[ao]","-ar","48000","-ac","1",f"{SCR}/voice_cut.wav"], check=True)
 # edge check: loud audio just outside a kept segment = clipped word
 for s in edl:

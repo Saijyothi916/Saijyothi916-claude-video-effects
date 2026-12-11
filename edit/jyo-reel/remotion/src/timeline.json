@@ -1,200 +1,314 @@
 {
- "duration": 53.4,
+ "duration": 49.567,
  "edl": [
   {
    "src": "p1",
-   "src_start": 0.13333333333333333,
-   "src_end": 5.5,
+   "src_start": 0.16666666666666666,
+   "src_end": 2.0,
    "out_start": 0
   },
   {
    "src": "p1",
-   "src_start": 5.733333333333333,
-   "src_end": 10.9,
-   "out_start": 5.3667
+   "src_start": 2.2,
+   "src_end": 5.466666666666667,
+   "out_start": 1.8333
   },
   {
    "src": "p1",
-   "src_start": 11.066666666666666,
-   "src_end": 14.233333333333333,
-   "out_start": 10.5333
+   "src_start": 5.766666666666667,
+   "src_end": 10.833333333333334,
+   "out_start": 5.1
   },
   {
    "src": "p1",
-   "src_start": 14.366666666666667,
-   "src_end": 17.266666666666666,
-   "out_start": 13.7
+   "src_start": 11.133333333333333,
+   "src_end": 13.5,
+   "out_start": 10.1667
   },
   {
    "src": "p1",
-   "src_start": 17.466666666666665,
-   "src_end": 19.566666666666666,
-   "out_start": 16.6
+   "src_start": 13.7,
+   "src_end": 14.166666666666666,
+   "out_start": 12.5333
   },
   {
    "src": "p1",
-   "src_start": 19.733333333333334,
-   "src_end": 22.866666666666667,
-   "out_start": 18.7
+   "src_start": 14.433333333333334,
+   "src_end": 14.866666666666667,
+   "out_start": 13.0
   },
   {
    "src": "p1",
-   "src_start": 23.033333333333335,
-   "src_end": 26.266666666666666,
-   "out_start": 21.8333
+   "src_start": 14.933333333333334,
+   "src_end": 16.4,
+   "out_start": 13.4333
   },
   {
    "src": "p1",
-   "src_start": 26.6,
+   "src_start": 16.433333333333334,
+   "src_end": 17.2,
+   "out_start": 14.9
+  },
+  {
+   "src": "p1",
+   "src_start": 17.5,
+   "src_end": 18.033333333333335,
+   "out_start": 15.6667
+  },
+  {
+   "src": "p1",
+   "src_start": 18.266666666666666,
+   "src_end": 19.5,
+   "out_start": 16.2
+  },
+  {
+   "src": "p1",
+   "src_start": 19.766666666666666,
+   "src_end": 20.3,
+   "out_start": 17.4333
+  },
+  {
+   "src": "p1",
+   "src_start": 20.466666666666665,
+   "src_end": 21.033333333333335,
+   "out_start": 17.9667
+  },
+  {
+   "src": "p1",
+   "src_start": 21.233333333333334,
+   "src_end": 22.833333333333332,
+   "out_start": 18.5333
+  },
+  {
+   "src": "p1",
+   "src_start": 23.066666666666666,
+   "src_end": 24.433333333333334,
+   "out_start": 20.1333
+  },
+  {
+   "src": "p1",
+   "src_start": 24.533333333333335,
+   "src_end": 26.233333333333334,
+   "out_start": 21.5
+  },
+  {
+   "src": "p1",
+   "src_start": 26.666666666666668,
+   "src_end": 28.766666666666666,
+   "out_start": 23.2
+  },
+  {
+   "src": "p1",
+   "src_start": 28.966666666666665,
    "src_end": 29.666666666666668,
-   "out_start": 25.0667
+   "out_start": 25.3
   },
   {
    "src": "p2",
-   "src_start": 0.03333333333333333,
-   "src_end": 3.433333333333333,
-   "out_start": 28.1333
+   "src_start": 0.06666666666666667,
+   "src_end": 3.3666666666666667,
+   "out_start": 26.0
   },
   {
    "src": "p2",
-   "src_start": 3.6666666666666665,
-   "src_end": 6.466666666666667,
-   "out_start": 31.5333
+   "src_start": 3.7,
+   "src_end": 4.8,
+   "out_start": 29.3
   },
   {
    "src": "p2",
-   "src_start": 6.7,
-   "src_end": 9.6,
-   "out_start": 34.3333
+   "src_start": 4.9,
+   "src_end": 5.6,
+   "out_start": 30.4
   },
   {
    "src": "p2",
-   "src_start": 9.8,
-   "src_end": 11.866666666666667,
-   "out_start": 37.2333
+   "src_start": 5.7,
+   "src_end": 6.4,
+   "out_start": 31.1
   },
   {
    "src": "p2",
-   "src_start": 12.1,
-   "src_end": 19.133333333333333,
-   "out_start": 39.3
+   "src_start": 6.733333333333333,
+   "src_end": 9.533333333333333,
+   "out_start": 31.8
   },
   {
    "src": "p2",
-   "src_start": 19.466666666666665,
-   "src_end": 22.1,
-   "out_start": 46.3333
+   "src_start": 9.866666666666667,
+   "src_end": 11.8,
+   "out_start": 34.6
   },
   {
    "src": "p2",
-   "src_start": 22.3,
-   "src_end": 25.433333333333334,
-   "out_start": 48.9667
+   "src_start": 12.133333333333333,
+   "src_end": 12.733333333333333,
+   "out_start": 36.5333
   },
   {
    "src": "p2",
-   "src_start": 25.6,
-   "src_end": 26.9,
-   "out_start": 52.1
+   "src_start": 12.833333333333334,
+   "src_end": 13.833333333333334,
+   "out_start": 37.1333
+  },
+  {
+   "src": "p2",
+   "src_start": 13.9,
+   "src_end": 15.133333333333333,
+   "out_start": 38.1333
+  },
+  {
+   "src": "p2",
+   "src_start": 15.333333333333334,
+   "src_end": 16.366666666666667,
+   "out_start": 39.3667
+  },
+  {
+   "src": "p2",
+   "src_start": 16.433333333333334,
+   "src_end": 18.4,
+   "out_start": 40.4
+  },
+  {
+   "src": "p2",
+   "src_start": 18.433333333333334,
+   "src_end": 19.066666666666666,
+   "out_start": 42.3667
+  },
+  {
+   "src": "p2",
+   "src_start": 19.5,
+   "src_end": 19.9,
+   "out_start": 43.0
+  },
+  {
+   "src": "p2",
+   "src_start": 19.933333333333334,
+   "src_end": 22.066666666666666,
+   "out_start": 43.4
+  },
+  {
+   "src": "p2",
+   "src_start": 22.333333333333332,
+   "src_end": 23.2,
+   "out_start": 45.5333
+  },
+  {
+   "src": "p2",
+   "src_start": 23.4,
+   "src_end": 24.533333333333335,
+   "out_start": 46.4
+  },
+  {
+   "src": "p2",
+   "src_start": 24.566666666666666,
+   "src_end": 25.366666666666667,
+   "out_start": 47.5333
+  },
+  {
+   "src": "p2",
+   "src_start": 25.633333333333333,
+   "src_end": 26.866666666666667,
+   "out_start": 48.3333
   }
  ],
  "lines": [
   {
    "i": 0,
    "part": "p1",
-   "start": 0.077,
-   "end": 1.797,
+   "start": 0.043,
+   "end": 1.763,
    "text": "Career start cheyyali anukuntunnara?"
   },
   {
    "i": 1,
    "part": "p1",
-   "start": 2.117,
-   "end": 5.247,
+   "start": 1.883,
+   "end": 5.013,
    "text": "Leda career break tarvatha malli job loki raavali anukuntunnara?"
   },
   {
    "i": 2,
    "part": "p1",
-   "start": 5.443,
-   "end": 10.393,
+   "start": 5.143,
+   "end": 10.093,
    "text": "Kaani ekkada start cheyyalo, em nerchukovalo, ela prepare avvalo confusion ga undha?"
   },
   {
    "i": 3,
    "part": "p1",
-   "start": 10.637,
-   "end": 16.463,
+   "start": 10.203,
+   "end": 15.597,
    "text": "Anduke nenu mee kosam Jyo Analytics lo oka free career learning platform ni create chesanu!"
   },
   {
    "i": 4,
    "part": "p1",
-   "start": 16.693,
-   "end": 24.95,
+   "start": 15.727,
+   "end": 23.117,
    "text": "Indhulo Data Analyst nunchi AI, Cloud, UI/UX varaku 16 career paths ki step-by-step roadmaps unnayi."
   },
   {
    "i": 5,
    "part": "p1",
-   "start": 25.167,
-   "end": 28.087,
+   "start": 23.233,
+   "end": 25.953,
    "text": "Daily oka lesson complete chesi mark cheyyandi."
   },
   {
    "i": 6,
    "part": "p2",
-   "start": 28.21,
-   "end": 31.41,
+   "start": 26.043,
+   "end": 29.243,
    "text": "Mee progress dashboard lo automatic ga update avuthundi."
   },
   {
    "i": 7,
    "part": "p2",
-   "start": 31.627,
-   "end": 37.113,
+   "start": 29.36,
+   "end": 34.547,
    "text": "Interview preparation, AI prompts, LinkedIn tips, daily tracker and free YouTube learning resources..."
   },
   {
    "i": 8,
    "part": "p2",
-   "start": 37.333,
-   "end": 39.173,
+   "start": 34.633,
+   "end": 36.473,
    "text": "anni oke place lo organise chesanu."
   },
   {
    "i": 9,
    "part": "p2",
-   "start": 39.38,
-   "end": 42.26,
+   "start": 36.58,
+   "end": 39.293,
    "text": "Idi just oka website kaadu... mee career journey ni"
   },
   {
    "i": 10,
    "part": "p2",
-   "start": 42.6,
-   "end": 46.19,
+   "start": 39.433,
+   "end": 42.923,
    "text": "organised ga start cheyyadaniki nenu create chesina free resource!"
   },
   {
    "i": 11,
    "part": "p2",
-   "start": 46.427,
-   "end": 48.847,
+   "start": 43.06,
+   "end": 45.447,
    "text": "First 100 members ki access share chesthanu."
   },
   {
    "i": 12,
    "part": "p2",
-   "start": 49.047,
-   "end": 49.797,
+   "start": 45.58,
+   "end": 46.33,
    "text": "Link kavala?"
   },
   {
    "i": 13,
    "part": "p2",
-   "start": 50.127,
-   "end": 53.28,
+   "start": 46.46,
+   "end": 49.48,
    "text": "Page ni follow chesi comments lo CAREER ani type cheyyandi."
   }
  ],
@@ -202,758 +316,758 @@
   {
    "line": 0,
    "text": "Career",
-   "start": 0.027,
-   "end": 0.407
+   "start": 0,
+   "end": 0.373
   },
   {
    "line": 0,
    "text": "start",
-   "start": 0.407,
-   "end": 0.907
+   "start": 0.373,
+   "end": 0.873
   },
   {
    "line": 0,
    "text": "cheyyali",
-   "start": 0.907,
-   "end": 1.167
+   "start": 0.873,
+   "end": 1.133
   },
   {
    "line": 0,
    "text": "anukuntunnara?",
-   "start": 1.167,
-   "end": 1.947
+   "start": 1.133,
+   "end": 1.833
   },
   {
    "line": 1,
    "text": "Leda",
-   "start": 2.207,
-   "end": 2.527
+   "start": 1.973,
+   "end": 2.293
   },
   {
    "line": 1,
    "text": "career",
-   "start": 2.627,
-   "end": 2.947
+   "start": 2.393,
+   "end": 2.713
   },
   {
    "line": 1,
    "text": "break",
-   "start": 2.947,
-   "end": 3.227
+   "start": 2.713,
+   "end": 2.993
   },
   {
    "line": 1,
    "text": "tarvatha",
-   "start": 3.227,
-   "end": 3.647
+   "start": 2.993,
+   "end": 3.413
   },
   {
    "line": 1,
    "text": "malli",
-   "start": 3.647,
-   "end": 3.967
+   "start": 3.413,
+   "end": 3.733
   },
   {
    "line": 1,
    "text": "job",
-   "start": 3.967,
-   "end": 4.167
+   "start": 3.733,
+   "end": 3.933
   },
   {
    "line": 1,
    "text": "loki",
-   "start": 4.167,
-   "end": 4.427
+   "start": 3.933,
+   "end": 4.193
   },
   {
    "line": 1,
    "text": "raavali",
-   "start": 4.427,
-   "end": 4.827
+   "start": 4.193,
+   "end": 4.593
   },
   {
    "line": 1,
    "text": "anukuntunnara?",
-   "start": 4.827,
-   "end": 5.367
+   "start": 4.593,
+   "end": 5.1
   },
   {
    "line": 2,
    "text": "Kaani",
-   "start": 5.533,
-   "end": 5.892
+   "start": 5.233,
+   "end": 5.582
   },
   {
    "line": 2,
    "text": "ekkada",
-   "start": 5.892,
-   "end": 6.307
+   "start": 5.582,
+   "end": 5.984
   },
   {
    "line": 2,
    "text": "start",
-   "start": 6.307,
-   "end": 6.666
+   "start": 5.984,
+   "end": 6.333
   },
   {
    "line": 2,
    "text": "cheyyalo,",
-   "start": 6.666,
-   "end": 7.19
+   "start": 6.333,
+   "end": 6.982
   },
   {
    "line": 2,
    "text": "em",
-   "start": 7.19,
-   "end": 7.383
+   "start": 6.982,
+   "end": 7.17
   },
   {
    "line": 2,
    "text": "nerchukovalo,",
-   "start": 7.383,
-   "end": 8.129
+   "start": 7.17,
+   "end": 7.894
   },
   {
    "line": 2,
    "text": "ela",
-   "start": 8.129,
-   "end": 8.378
+   "start": 7.894,
+   "end": 8.136
   },
   {
    "line": 2,
    "text": "prepare",
-   "start": 8.378,
-   "end": 8.847
+   "start": 8.136,
+   "end": 8.592
   },
   {
    "line": 2,
    "text": "avvalo",
-   "start": 8.847,
-   "end": 9.261
+   "start": 8.592,
+   "end": 8.994
   },
   {
    "line": 2,
    "text": "confusion",
-   "start": 9.261,
-   "end": 9.841
+   "start": 8.994,
+   "end": 9.557
   },
   {
    "line": 2,
    "text": "ga",
-   "start": 9.841,
-   "end": 10.034
+   "start": 9.557,
+   "end": 9.745
   },
   {
    "line": 2,
    "text": "undha?",
-   "start": 10.034,
-   "end": 10.393
+   "start": 9.745,
+   "end": 10.093
   },
   {
    "line": 3,
    "text": "Anduke",
-   "start": 10.687,
-   "end": 11.084
+   "start": 10.253,
+   "end": 10.611
   },
   {
    "line": 3,
    "text": "nenu",
-   "start": 11.084,
-   "end": 11.376
+   "start": 10.611,
+   "end": 10.874
   },
   {
    "line": 3,
    "text": "mee",
-   "start": 11.376,
-   "end": 11.614
+   "start": 10.874,
+   "end": 11.088
   },
   {
    "line": 3,
    "text": "kosam",
-   "start": 11.614,
-   "end": 11.959
+   "start": 11.088,
+   "end": 11.399
   },
   {
    "line": 3,
    "text": "Jyo",
-   "start": 11.959,
-   "end": 12.197
+   "start": 11.399,
+   "end": 11.613
   },
   {
    "line": 3,
    "text": "Analytics",
-   "start": 12.197,
-   "end": 12.753
+   "start": 11.613,
+   "end": 12.114
   },
   {
    "line": 3,
    "text": "lo",
-   "start": 12.753,
-   "end": 13.269
+   "start": 12.114,
+   "end": 12.431
   },
   {
    "line": 3,
    "text": "oka",
-   "start": 13.269,
-   "end": 13.507
+   "start": 12.431,
+   "end": 12.776
   },
   {
    "line": 3,
    "text": "free",
-   "start": 13.507,
-   "end": 14.026
+   "start": 12.776,
+   "end": 13.132
   },
   {
    "line": 3,
    "text": "career",
-   "start": 14.026,
-   "end": 14.423
+   "start": 13.132,
+   "end": 13.633
   },
   {
    "line": 3,
    "text": "learning",
-   "start": 14.423,
-   "end": 14.926
+   "start": 13.633,
+   "end": 14.086
   },
   {
    "line": 3,
    "text": "platform",
-   "start": 14.926,
-   "end": 15.43
+   "start": 14.086,
+   "end": 14.54
   },
   {
    "line": 3,
    "text": "ni",
-   "start": 15.43,
-   "end": 15.615
+   "start": 14.54,
+   "end": 14.707
   },
   {
    "line": 3,
    "text": "create",
-   "start": 15.615,
-   "end": 16.013
+   "start": 14.707,
+   "end": 15.191
   },
   {
    "line": 3,
    "text": "chesanu!",
-   "start": 16.013,
-   "end": 16.463
+   "start": 15.191,
+   "end": 15.597
   },
   {
    "line": 4,
    "text": "Indhulo",
-   "start": 16.693,
-   "end": 17.604
+   "start": 15.727,
+   "end": 16.364
   },
   {
    "line": 4,
    "text": "Data",
-   "start": 17.604,
-   "end": 17.973
+   "start": 16.364,
+   "end": 16.707
   },
   {
    "line": 4,
    "text": "Analyst",
-   "start": 17.973,
-   "end": 18.544
+   "start": 16.707,
+   "end": 17.238
   },
   {
    "line": 4,
    "text": "nunchi",
-   "start": 18.544,
-   "end": 19.57
+   "start": 17.238,
+   "end": 17.83
   },
   {
    "line": 4,
    "text": "AI,",
-   "start": 19.57,
-   "end": 19.805
+   "start": 17.83,
+   "end": 18.182
   },
   {
    "line": 4,
    "text": "Cloud,",
-   "start": 19.805,
-   "end": 20.542
+   "start": 18.182,
+   "end": 18.688
   },
   {
    "line": 4,
    "text": "UI/UX",
-   "start": 20.542,
-   "end": 20.911
+   "start": 18.688,
+   "end": 19.031
   },
   {
    "line": 4,
    "text": "varaku",
-   "start": 20.911,
-   "end": 21.414
+   "start": 19.031,
+   "end": 19.639
   },
   {
    "line": 4,
    "text": "16",
-   "start": 21.414,
-   "end": 21.649
+   "start": 19.639,
+   "end": 19.858
   },
   {
    "line": 4,
    "text": "career",
-   "start": 21.649,
-   "end": 22.366
+   "start": 19.858,
+   "end": 20.473
   },
   {
    "line": 4,
    "text": "paths",
-   "start": 22.366,
-   "end": 22.802
+   "start": 20.473,
+   "end": 20.879
   },
   {
    "line": 4,
    "text": "ki",
-   "start": 22.802,
-   "end": 23.037
+   "start": 20.879,
+   "end": 21.097
   },
   {
    "line": 4,
    "text": "step-by-step",
-   "start": 23.037,
-   "end": 23.809
+   "start": 21.097,
+   "end": 22.055
   },
   {
    "line": 4,
    "text": "roadmaps",
-   "start": 23.809,
-   "end": 24.447
+   "start": 22.055,
+   "end": 22.648
   },
   {
    "line": 4,
    "text": "unnayi.",
-   "start": 24.447,
-   "end": 24.95
+   "start": 22.648,
+   "end": 23.117
   },
   {
    "line": 5,
    "text": "Daily",
-   "start": 25.227,
-   "end": 25.587
+   "start": 23.293,
+   "end": 23.653
   },
   {
    "line": 5,
    "text": "oka",
-   "start": 25.587,
-   "end": 26.067
+   "start": 23.653,
+   "end": 24.133
   },
   {
    "line": 5,
    "text": "lesson",
-   "start": 26.067,
-   "end": 26.407
+   "start": 24.133,
+   "end": 24.473
   },
   {
    "line": 5,
    "text": "complete",
-   "start": 26.407,
-   "end": 26.827
+   "start": 24.473,
+   "end": 24.893
   },
   {
    "line": 5,
    "text": "chesi",
-   "start": 26.827,
-   "end": 27.287
+   "start": 24.893,
+   "end": 25.3
   },
   {
    "line": 5,
    "text": "mark",
-   "start": 27.627,
-   "end": 27.787
+   "start": 25.493,
+   "end": 25.653
   },
   {
    "line": 5,
    "text": "cheyyandi.",
-   "start": 27.787,
-   "end": 28.087
+   "start": 25.653,
+   "end": 25.953
   },
   {
    "line": 6,
    "text": "Mee",
-   "start": 28.21,
-   "end": 28.45
+   "start": 26.043,
+   "end": 26.283
   },
   {
    "line": 6,
    "text": "progress",
-   "start": 28.45,
-   "end": 28.957
+   "start": 26.283,
+   "end": 26.79
   },
   {
    "line": 6,
    "text": "dashboard",
-   "start": 28.957,
-   "end": 29.517
+   "start": 26.79,
+   "end": 27.35
   },
   {
    "line": 6,
    "text": "lo",
-   "start": 29.517,
-   "end": 29.703
+   "start": 27.35,
+   "end": 27.537
   },
   {
    "line": 6,
    "text": "automatic",
-   "start": 29.703,
-   "end": 30.263
+   "start": 27.537,
+   "end": 28.097
   },
   {
    "line": 6,
    "text": "ga",
-   "start": 30.263,
-   "end": 30.45
+   "start": 28.097,
+   "end": 28.283
   },
   {
    "line": 6,
    "text": "update",
-   "start": 30.45,
-   "end": 30.85
+   "start": 28.283,
+   "end": 28.683
   },
   {
    "line": 6,
    "text": "avuthundi.",
-   "start": 30.85,
-   "end": 31.41
+   "start": 28.683,
+   "end": 29.243
   },
   {
    "line": 7,
    "text": "Interview",
-   "start": 31.627,
-   "end": 32.16
+   "start": 29.36,
+   "end": 29.823
   },
   {
    "line": 7,
    "text": "preparation,",
-   "start": 32.16,
-   "end": 32.796
+   "start": 29.823,
+   "end": 30.493
   },
   {
    "line": 7,
    "text": "AI",
-   "start": 32.796,
-   "end": 32.973
+   "start": 30.493,
+   "end": 30.648
   },
   {
    "line": 7,
    "text": "prompts,",
-   "start": 32.973,
-   "end": 33.405
+   "start": 30.648,
+   "end": 31.022
   },
   {
    "line": 7,
    "text": "LinkedIn",
-   "start": 33.405,
-   "end": 33.888
+   "start": 31.022,
+   "end": 31.551
   },
   {
    "line": 7,
    "text": "tips,",
-   "start": 33.888,
-   "end": 34.168
+   "start": 31.551,
+   "end": 31.92
   },
   {
    "line": 7,
    "text": "daily",
-   "start": 34.168,
-   "end": 34.725
+   "start": 31.92,
+   "end": 32.206
   },
   {
    "line": 7,
    "text": "tracker",
-   "start": 34.725,
-   "end": 35.157
+   "start": 32.206,
+   "end": 32.58
   },
   {
    "line": 7,
    "text": "and",
-   "start": 35.157,
-   "end": 35.385
+   "start": 32.58,
+   "end": 32.919
   },
   {
    "line": 7,
    "text": "free",
-   "start": 35.385,
-   "end": 35.665
+   "start": 32.919,
+   "end": 33.291
   },
   {
    "line": 7,
    "text": "YouTube",
-   "start": 35.665,
-   "end": 36.097
+   "start": 33.291,
+   "end": 33.666
   },
   {
    "line": 7,
    "text": "learning",
-   "start": 36.097,
-   "end": 36.58
+   "start": 33.666,
+   "end": 34.084
   },
   {
    "line": 7,
    "text": "resources...",
-   "start": 36.58,
-   "end": 37.113
+   "start": 34.084,
+   "end": 34.547
   },
   {
    "line": 8,
    "text": "anni",
-   "start": 37.333,
-   "end": 37.6
+   "start": 34.633,
+   "end": 34.9
   },
   {
    "line": 8,
    "text": "oke",
-   "start": 37.6,
-   "end": 37.818
+   "start": 34.9,
+   "end": 35.118
   },
   {
    "line": 8,
    "text": "place",
-   "start": 37.818,
-   "end": 38.132
+   "start": 35.118,
+   "end": 35.432
   },
   {
    "line": 8,
    "text": "lo",
-   "start": 38.132,
-   "end": 38.302
+   "start": 35.432,
+   "end": 35.602
   },
   {
    "line": 8,
    "text": "organise",
-   "start": 38.302,
-   "end": 38.762
+   "start": 35.602,
+   "end": 36.062
   },
   {
    "line": 8,
    "text": "chesanu.",
-   "start": 38.762,
-   "end": 39.173
+   "start": 36.062,
+   "end": 36.473
   },
   {
    "line": 9,
    "text": "Idi",
-   "start": 39.38,
-   "end": 39.622
+   "start": 36.58,
+   "end": 36.789
   },
   {
    "line": 9,
    "text": "just",
-   "start": 39.622,
-   "end": 39.918
+   "start": 36.789,
+   "end": 37.044
   },
   {
    "line": 9,
    "text": "oka",
-   "start": 39.918,
-   "end": 40.161
+   "start": 37.044,
+   "end": 37.362
   },
   {
    "line": 9,
    "text": "website",
-   "start": 40.161,
-   "end": 40.618
+   "start": 37.362,
+   "end": 37.756
   },
   {
    "line": 9,
    "text": "kaadu...",
-   "start": 40.618,
-   "end": 40.968
+   "start": 37.756,
+   "end": 38.181
   },
   {
    "line": 9,
    "text": "mee",
-   "start": 40.968,
-   "end": 41.21
+   "start": 38.181,
+   "end": 38.389
   },
   {
    "line": 9,
    "text": "career",
-   "start": 41.21,
-   "end": 41.614
+   "start": 38.389,
+   "end": 38.737
   },
   {
    "line": 9,
    "text": "journey",
-   "start": 41.614,
-   "end": 42.072
+   "start": 38.737,
+   "end": 39.131
   },
   {
    "line": 9,
    "text": "ni",
-   "start": 42.072,
-   "end": 42.26
+   "start": 39.131,
+   "end": 39.293
   },
   {
    "line": 10,
    "text": "organised",
-   "start": 42.6,
-   "end": 43.135
+   "start": 39.433,
+   "end": 39.917
   },
   {
    "line": 10,
    "text": "ga",
-   "start": 43.135,
-   "end": 43.313
+   "start": 39.917,
+   "end": 40.079
   },
   {
    "line": 10,
    "text": "start",
-   "start": 43.313,
-   "end": 43.644
+   "start": 40.079,
+   "end": 40.492
   },
   {
    "line": 10,
    "text": "cheyyadaniki",
-   "start": 43.644,
-   "end": 44.331
+   "start": 40.492,
+   "end": 41.114
   },
   {
    "line": 10,
    "text": "nenu",
-   "start": 44.331,
-   "end": 44.611
+   "start": 41.114,
+   "end": 41.368
   },
   {
    "line": 10,
    "text": "create",
-   "start": 44.611,
-   "end": 44.993
+   "start": 41.368,
+   "end": 41.713
   },
   {
    "line": 10,
    "text": "chesina",
-   "start": 44.993,
-   "end": 45.426
+   "start": 41.713,
+   "end": 42.105
   },
   {
    "line": 10,
    "text": "free",
-   "start": 45.426,
-   "end": 45.706
+   "start": 42.105,
+   "end": 42.485
   },
   {
    "line": 10,
    "text": "resource!",
-   "start": 45.706,
-   "end": 46.19
+   "start": 42.485,
+   "end": 42.923
   },
   {
    "line": 11,
    "text": "First",
-   "start": 46.427,
-   "end": 46.758
+   "start": 43.06,
+   "end": 43.513
   },
   {
    "line": 11,
    "text": "100",
-   "start": 46.758,
-   "end": 46.987
+   "start": 43.513,
+   "end": 43.725
   },
   {
    "line": 11,
    "text": "members",
-   "start": 46.987,
-   "end": 47.42
+   "start": 43.725,
+   "end": 44.126
   },
   {
    "line": 11,
    "text": "ki",
-   "start": 47.42,
-   "end": 47.598
+   "start": 44.126,
+   "end": 44.291
   },
   {
    "line": 11,
    "text": "access",
-   "start": 47.598,
-   "end": 47.981
+   "start": 44.291,
+   "end": 44.645
   },
   {
    "line": 11,
    "text": "share",
-   "start": 47.981,
-   "end": 48.312
+   "start": 44.645,
+   "end": 44.952
   },
   {
    "line": 11,
    "text": "chesthanu.",
-   "start": 48.312,
-   "end": 48.847
+   "start": 44.952,
+   "end": 45.447
   },
   {
    "line": 12,
    "text": "Link",
-   "start": 49.047,
-   "end": 49.364
+   "start": 45.58,
+   "end": 45.897
   },
   {
    "line": 12,
    "text": "kavala?",
-   "start": 49.364,
-   "end": 49.797
+   "start": 45.897,
+   "end": 46.33
   },
   {
    "line": 13,
    "text": "Page",
-   "start": 50.127,
-   "end": 50.378
+   "start": 46.46,
+   "end": 46.697
   },
   {
    "line": 13,
    "text": "ni",
-   "start": 50.378,
-   "end": 50.539
+   "start": 46.697,
+   "end": 46.848
   },
   {
    "line": 13,
    "text": "follow",
-   "start": 50.539,
-   "end": 50.882
+   "start": 46.848,
+   "end": 47.172
   },
   {
    "line": 13,
    "text": "chesi",
-   "start": 50.882,
-   "end": 51.18
+   "start": 47.172,
+   "end": 47.589
   },
   {
    "line": 13,
    "text": "comments",
-   "start": 51.18,
-   "end": 51.615
+   "start": 47.589,
+   "end": 47.998
   },
   {
    "line": 13,
    "text": "lo",
-   "start": 51.615,
-   "end": 51.775
+   "start": 47.998,
+   "end": 48.149
   },
   {
    "line": 13,
    "text": "CAREER",
-   "start": 51.775,
-   "end": 52.341
+   "start": 48.149,
+   "end": 48.596
   },
   {
    "line": 13,
    "text": "ani",
-   "start": 52.341,
-   "end": 52.548
+   "start": 48.596,
+   "end": 48.79
   },
   {
    "line": 13,
    "text": "type",
-   "start": 52.548,
-   "end": 52.799
+   "start": 48.79,
+   "end": 49.027
   },
   {
    "line": 13,
    "text": "cheyyandi.",
-   "start": 52.799,
-   "end": 53.28
+   "start": 49.027,
+   "end": 49.48
   }
  ]
 }

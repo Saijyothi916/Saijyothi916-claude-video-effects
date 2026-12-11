@@ -23,11 +23,17 @@ const ease = Easing.out(Easing.cubic);
 const CARD = {x: 160, y: 372, w: 760};
 const K = CARD.w / 1080;
 const CARD_H = Math.round(cfg.crop_h * K);
-const PIP = {x: 700, y: 1428, d: 280};
-const CAP = {x: 60, y: 1432, w: 620};
+const PIP = {x: 800, y: 236, d: 240};
+const CAP = {x: 60, y: 1432, w: 860};
+const IT = (cfg as any).intro_t as number;
+const ID = (cfg as any).intro_d as number;
+const inOut = Easing.inOut(Easing.cubic);
 
 type Sec = (typeof cfg.sections)[number] & {hl?: {box: number[]; from: number; to: number}[]; tap?: {x: number; y: number; t: number}[]; check?: {x: number; y: number; t: number}; badge?: {text: string; t: number}};
 const SECS = cfg.sections as Sec[];
+const SE = (cfg as any).speech_end as number;
+const CTA = (cfg as any).cta as number;
+const CW = (cfg as any).cta_word as number;
 
 const secAt = (t: number) => {
   let i = 0;
@@ -54,15 +60,17 @@ const Card: React.FC<{t: number}> = ({t}) => {
   const i = secAt(t);
   const s = SECS[i];
   const next = SECS[i + 1]?.start ?? cfg.end;
-  const hs = holdStart(s, next);
+  const hs = Math.min(holdStart(s, next), next - 0.05);
   const z = s.id === 'end' ? 1 : interpolate(t, [hs, next], [1, 1.07], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp', easing: Easing.inOut(Easing.sin)});
   const [fx, fy] = s.focus;
-  const intro = interpolate(t, [1.9, 2.5], [0.965, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp', easing: ease});
-  const outro = interpolate(t, [53.4, 53.9], [1, 0], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp', easing: ease});
+  const intro = interpolate(t, [IT, IT + ID + 0.2], [0.88, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp', easing: inOut});
+  const cin = interpolate(t, [IT + 0.1, IT + ID], [0, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'});
+  if (t < IT) return null;
+  const outro = interpolate(t, [SE, SE + 0.5], [1, 0], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp', easing: ease});
   const scale = intro * interpolate(outro, [0, 1], [0.92, 1]);
   return (
     <div style={{position: 'absolute', left: CARD.x - 12, top: CARD.y - 12, width: CARD.w + 24, height: CARD_H + 24, borderRadius: 56,
-      background: '#160B2E', boxShadow: '0 40px 90px rgba(12,0,40,0.55), 0 0 0 2px rgba(255,255,255,0.12)', opacity: outro,
+      background: '#160B2E', boxShadow: '0 40px 90px rgba(12,0,40,0.55), 0 0 0 2px rgba(255,255,255,0.12)', opacity: outro * cin,
       transform: `scale(${scale})`, transformOrigin: '50% 40%'}}>
       <div style={{position: 'absolute', left: 12, top: 12, width: CARD.w, height: CARD_H, borderRadius: 44, overflow: 'hidden', background: '#fff'}}>
         <div style={{position: 'absolute', left: 0, top: 0, width: 1080, height: cfg.crop_h, transform: `scale(${K})`, transformOrigin: '0 0'}}>
@@ -119,13 +127,13 @@ const Check: React.FC<{t: number; x: number; y: number; at: number}> = ({t, x, y
 const Label: React.FC<{t: number}> = ({t}) => {
   const i = secAt(t);
   const s = SECS[i];
-  if (!s.label || t < 2.2) return null;
-  const a = Math.max(s.start, 2.2);
+  if (!s.label || t < IT + 0.5) return null;
+  const a = Math.max(s.start, IT + 0.5);
   const next = SECS[i + 1]?.start ?? cfg.end;
   const o = fade(t, a, next, 0.3, 0.2);
   const y = interpolate(t, [a, a + 0.35], [16, 0], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp', easing: ease});
   return (
-    <div style={{position: 'absolute', left: 0, right: 0, top: 300, display: 'flex', justifyContent: 'center', opacity: o, transform: `translateY(${y}px)`}}>
+    <div style={{position: 'absolute', left: CARD.x, top: 302, display: 'flex', opacity: o, transform: `translateY(${y}px)`}}>
       <div style={{display: 'flex', alignItems: 'center', gap: 14, background: '#fff', borderRadius: 40, padding: '10px 26px 10px 20px',
         fontFamily: JAK, fontWeight: 800, fontSize: 30, color: PURPLE, boxShadow: '0 10px 30px rgba(20,0,60,0.3)'}}>
         <div style={{width: 14, height: 14, borderRadius: 7, background: PEACH}} />
@@ -145,10 +153,10 @@ const Hook: React.FC<{t: number}> = ({t}) => {
   const bar = interpolate(f, [14, 26], [0, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp', easing: ease});
   return (
     <AbsoluteFill style={{opacity: out}}>
-      <AbsoluteFill style={{background: 'linear-gradient(180deg, rgba(30,12,66,0.55) 0%, rgba(30,12,66,0.88) 30%, rgba(30,12,66,0.88) 70%, rgba(30,12,66,0.4) 100%)'}} />
-      <div style={{position: 'absolute', left: 70, right: 70, top: 640, fontFamily: JAK}}>
-        <div style={{fontSize: 30, fontWeight: 800, letterSpacing: '0.2em', color: PEACH, opacity: 1 - w(0), marginBottom: 18}}>JYO ANALYTICS</div>
-        <div style={{display: 'flex', gap: 30, fontSize: 150, fontWeight: 800, color: '#fff', lineHeight: 1.05, letterSpacing: '-0.02em'}}>
+      <AbsoluteFill style={{background: 'linear-gradient(180deg, rgba(30,12,66,0) 55%, rgba(30,12,66,0.82) 66%, rgba(30,12,66,0.92) 100%)'}} />
+      <div style={{position: 'absolute', left: 64, right: 64, top: 1215, fontFamily: JAK}}>
+        <div style={{fontSize: 28, fontWeight: 800, letterSpacing: '0.2em', color: PEACH, opacity: 1 - w(0), marginBottom: 10}}>JYO ANALYTICS</div>
+        <div style={{display: 'flex', gap: 28, fontSize: 132, fontWeight: 800, color: '#fff', lineHeight: 1.05, letterSpacing: '-0.02em'}}>
           {['Career', 'start'].map((word, k) => (
             <div key={word} style={{overflow: 'hidden', paddingBottom: 10}}>
               <div style={{transform: `translateY(${w(k * 4) * 110}%)`, color: k === 0 ? PEACH : '#fff', position: 'relative'}}>
@@ -158,7 +166,7 @@ const Hook: React.FC<{t: number}> = ({t}) => {
             </div>
           ))}
         </div>
-        <div style={{marginTop: 26, fontFamily: TEL, fontSize: 92, fontWeight: 800, color: '#fff', lineHeight: 1.35,
+        <div style={{marginTop: 14, fontFamily: TEL, fontSize: 84, fontWeight: 800, color: '#fff', lineHeight: 1.35,
           clipPath: `inset(0 ${100 - wipe}% 0 0)`, whiteSpace: 'nowrap'}}>
           చేయాలనుకుంటున్నారా?
         </div>
@@ -193,7 +201,7 @@ const CHUNKS: W[][] = (() => {
 })();
 
 const Captions: React.FC<{t: number}> = ({t}) => {
-  if (t < 2.05 || t > 53.5) return null;
+  if (t < 2.3 || t > SE + 0.1) return null;
   const idx = CHUNKS.findIndex((c, i) => {
     const a = c[0].start - 0.08;
     const b = Math.min(CHUNKS[i + 1] ? CHUNKS[i + 1][0].start - 0.08 : 99, c[c.length - 1].end + 0.6);
@@ -216,14 +224,30 @@ const Captions: React.FC<{t: number}> = ({t}) => {
   );
 };
 
-// ---------- presenter PiP ----------
-const Pip: React.FC<{t: number}> = ({t}) => {
-  const o = interpolate(t, [0, 0.25], [0, 1], {extrapolateRight: 'clamp'});
+// ---------- presenter: full-screen intro, then zoom-out into the top-right circle ----------
+const EDL = (timeline as any).edl as {out_start: number}[];
+const FACE = {x: 120, y: 322, s: 900}; // face square in the 1080x1920 presenter frame
+const Presenter: React.FC<{t: number}> = ({t}) => {
+  const p = interpolate(t, [IT, IT + ID], [0, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp', easing: inOut});
+  const L = (a: number, b: number) => a + (b - a) * p;
+  const bx = L(0, PIP.x), by = L(0, PIP.y), bw = L(1080, PIP.d), bh = L(1920, PIP.d);
+  const sEnd = PIP.d / FACE.s;
+  const sc = L(1, sEnd);
+  const vx = L(0, PIP.x - FACE.x * sEnd), vy = L(0, PIP.y - FACE.y * sEnd);
+  // alternate punch-in per jump cut during the full-screen intro, fading out with the zoom
+  let seg = 0;
+  EDL.forEach((e, i) => { if (t >= e.out_start) seg = i; });
+  const punch = 1 + (seg % 2 ? 0.07 : 0) * (1 - p);
+  const F = {x: 540, y: 760};
+  const ox = vx + sc * F.x * (1 - punch), oy = vy + sc * F.y * (1 - punch);
+  const ring = interpolate(p, [0.6, 1], [0, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'});
   return (
-    <div style={{position: 'absolute', left: PIP.x, top: PIP.y, width: PIP.d, height: PIP.d, opacity: o}}>
-      <div style={{position: 'absolute', inset: -12, borderRadius: '50%', border: `4px solid ${PEACH}`}} />
-      <div style={{position: 'absolute', inset: 0, borderRadius: '50%', overflow: 'hidden', border: '7px solid #fff', boxShadow: '0 24px 60px rgba(15,0,50,0.55)'}}>
-        <OffthreadVideo src={staticFile('presenter.mp4')} muted style={{width: '100%', height: '100%', objectFit: 'cover'}} />
+    <div style={{position: 'absolute', left: bx, top: by, width: bw, height: bh}}>
+      <div style={{position: 'absolute', inset: -12, borderRadius: '50%', border: `4px solid ${PEACH}`, opacity: ring}} />
+      <div style={{position: 'absolute', inset: 0, borderRadius: L(0, PIP.d / 2), overflow: 'hidden',
+        boxShadow: `0 24px 60px rgba(15,0,50,${0.55 * p})`, outline: `${7 * p}px solid rgba(255,255,255,${p})`, outlineOffset: -7 * p}}>
+        <OffthreadVideo src={staticFile('presenter_full.mp4')} muted
+          style={{position: 'absolute', left: ox - bx, top: oy - by, width: 1080, height: 1920, transform: `scale(${sc * punch})`, transformOrigin: '0 0'}} />
       </div>
     </div>
   );
@@ -231,12 +255,12 @@ const Pip: React.FC<{t: number}> = ({t}) => {
 
 // ---------- CTA + end ----------
 const Cta: React.FC<{t: number}> = ({t}) => {
-  const o = fade(t, 46.35, 53.55, 0.35, 0.3);
+  const o = fade(t, CTA, SE + 0.15, 0.35, 0.3);
   if (o <= 0) return null;
-  const y = interpolate(t, [46.35, 46.8], [30, 0], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp', easing: ease});
-  const c = interpolate(t, [51.7, 52.0], [0, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp', easing: ease});
+  const y = interpolate(t, [CTA, CTA + 0.45], [30, 0], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp', easing: ease});
+  const c = interpolate(t, [CW, CW + 0.3], [0, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp', easing: ease});
   return (
-    <div style={{position: 'absolute', left: 200, width: 680, top: 470, opacity: o, transform: `translateY(${y}px)`}}>
+    <div style={{position: 'absolute', left: 200, width: 680, top: 495, opacity: o, transform: `translateY(${y}px)`}}>
       <div style={{background: `linear-gradient(135deg, ${PURPLE}, ${DEEP})`, borderRadius: 36, padding: '34px 40px', boxShadow: '0 24px 60px rgba(20,0,60,0.45)', fontFamily: JAK}}>
         <div style={{fontSize: 26, fontWeight: 800, letterSpacing: '0.2em', color: PEACH}}>FIRST 100 MEMBERS</div>
         <div style={{fontSize: 62, fontWeight: 800, color: '#fff', marginTop: 10, lineHeight: 1.1}}>Free access</div>
@@ -251,9 +275,9 @@ const Cta: React.FC<{t: number}> = ({t}) => {
 };
 
 const EndCard: React.FC<{t: number}> = ({t}) => {
-  if (t < 53.3) return null;
-  const o = interpolate(t, [53.4, 53.9], [0, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp', easing: ease});
-  const w = (d: number) => interpolate(t, [53.6 + d, 54.0 + d], [1, 0], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp', easing: ease});
+  if (t < SE - 0.1) return null;
+  const o = interpolate(t, [SE, SE + 0.5], [0, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp', easing: ease});
+  const w = (d: number) => interpolate(t, [SE + 0.2 + d, SE + 0.6 + d], [1, 0], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp', easing: ease});
   return (
     <AbsoluteFill style={{opacity: o}}>
       <AbsoluteFill style={{background: 'linear-gradient(180deg, rgba(30,12,66,0) 25%, rgba(30,12,66,0.86) 38%, rgba(30,12,66,0.9) 100%)'}} />
@@ -277,7 +301,7 @@ const EndCard: React.FC<{t: number}> = ({t}) => {
 const Badge: React.FC<{t: number}> = ({t}) => {
   const b = SECS.find((s) => s.badge)?.badge;
   if (!b) return null;
-  const o = fade(t, b.t - 0.05, 23.0, 0.3, 0.25);
+  const o = fade(t, b.t - 0.05, SECS[SECS.findIndex((s) => s.badge) + 1].start, 0.3, 0.25);
   if (o <= 0) return null;
   const s = interpolate(t, [b.t - 0.05, b.t + 0.3], [0.85, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp', easing: ease});
   return (
@@ -298,18 +322,18 @@ export const Reel: React.FC = () => {
     <AbsoluteFill style={{background: DEEP}}>
       <Img src={staticFile('wallpaper_clean.png')} style={{position: 'absolute', width: 1080, height: 1920, transform: `scale(${bg})`, transformOrigin: '50% 20%'}} />
       <Img src={staticFile('wallpaper.png')} style={{position: 'absolute', width: 1080, height: 1920, transform: `scale(${bg})`, transformOrigin: '50% 20%',
-        opacity: interpolate(t, [53.4, 53.9], [0, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'})}} />
+        opacity: 0}} />
       <AbsoluteFill style={{background: 'linear-gradient(180deg, rgba(20,6,50,0) 0%, rgba(20,6,50,0.12) 40%, rgba(20,6,50,0.45) 100%)'}} />
-      <AbsoluteFill style={{background: 'linear-gradient(180deg, rgba(26,10,58,0) 0px, rgba(26,10,58,0) 1330px, rgba(26,10,58,0.88) 1440px, rgba(26,10,58,0.92) 1920px)',
-        opacity: interpolate(t, [53.4, 53.9], [1, 0], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'})}} />
       <Card t={t} />
       <Badge t={t} />
       <Cta t={t} />
       <Label t={t} />
+      <Presenter t={t} />
+      <AbsoluteFill style={{background: 'linear-gradient(180deg, rgba(26,10,58,0) 0px, rgba(26,10,58,0) 1300px, rgba(26,10,58,0.85) 1420px, rgba(26,10,58,0.92) 1920px)',
+        opacity: interpolate(t, [SE, SE + 0.5], [1, 0], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'})}} />
       <Hook t={t} />
       <EndCard t={t} />
       <Captions t={t} />
-      <Pip t={t} />
     </AbsoluteFill>
   );
 };
