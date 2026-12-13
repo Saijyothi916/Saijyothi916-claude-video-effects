@@ -101,6 +101,12 @@ A single effect needs no plan: `.venv/bin/python scripts/fx.py orbit <video> <ou
 
 Aliases work too: `bill`, `to-do`, `follow`, `stamp`, `countdown`, `cover`, `rain`, `pause`.
 
+## Saved styles
+Full-reel looks saved from reference videos. Each folder has a `STYLE.md` (the spec) and a `style.json` (colours, fonts, sizes, timings).
+- `crimson-stack` (`styles/crimson-stack/`): podcast reel. The speaker is cut out onto red and cream graphic backgrounds (rounded cards, big circles, diagonal stripes), mixed with raw room shots. Captions stack one word per line, switching between a heavy sans and a bold script, and each word ghosts in on its spoken time. Includes a handle watermark and a dimmed Instagram outro.
+
+When the user asks for a saved style by name, read its `STYLE.md` first and follow it. Use `scripts/words.py` for the word timings.
+
 ## Rules
 - Never cover the face. Everything either goes behind the person or avoids the face by itself; if a check frame still shows text over the face, move it (`x`, `y`) or shorten the text.
 - Effects run in the order listed. Put camera effects (`locked-on`, `lean-in`, `spotlight`) first when they overlap others.

@@ -1,0 +1,60 @@
+{
+  "name": "crimson-stack",
+  "title": "Crimson Stack",
+  "description": "Podcast reel: speaker cutout on red and cream graphic backgrounds, stacked word-by-word captions mixing heavy sans and bold script.",
+  "canvas": { "width": 1080, "height": 1920, "fps": 30 },
+  "palette": {
+    "crimson": "#C81D0C",
+    "cream": "#FBF7ED",
+    "white": "#FFFFFF",
+    "teal": "#3FD0D4",
+    "ink": "#12100E"
+  },
+  "fonts": {
+    "sans": { "file": "fonts/ArchivoBlack-Regular.ttf", "alt": ["Inter Black", "Helvetica Neue Black"] },
+    "script": { "file": "fonts/PlayfairDisplay-Italic.ttf", "preferred": "Lobster (Google Fonts, OFL)" },
+    "outline": { "file": "fonts/ArchivoBlack-Regular.ttf", "fill": "none", "stroke_px": 5 }
+  },
+  "speaker": {
+    "cutout": true,
+    "halo_px": 3,
+    "halo_color": "cream",
+    "body_fill_bottom": 0.65,
+    "head_at": 0.40,
+    "raw_shot_every_n_segments": 3
+  },
+  "captions": {
+    "mode": "stack",
+    "words_per_line": 1,
+    "max_lines": 8,
+    "line_spacing": 0.85,
+    "align": "right",
+    "block": { "x0": 560, "x1": 1030, "y0": 80 },
+    "sizes": { "title": 165, "sans": 80, "script": 58, "marker": 145 },
+    "color_on_red": "white",
+    "color_on_cream": "crimson",
+    "accent": "teal",
+    "accent_per_stack": 1,
+    "key_words": "sans_caps",
+    "filler_words": "script",
+    "animate": { "type": "ghost-in", "from_opacity": 0.25, "blur_px": 6, "rise_px": 12, "duration_s": 0.15 },
+    "clear_on": "sentence"
+  },
+  "layouts": [
+    { "id": "red-card", "bg": "crimson", "shape": "rounded-rect", "shape_color": "cream", "shape_pos": "bottom-peek", "radius": 60 },
+    { "id": "cream-card", "bg": "cream", "shape": "rounded-rect", "shape_color": "crimson", "shape_pos": "lower-75pct", "radius": 60 },
+    { "id": "red-sun", "bg": "cream", "shape": "circle+wedge", "shape_color": "crimson", "circle_d": 0.8 },
+    { "id": "white-sun", "bg": "crimson", "shape": "circle", "shape_color": "cream", "circle_d": 0.8 },
+    { "id": "plain-red", "bg": "crimson" },
+    { "id": "plain-cream", "bg": "cream" },
+    { "id": "stripes", "bg": "crimson", "shape": "diagonal-stripes", "shape_color": "cream", "angle": 35, "stripe_px": 250 },
+    { "id": "blur-stripes", "bg": "crimson", "shape": "diagonal-stripes", "shape_color": "cream", "blur_px": 40, "speaker": false },
+    { "id": "raw-room", "cutout": false },
+    { "id": "duotone", "grade": "teal-duotone", "transition_only": true }
+  ],
+  "default_sequence": ["cream-card", "red-card", "red-sun", "plain-cream", "plain-red", "raw-room", "raw-room", "white-sun", "duotone", "stripes", "raw-room", "blur-stripes", "raw-room", "outro"],
+  "layout_hold_s": [2, 5],
+  "transitions": { "default": "cut", "accent": "stripe-wipe", "accent_every_s": [10, 15], "accent_duration_s": 0.3 },
+  "watermark": { "icon": "instagram-outline", "icon_px": 42, "text_px": 22, "opacity": 0.85, "handle": "@YOURHANDLE" },
+  "outro": { "duration_s": 2.5, "darken_to": 0.35, "caption_opacity": 0.4, "logo_px": 120, "logo_flicker": true }
+}
