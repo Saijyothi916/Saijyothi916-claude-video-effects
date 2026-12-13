@@ -85,7 +85,7 @@ def style_words(items, si, layout, auto_title):
 def build_plan(words, dur, a):
     stacks, cur = [], []
     for w in words:
-        if cur and (re.search(r'[.?!]["”]?$', cur[-1]['w']) or w['s'] - cur[-1]['e'] > 0.7
+        if cur and (re.search(r'[.?!…]["”]?$', cur[-1]['w']) or w['s'] - cur[-1]['e'] > 0.7
                     or len(cur) >= a.max_words or w['s'] - cur[0]['s'] > 4.5):
             stacks.append(cur); cur = []
         cur.append(w)
@@ -158,7 +158,13 @@ class StackArt:
         S = W / 1080; self.items = []; face_x, face_y, face_w = face
         if box: S *= box.get('scale', 1.0)  # captions inside a box (website layouts): smaller, no head avoidance
         head_top, head_bot = face_y - 1.5 * face_w, face_y + 1.1 * face_w  # lines level with the head must fit beside it
-        words = st['words']; lines = layout_lines(words)
+        words = st['words']
+        titles = [w for w in words if w['k'] == 'title']
+        if titles and not box and face_y < H * 0.42:  # a big face fills the top: the title goes on a cream label below the chin
+            self.label = title_label(titles, W, S)
+            words = [w for w in words if w['k'] != 'title']
+        else: self.label = None
+        lines = layout_lines(words)
         side = 'right' if face_x < W * 0.5 else 'left'
         centre = st['layout'] in NO_SPEAKER
         shadow = st['layout'] == 'raw-room'
@@ -172,7 +178,7 @@ class StackArt:
             widths = [f.getlength(words[i]['t']) for i in L['w']]; lw = sum(widths) + sp * (len(widths) - 1)
             maxw = (box['x1'] - box['x0']) if box else W * 0.88
             if not box and not centre and kind != 'title' and head_top < y + size and y < head_bot:
-                free = (W * 0.95 - (face_x + 0.8 * face_w)) if side == 'right' else ((face_x - 0.8 * face_w) - W * 0.06)
+                free = (W * 0.95 - (face_x + 1.1 * face_w)) if side == 'right' else ((face_x - 1.1 * face_w) - W * 0.06)
                 maxw = min(maxw, max(free, W * 0.22))
             if lw > maxw:  # shrink a line that would run off the frame
                 size *= maxw / lw; f = font('sans' if kind in ('title', 'outline') else kind, size); sp = f.getlength(' ')
@@ -192,7 +198,31 @@ class StackArt:
         if centre:  # vertically centre the statement card
             dy = H * 0.42 - y / 2 - H * 0.02
             for p in placed: p['y'] += dy
+        if self.label:
+            lab = self.label
+            placed.append({'s': float(titles[0]['s']), 'im': lab, 'x': W * 0.05, 'y': H * 0.70, 'size': 60 * S})
         self.items = placed
+
+
+def title_label(titles, W, S):
+    """Opening title on a cream rounded label, crimson heavy type (used when the face fills the top of the frame)."""
+    size = 150 * S; f = font('sans', size); maxw = W * 0.84
+    while max(f.getlength(t['t']) for t in titles) > maxw: size *= 0.93; f = font('sans', size)
+    cap = f.getbbox('H'); capH = cap[3] - cap[1]; top = cap[1]; gap = size * 0.22; padx, pady = 44 * S, 36 * S
+    tw = max(f.getlength(t['t']) for t in titles); th = capH * len(titles) + gap * (len(titles) - 1)
+    im = Image.new('RGBA', (int(tw + 2 * padx), int(th + 2 * pady + size * 0.12)), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
+    d.rounded_rectangle([0, 0, im.width - 1, im.height - 1], int(40 * S), fill=PAL['cream'] + (255,))
+    y = pady
+    for t in titles:
+        d.text((padx, y - top), t['t'], font=f, fill=PAL['crimson'] + (255,)); y += capH + gap
+    return shadowed_label(im, S)
+
+
+def shadowed_label(im, S):
+    pad = int(30 * S); out = Image.new('RGBA', (im.width + 2 * pad, im.height + 2 * pad), (0, 0, 0, 0))
+    sh = Image.new('RGBA', im.size, (0, 0, 0, 255)); sh.putalpha(im.split()[3].point(lambda v: v * 90 // 255))
+    out.paste(sh, (pad, pad + int(10 * S)), sh); out = out.filter(ImageFilter.GaussianBlur(14 * S)); out.alpha_composite(im, (pad, pad))
+    return out
 
 
 def ghost_in(c, p, t, alpha=1.0):
@@ -204,7 +234,9 @@ def ghost_in(c, p, t, alpha=1.0):
     im = p['im']
     r = 0 if CLEAN_LOOK else an['blur_px'] * S * (1 - e)
     if r > 0.6: im = im.filter(ImageFilter.GaussianBlur(r))
+    fw = c.fw; c.fw = fw * 0.8  # guard the face itself, not the hair beside it
     fx.comp(c, im, p['x'], p['y'] + an['rise_px'] * S * (1 - e), a, guard=True)
+    c.fw = fw
 
 
 def make_bg(layout, W, H, face):
@@ -457,7 +489,9 @@ def main():
     for t in changes:
         if t - last >= 10 and t > 6 and not (web and web['start'] - 3 < t < web['end']): wipes.append(t); last = t
     if web: wipes = sorted(wipes + [web['start']])
-    outro = dur - 2.5 if handle and not a.no_outro and dur > 8 else None
+    o_cfg = plan.get('outro', {}); o_len = float(o_cfg.get('duration', STYLE['outro']['duration_s']))
+    o_cap = float(o_cfg.get('caption_opacity', STYLE['outro']['caption_opacity']))
+    outro = dur - o_len if handle and not a.no_outro and dur > 8 else None
 
     stills = sorted({int(round(float(s) * fps)) for s in a.still.split(',')}) if a.still else None
 
@@ -522,7 +556,7 @@ def main():
             if L in NO_SPEAKER: img = bg_cache[si].copy(); c.m = np.zeros((H, W), np.float32)
             else: img = cutout(bg_cache[si], img, m, S); c.m = m
             if L == 'stripes' and not CLEAN_LOOK and t - st['start'] < 0.2 and (si == 0 or stacks[si - 1]['layout'] != 'stripes'): img = duotone(img)
-        if in_outro: img = img * STYLE['outro']['darken_to']
+        if in_outro: img = img * (1 - (1 - STYLE['outro']['darken_to']) * fx.clamp((t - outro) / 0.4))  # ease into the dark
         c.img = img
 
         # captions
@@ -531,7 +565,7 @@ def main():
             art_cache.clear()
             base = PAL['crimson'] if (L in CREAM_BG and not in_outro and not mode) else PAL['white']
             art_cache[key] = StackArt(st, W, H, seg_face(st), base, web_caption_box(mode, W, H, S) if mode else None)
-        for p in art_cache[key].items: ghost_in(c, p, t, STYLE['outro']['caption_opacity'] if in_outro else 1.0)
+        for p in art_cache[key].items: ghost_in(c, p, t, o_cap if in_outro else 1.0)
 
         # handle watermark (opposite side to the captions), or the outro logo
         if handle and mode:  # website layouts: top right, clear of the card
