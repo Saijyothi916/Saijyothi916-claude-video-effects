@@ -199,6 +199,8 @@ class StackArt:
         if centre:  # vertically centre the statement card
             dy = H * 0.42 - y / 2 - H * 0.02
             for p in placed: p['y'] += dy
+        if box and box.get('mixed'):  # one wrapped paragraph: bold and script words share lines (website layout)
+            placed = self.mixed(words, W, H, S, box, base_color, shadow)
         if self.label:
             lab = self.label
             ly = H * 0.80 if box and box.get('low') else H * 0.70
@@ -225,6 +227,36 @@ def shadowed_label(im, S):
     sh = Image.new('RGBA', im.size, (0, 0, 0, 255)); sh.putalpha(im.split()[3].point(lambda v: v * 90 // 255))
     out.paste(sh, (pad, pad + int(10 * S)), sh); out = out.filter(ImageFilter.GaussianBlur(14 * S)); out.alpha_composite(im, (pad, pad))
     return out
+
+
+def _mixed(self, words, W, H, S, box, base_color, shadow):
+    """Wrap words into centred lines across the box width, each word in its own look, baselines aligned."""
+    maxw = box['x1'] - box['x0']; items = []
+    for w in words:
+        kind = w['k'] if w['k'] != 'title' else 'sans'
+        size = size_of(kind, S); f = font('sans' if kind in ('title', 'outline') else kind, size)
+        col = PAL['teal'] if w.get('a') else base_color
+        im, pad, top = word_img(w['t'], kind, size, col, shadow)
+        cap = f.getbbox('H'); items.append((w, im, pad, top, f.getlength(w['t']), cap[3] - cap[1], f.getlength(' '), size))
+    lines, cur, cw = [], [], 0
+    for it in items:
+        add = it[4] + (it[6] if cur else 0)
+        if cur and cw + add > maxw: lines.append(cur); cur, cw = [], 0; add = it[4]
+        cur.append(it); cw += add
+    if cur: lines.append(cur)
+    placed, y = [], box['y0']
+    for L in lines:
+        capH = max(it[5] for it in L); lw = sum(it[4] for it in L) + sum(it[6] for it in L[1:])
+        x = (box['x0'] + box['x1'] - lw) / 2; base = y + capH
+        for k, (w, im, pad, top, wd, ch, sp, size) in enumerate(L):
+            if k: x += sp
+            placed.append({'s': float(w['s']), 'im': im, 'x': x - pad, 'y': base - ch - pad - top, 'size': size, 'guard': False})
+            x += wd
+        y = base + capH * 0.42
+    return placed
+
+
+StackArt.mixed = _mixed
 
 
 def ghost_in(c, p, t, alpha=1.0):
@@ -358,7 +390,7 @@ def split_amount(web, t, ramp=0.45):
 def web_rects(W, H, S):
     """(x, y, w, h) of the website card: full screen and split. The website keeps its own proportions."""
     ar = 1080 / 1920
-    fh = 1400 * S; full = ((W - fh * ar) / 2, 80 * S, fh * ar, fh)
+    fh = 1500 * S; full = ((W - fh * ar) / 2, 70 * S, fh * ar, fh)
     sh_ = 1150 * S; split = (40 * S, 90 * S, sh_ * ar, sh_)
     return full, split
 
@@ -366,7 +398,7 @@ def web_rects(W, H, S):
 def web_caption_box(mode, W, H, S):
     full, split = web_rects(W, H, S)
     if mode == 'web-full':
-        return {'x0': 70 * S, 'x1': W - 70 * S, 'y0': full[1] + full[3] + 55 * S, 'align': 'center', 'scale': 0.72}
+        return {'x0': 60 * S, 'x1': W - 60 * S, 'y0': full[1] + full[3] + 50 * S, 'align': 'center', 'scale': 0.6, 'chars': 24, 'mixed': True}
     return {'x0': 44 * S, 'x1': 560 * S, 'y0': split[1] + split[3] + 70 * S, 'align': 'left', 'scale': 0.8}
 
 
@@ -492,7 +524,7 @@ def main():
     wipes, last = [], -99.0
     for t in changes:
         if t - last >= 10 and t > 6 and not (web and web['start'] - 3 < t < web['end']): wipes.append(t); last = t
-    if web: wipes = sorted(wipes + [web['start']])
+    if web: wipes = sorted(wipes + [web['start']] + ([web['end']] if web['end'] < dur - 1 else []))
     o_cfg = plan.get('outro', {}); o_len = float(o_cfg.get('duration', STYLE['outro']['duration_s']))
     o_cap = float(o_cfg.get('caption_opacity', STYLE['outro']['caption_opacity']))
     outro = dur - o_len if handle and not a.no_outro and dur > 8 else None
@@ -576,7 +608,10 @@ def main():
         for p in art_cache[key].items: ghost_in(c, p, t, o_cap if in_outro else 1.0)
 
         # handle watermark (opposite side to the captions), or the outro logo
-        if handle and (mode or (low and not in_outro)):  # top right, clear of the card / low captions
+        if handle and mode == 'web-full':  # full-screen website: small handle at the very bottom, off the site
+            fx.comp(c, glyph_s, W / 2 - glyph_s.width - 8 * S - wm.width / 2, H - 62 * S, 0.85)
+            fx.comp(c, wm, W / 2 - wm.width / 2 + glyph_s.width / 2, H - 62 * S + (glyph_s.height - wm.height) / 2, 0.85)
+        elif handle and (mode or (low and not in_outro)):  # top right, clear of the card / low captions
             fx.comp(c, glyph_s, W - 66 * S - glyph_s.width / 2, 40 * S, 0.85)
             fx.comp(c, wm, W - 66 * S - wm.width / 2 if wm.width < 120 * S else W - 20 * S - wm.width, 40 * S + glyph_s.height + 6 * S, 0.85)
         elif handle and not in_outro:
