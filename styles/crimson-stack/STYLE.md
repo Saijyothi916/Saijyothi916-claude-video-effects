@@ -178,3 +178,6 @@ Wide (landscape) videos are centre-cropped to 9:16.
   so sections appear as you mention them. The whole recording always plays; nothing is skipped.
 - `--clean`: no blur, no duotone flash, no blurred card. `plan.outro` sets `duration` and
   `caption_opacity`.
+- `"captions": "low"` in the plan: when your face fills the frame, raw-shot captions go big and centred
+  under the chin (white with a dark outline), the watermark moves to the top corner, and the outro logo
+  sits at the bottom. The opening title then sits on a cream label at the bottom of the frame.

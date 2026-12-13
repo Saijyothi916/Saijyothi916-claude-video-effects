@@ -124,7 +124,8 @@ def word_img(s, kind, size, color, shadow=False):
         a = np.asarray(im.split()[3], np.float32) * (1 - np.asarray(hole, np.float32) / 255)
         im.putalpha(Image.fromarray(a.astype(np.uint8)))
     else:
-        d.text((pad, pad), s, font=f, fill=tuple(color) + (255,))
+        sw = max(2, int(size * 0.07)) if shadow == 'strong' else 0
+        d.text((pad, pad), s, font=f, fill=tuple(color) + (255,), stroke_width=sw, stroke_fill=(28, 16, 20, 255))
     if shadow:
         sh = Image.new('RGBA', im.size, (0, 0, 0, 0)); sh.putalpha(im.split()[3].point(lambda v: v * 110 // 255))
         sh = sh.filter(ImageFilter.GaussianBlur(max(2, size * 0.06)))
@@ -139,13 +140,13 @@ def size_of(kind, S):
     return {'title': z['title'], 'sans': z['sans'], 'outline': z['sans'] * 1.05, 'script': z['script']}[kind] * S
 
 
-def layout_lines(words):
+def layout_lines(words, maxchars=10):
     """Group words into lines: titles and outlines alone, short runs of the same look share a line."""
     lines = []
     for i, w in enumerate(words):
         L = lines[-1] if lines else None
         if (L and w['k'] == L['k'] and w['k'] in ('sans', 'script') and len(L['w']) < 3
-                and sum(len(words[x]['t']) for x in L['w']) + len(w['t']) <= 10):
+                and sum(len(words[x]['t']) for x in L['w']) + len(w['t']) <= maxchars):
             L['w'].append(i)
         else:
             lines.append({'k': w['k'], 'w': [i]})
@@ -160,14 +161,14 @@ class StackArt:
         head_top, head_bot = face_y - 1.5 * face_w, face_y + 1.1 * face_w  # lines level with the head must fit beside it
         words = st['words']
         titles = [w for w in words if w['k'] == 'title']
-        if titles and not box and face_y < H * 0.42:  # a big face fills the top: the title goes on a cream label below the chin
+        if titles and (not box or box.get('low')) and face_y < H * 0.42:  # a big face fills the top: the title goes on a cream label below the chin
             self.label = title_label(titles, W, S)
             words = [w for w in words if w['k'] != 'title']
         else: self.label = None
-        lines = layout_lines(words)
+        lines = layout_lines(words, box.get('chars', 10) if box else 10)
         side = 'right' if face_x < W * 0.5 else 'left'
         centre = st['layout'] in NO_SPEAKER
-        shadow = st['layout'] == 'raw-room'
+        shadow = ('strong' if box and box.get('low') else True) if st['layout'] == 'raw-room' else False
         y = box['y0'] if box else H * 0.045; placed = []
         for L in lines:
             kind = L['k']; size = size_of(kind, S)
@@ -192,7 +193,7 @@ class StackArt:
                 w = words[i]
                 col = PAL['teal'] if w.get('a') else base_color
                 im, pad, top = word_img(w['t'], kind, size, col, shadow)
-                placed.append({'s': float(w['s']), 'im': im, 'x': x - pad, 'y': y - pad - top, 'size': size})
+                placed.append({'s': float(w['s']), 'im': im, 'x': x - pad, 'y': y - pad - top, 'size': size, 'guard': not (box and box.get('low'))})
                 x += wd + sp
             y += capH + size * (0.42 if kind == 'script' else 0.30)
         if centre:  # vertically centre the statement card
@@ -200,7 +201,8 @@ class StackArt:
             for p in placed: p['y'] += dy
         if self.label:
             lab = self.label
-            placed.append({'s': float(titles[0]['s']), 'im': lab, 'x': W * 0.05, 'y': H * 0.70, 'size': 60 * S})
+            ly = H * 0.80 if box and box.get('low') else H * 0.70
+            placed.append({'s': float(titles[0]['s']), 'im': lab, 'x': (W - lab.width) / 2 if box else W * 0.05, 'y': ly, 'size': 60 * S})
         self.items = placed
 
 
@@ -230,12 +232,13 @@ def ghost_in(c, p, t, alpha=1.0):
     if q < 0: return
     q = fx.clamp(q); e = fx.ease_out(q); S = c.W / 1080
     an = STYLE['captions']['animate']
-    a = (an['from_opacity'] + (1 - an['from_opacity']) * e) * alpha
+    f0 = 0.55 if CLEAN_LOOK else an['from_opacity']
+    a = (f0 + (1 - f0) * e) * alpha
     im = p['im']
     r = 0 if CLEAN_LOOK else an['blur_px'] * S * (1 - e)
     if r > 0.6: im = im.filter(ImageFilter.GaussianBlur(r))
     fw = c.fw; c.fw = fw * 0.8  # guard the face itself, not the hair beside it
-    fx.comp(c, im, p['x'], p['y'] + an['rise_px'] * S * (1 - e), a, guard=True)
+    fx.comp(c, im, p['x'], p['y'] + an['rise_px'] * S * (1 - e), a, guard=p.get('guard', True))
     c.fw = fw
 
 
@@ -473,6 +476,7 @@ def main():
         except OSError: pass
     stacks = plan['stacks']; handle = plan.get('handle')
     CLEAN_LOOK = bool(plan.get('clean') or a.clean)
+    low = plan.get('captions') == 'low'  # big captions under the chin on raw shots (for a face that fills the frame)
     for l in (st['layout'] for st in stacks):
         if l not in LAYOUTS and l not in WEB: sys.exit(f"Unknown layout '{l}'. Use one of: {', '.join(LAYOUTS + sorted(WEB))}")
     hide = plan.get('hide', [])
@@ -516,10 +520,10 @@ def main():
                                 '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-b:a', '192k', '-shortest', '-movflags', '+faststart', a.dst], stdin=subprocess.PIPE)
     print('Pass 2: building the Crimson Stack look...', flush=True)
     bg_cache, art_cache, si = {}, {}, 0
-    wm = handle_img(handle.upper(), int(22 * S)) if handle else None
+    wm = handle_img(handle, int(24 * S)) if handle else None
     glyph_s = ig_glyph(int(42 * S)) if handle else None
     glyph_w, glyph_c = (ig_glyph(int(120 * S)), ig_glyph(int(120 * S), True)) if outro else (None, None)
-    hbig = handle_img(handle.upper(), int(30 * S)) if outro else None
+    hbig = handle_img(handle, int(32 * S)) if outro else None
     yy, xx = np.mgrid[0:H, 0:W].astype(np.float32)
     wipe_s = (xx - 0.7 * yy + 0.7 * H) / (W + 0.7 * H); wipe_band = ((xx - 0.7 * yy) / (250 * S)) % 2.0 < 0.8; del yy, xx
 
@@ -564,11 +568,15 @@ def main():
         if key not in art_cache:
             art_cache.clear()
             base = PAL['crimson'] if (L in CREAM_BG and not in_outro and not mode) else PAL['white']
-            art_cache[key] = StackArt(st, W, H, seg_face(st), base, web_caption_box(mode, W, H, S) if mode else None)
+            if mode: cbox = web_caption_box(mode, W, H, S)
+            elif low and (L == 'raw-room' or in_outro):
+                cbox = {'x0': W * 0.05, 'x1': W * 0.95, 'y0': H * 0.60, 'align': 'center', 'scale': 1.0, 'chars': 18, 'low': True}
+            else: cbox = None
+            art_cache[key] = StackArt(st, W, H, seg_face(st), base, cbox)
         for p in art_cache[key].items: ghost_in(c, p, t, o_cap if in_outro else 1.0)
 
         # handle watermark (opposite side to the captions), or the outro logo
-        if handle and mode:  # website layouts: top right, clear of the card
+        if handle and (mode or (low and not in_outro)):  # top right, clear of the card / low captions
             fx.comp(c, glyph_s, W - 66 * S - glyph_s.width / 2, 40 * S, 0.85)
             fx.comp(c, wm, W - 66 * S - wm.width / 2 if wm.width < 120 * S else W - 20 * S - wm.width, 40 * S + glyph_s.height + 6 * S, 0.85)
         elif handle and not in_outro:
@@ -579,8 +587,9 @@ def main():
         if in_outro:
             q = t - outro; pop = fx.ease_back(q / 0.3)
             g = glyph_c if (0.3 < q < 1.6 and int(q / 0.22) % 2 == 0) or q >= 1.6 else glyph_w
-            fx.place(c, g, W / 2, H * 0.62, max(0.01, pop), 0, 1.0)
-            fx.comp(c, hbig, W / 2 - hbig.width / 2, H * 0.62 + g.height * 0.6 + 8 * S, fx.clamp(q / 0.3))
+            gy = H * 0.885 if low else H * 0.62
+            fx.place(c, g, W / 2, gy, max(0.01, pop) * (0.75 if low else 1), 0, 1.0)
+            fx.comp(c, hbig, W / 2 - hbig.width / 2, gy + g.height * (0.45 if low else 0.6) + 8 * S, fx.clamp(q / 0.3))
 
         # stripe wipe on some background changes
         for tw in wipes:
