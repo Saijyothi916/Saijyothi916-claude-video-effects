@@ -31,6 +31,8 @@ LAYOUTS = [l['id'] for l in STYLE['layouts']]
 SEQUENCE = [l for l in STYLE['default_sequence'] if l not in ('outro', 'duotone')]
 CREAM_BG = {'cream-card', 'red-sun', 'plain-cream'}       # top of frame is cream -> crimson text
 NO_SPEAKER = {'blur-stripes'}
+WEB = {'web', 'web-full'}  # website walkthrough layouts, switched on by time from the plan's "web" block
+CLEAN_LOOK = False  # --clean: no blur, no duotone flash, no blurred card (natural look)
 
 _fp = lambda n: os.path.join(ROOT, 'fonts', n)
 FONT_FILES = {'sans': _fp('ArchivoBlack-Regular.ttf'), 'cond': _fp('Anton-Regular.ttf'),
@@ -152,14 +154,15 @@ def layout_lines(words):
 
 class StackArt:
     """Pre-rendered word images and their positions for one stack."""
-    def __init__(self, st, W, H, face, base_color):
+    def __init__(self, st, W, H, face, base_color, box=None):
         S = W / 1080; self.items = []; face_x, face_y, face_w = face
+        if box: S *= box.get('scale', 1.0)  # captions inside a box (website layouts): smaller, no head avoidance
         head_top, head_bot = face_y - 1.5 * face_w, face_y + 1.1 * face_w  # lines level with the head must fit beside it
         words = st['words']; lines = layout_lines(words)
         side = 'right' if face_x < W * 0.5 else 'left'
         centre = st['layout'] in NO_SPEAKER
         shadow = st['layout'] == 'raw-room'
-        y = H * 0.045; placed = []
+        y = box['y0'] if box else H * 0.045; placed = []
         for L in lines:
             kind = L['k']; size = size_of(kind, S)
             if kind in ('sans', 'outline'):  # short key words get bigger, like the reference ("META", "PAGE")
@@ -167,14 +170,15 @@ class StackArt:
                 size *= max(1.0, min(1.45, 6.5 / max(1, n)))
             f = font('sans' if kind in ('title', 'outline') else kind, size); sp = f.getlength(' ')
             widths = [f.getlength(words[i]['t']) for i in L['w']]; lw = sum(widths) + sp * (len(widths) - 1)
-            maxw = W * 0.88
-            if not centre and kind != 'title' and head_top < y + size and y < head_bot:
+            maxw = (box['x1'] - box['x0']) if box else W * 0.88
+            if not box and not centre and kind != 'title' and head_top < y + size and y < head_bot:
                 free = (W * 0.95 - (face_x + 0.8 * face_w)) if side == 'right' else ((face_x - 0.8 * face_w) - W * 0.06)
                 maxw = min(maxw, max(free, W * 0.22))
             if lw > maxw:  # shrink a line that would run off the frame
                 size *= maxw / lw; f = font('sans' if kind in ('title', 'outline') else kind, size); sp = f.getlength(' ')
                 widths = [f.getlength(words[i]['t']) for i in L['w']]; lw = sum(widths) + sp * (len(widths) - 1)
-            if centre: x = (W - lw) / 2
+            if box: x = box['x0'] if box['align'] == 'left' else (box['x0'] + box['x1'] - lw) / 2 if box['align'] == 'center' else box['x1'] - lw
+            elif centre: x = (W - lw) / 2
             elif kind == 'title' or side == 'left': x = W * 0.06
             else: x = W * 0.95 - lw
             cap = f.getbbox('H'); capH = cap[3] - cap[1]
@@ -198,7 +202,7 @@ def ghost_in(c, p, t, alpha=1.0):
     an = STYLE['captions']['animate']
     a = (an['from_opacity'] + (1 - an['from_opacity']) * e) * alpha
     im = p['im']
-    r = an['blur_px'] * S * (1 - e)
+    r = 0 if CLEAN_LOOK else an['blur_px'] * S * (1 - e)
     if r > 0.6: im = im.filter(ImageFilter.GaussianBlur(r))
     fx.comp(c, im, p['x'], p['y'] + an['rise_px'] * S * (1 - e), a, guard=True)
 
@@ -261,6 +265,119 @@ def handle_img(handle, size):
     return im
 
 
+
+# ---------------- website walkthrough ----------------
+class WebClip:
+    """Frames of the website screen recording, fetched by time (reads forward, re-opens only to jump back)."""
+    def __init__(self, path, w, h):
+        self.path, self.w, self.h = path, w, h
+        _, self.fps, self.dur, _, _ = fx.probe(path)
+        self.gen, self.idx, self.cur = None, -1, None
+
+    def _open(self, k):
+        vf = f'fps={self.fps},scale={self.w}:{self.h}:flags=lanczos,format=rgb24'
+        p = subprocess.Popen(['ffmpeg', '-v', 'error', '-ss', f'{k / self.fps:.3f}', '-i', self.path, '-vf', vf, '-f', 'rawvideo', '-'],
+                             stdout=subprocess.PIPE, bufsize=10 ** 8)
+        n = self.w * self.h * 3
+        def g():
+            try:
+                while True:
+                    b = p.stdout.read(n)
+                    if len(b) < n: break
+                    yield np.frombuffer(b, np.uint8).reshape(self.h, self.w, 3)
+            finally:
+                if p.poll() is None: p.kill()
+                p.stdout.close(); p.wait()
+        self.gen, self.idx = g(), k - 1
+
+    def get(self, wt):
+        k = int(fx.clamp(wt, 0, self.dur - 1.0 / self.fps) * self.fps)
+        if self.gen is None or k < self.idx or k - self.idx > self.fps * 3: self._open(k)
+        while self.idx < k:
+            nxt = next(self.gen, None)
+            if nxt is None: break
+            self.cur = nxt; self.idx += 1
+        return self.cur
+
+
+def web_time(web, t):
+    """Where the website recording should be at video time t: piecewise-linear through the sync anchors."""
+    pts = web.get('sync') or [[web['start'], 0.0], [web['end'], web['dur']]]
+    pts = sorted(pts)
+    if t <= pts[0][0]: return pts[0][1]
+    for (t0, w0), (t1, w1) in zip(pts, pts[1:]):
+        if t <= t1: return w0 + (w1 - w0) * (t - t0) / max(1e-6, t1 - t0)
+    return pts[-1][1]
+
+
+def split_amount(web, t, ramp=0.45):
+    """0 = website full screen, 1 = split (website card + you); eased ramps after each full-screen span."""
+    a = 1.0
+    for f0, f1 in web.get('full', []):
+        if f0 <= t < f1: a = 0.0
+        elif f1 <= t < f1 + ramp: a = min(a, (t - f1) / ramp)
+        elif f0 - ramp <= t < f0 and f0 > web['start'] + 0.01: a = min(a, (f0 - t) / ramp)
+    return fx.ease_inout(a)
+
+
+def web_rects(W, H, S):
+    """(x, y, w, h) of the website card: full screen and split. The website keeps its own proportions."""
+    ar = 1080 / 1920
+    fh = 1400 * S; full = ((W - fh * ar) / 2, 80 * S, fh * ar, fh)
+    sh_ = 1150 * S; split = (40 * S, 90 * S, sh_ * ar, sh_)
+    return full, split
+
+
+def web_caption_box(mode, W, H, S):
+    full, split = web_rects(W, H, S)
+    if mode == 'web-full':
+        return {'x0': 70 * S, 'x1': W - 70 * S, 'y0': full[1] + full[3] + 55 * S, 'align': 'center', 'scale': 0.72}
+    return {'x0': 44 * S, 'x1': 560 * S, 'y0': split[1] + split[3] + 70 * S, 'align': 'left', 'scale': 0.8}
+
+
+_rm = {}
+def round_mask(w, h, r, blur=0):
+    k = (w, h, r, blur)
+    if k not in _rm:
+        pad = int(blur * 2.5); m = Image.new('L', (w + 2 * pad, h + 2 * pad), 0)
+        ImageDraw.Draw(m).rounded_rectangle([pad, pad, pad + w - 1, pad + h - 1], r, fill=255)
+        if blur: m = m.filter(ImageFilter.GaussianBlur(blur))
+        _rm[k] = (np.asarray(m, np.float32)[..., None] / 255.0, pad)
+    return _rm[k]
+
+
+def paste(img, src, x, y, mask, alpha=1.0):
+    H, W = img.shape[:2]; h, w = mask.shape[:2]; x, y = int(round(x)), int(round(y))
+    x0, y0, x1, y1 = max(0, x), max(0, y), min(W, x + w), min(H, y + h)
+    if x1 <= x0 or y1 <= y0: return
+    m = mask[y0 - y:y1 - y, x0 - x:x1 - x] * alpha
+    s_ = src if np.ndim(src) == 1 else src[y0 - y:y1 - y, x0 - x:x1 - x]
+    img[y0:y1, x0:x1] = img[y0:y1, x0:x1] * (1 - m) + s_ * m
+
+
+def draw_card(img, web_rgb, rect, S):
+    """The website inside a rounded cream-framed card with a soft shadow."""
+    x, y, w, h = (int(round(v)) for v in rect); b = max(3, int(7 * S)); r = int(34 * S)
+    sm, pad = round_mask(w + 2 * b, h + 2 * b, r + b, blur=int(18 * S))
+    paste(img, np.zeros(3, np.float32), x - b - pad, y - b - pad + int(12 * S), sm, 0.45)
+    fm, _ = round_mask(w + 2 * b, h + 2 * b, r + b)
+    paste(img, F01['cream'], x - b, y - b, fm)
+    im = cv2.resize(web_rgb, (w, h), interpolation=cv2.INTER_AREA).astype(np.float32) / 255.0
+    wm_, _ = round_mask(w, h, r)
+    paste(img, im, x, y, wm_)
+
+
+def pip_speaker(bg, frame, m, face, W, H, S, alpha):
+    """You, cut out and scaled down into the lower right, with the cream halo, over the background."""
+    k = 0.56; fx_, fy_, _ = face
+    ox, oy = W * 0.80 - k * fx_, H * 0.745 - k * fy_
+    M = np.float32([[k, 0, ox], [0, k, oy]])
+    fr = cv2.warpAffine(frame, M, (W, H), flags=cv2.INTER_AREA, borderMode=cv2.BORDER_REPLICATE)
+    mm = cv2.warpAffine(m, M, (W, H), flags=cv2.INTER_LINEAR, borderValue=0)
+    # keep the body running off the bottom edge: below the original frame's bottom the mask stays as it was there
+    return cutout(bg, fr, mm * alpha, S), mm * alpha
+
+
 # ---------------- video ----------------
 def read(path, W, H, crop, fr):
     vf = (f'{crop},' if crop else '') + f'fps={fr},scale={W}:{H}:flags=bicubic,format=rgb24'
@@ -289,7 +406,14 @@ def main():
     ap.add_argument('--no-outro', action='store_true')
     ap.add_argument('--still', help='comma-separated seconds: save PNG check frames instead of a video')
     ap.add_argument('--width', type=int, default=1080)
+    ap.add_argument('--words', help='use this words.json instead of transcribing (e.g. from crimson_prep.py)')
+    ap.add_argument('--prep', help='<out>.prep.json from crimson_prep.py (spans where the speaker must be hidden)')
+    ap.add_argument('--web', help='website screen recording to show as a walkthrough card')
+    ap.add_argument('--web-start', type=float, help='video second the walkthrough starts')
+    ap.add_argument('--web-end', type=float, help='video second the walkthrough ends (the whole recording plays in between)')
+    ap.add_argument('--clean', action='store_true', help='natural look: no blur, no duotone flash, no blurred card')
     a = ap.parse_args()
+    global CLEAN_LOOK
 
     fr, fps, dur, sw, sh = fx.probe(a.src)
     crop = None
@@ -302,20 +426,37 @@ def main():
         plan = json.load(open(a.plan))
         if a.handle: plan['handle'] = a.handle
     else:
-        plan = build_plan(transcribe(a.src), dur, a)
+        words = [w for w in json.load(open(a.words)) if CLEAN.sub('', w['w'])] if a.words else transcribe(a.src)
+        plan = build_plan(words, dur, a)
+        plan['clean'] = a.clean
+        if a.prep: plan['hide'] = json.load(open(a.prep)).get('hide', [])
+        if a.web:
+            ws, we = a.web_start or 0.0, a.web_end or dur
+            plan['web'] = {'path': os.path.abspath(a.web), 'start': ws, 'end': we, 'full': [], 'sync': []}
+            for st in plan['stacks']:
+                if ws <= st['start'] < we: st['layout'] = 'web'
         pj = os.path.splitext(a.src)[0] + '_crimson.json'
         try:
             json.dump(plan, open(pj, 'w'), indent=1, ensure_ascii=False); print('Plan saved:', pj, flush=True)
         except OSError: pass
     stacks = plan['stacks']; handle = plan.get('handle')
+    CLEAN_LOOK = bool(plan.get('clean') or a.clean)
     for l in (st['layout'] for st in stacks):
-        if l not in LAYOUTS: sys.exit(f"Unknown layout '{l}'. Use one of: {', '.join(LAYOUTS)}")
+        if l not in LAYOUTS and l not in WEB: sys.exit(f"Unknown layout '{l}'. Use one of: {', '.join(LAYOUTS + sorted(WEB))}")
+    hide = plan.get('hide', [])
+    web = plan.get('web'); webclip = None
+    if web:
+        full_r, split_r = web_rects(W, H, S)
+        webclip = WebClip(web['path'], int(round(full_r[2])), int(round(full_r[3])))
+        web['dur'] = webclip.dur
+        print(f"Website walkthrough: {web['start']:.1f}s to {web['end']:.1f}s, whole {webclip.dur:.1f}s recording", flush=True)
 
     # layout changes, stripe wipes (every 10 s or so) and the outro
     changes = [st['start'] for i, st in enumerate(stacks) if i and st['layout'] != stacks[i - 1]['layout']]
     wipes, last = [], -99.0
     for t in changes:
-        if t - last >= 10 and t > 6: wipes.append(t); last = t
+        if t - last >= 10 and t > 6 and not (web and web['start'] - 3 < t < web['end']): wipes.append(t); last = t
+    if web: wipes = sorted(wipes + [web['start']])
     outro = dur - 2.5 if handle and not a.no_outro and dur > 8 else None
 
     stills = sorted({int(round(float(s) * fps)) for s in a.still.split(',')}) if a.still else None
@@ -363,25 +504,40 @@ def main():
         c = fx.Ctx(); c.W, c.H, c.t = W, H, t
         c.fx, c.fy, c.fw = sm[min(i, nfr - 1)]
         in_outro = outro is not None and t >= outro
-        if in_outro or L == 'raw-room':
+        hidden = any(h0 <= t < h1 for h0, h1 in hide)
+        mode = None
+        if web and web['start'] <= t < web['end'] and not in_outro:
+            amt = split_amount(web, t); mode = 'web' if amt >= 0.5 else 'web-full'
+            rect = tuple(f + (s_ - f) * amt for f, s_ in zip(full_r, split_r))
+            bg = np.empty((H, W, 3), np.float32); bg[:] = F01['crimson']
+            spk = 0.0 if hidden else amt
+            if spk > 0.01: img, c.m = pip_speaker(bg, img, m, seg_face(st), W, H, S, spk)
+            else: img = bg; c.m = np.zeros((H, W), np.float32)
+            draw_card(img, webclip.get(web_time(web, t)), rect, S)
+            c.fx, c.fy, c.fw = W * 0.80, H * 0.745, c.fw * 0.56
+        elif in_outro or L == 'raw-room':
             c.m = m
         else:
             if si not in bg_cache: bg_cache.clear(); bg_cache[si] = make_bg(L, W, H, seg_face(st))
             if L in NO_SPEAKER: img = bg_cache[si].copy(); c.m = np.zeros((H, W), np.float32)
             else: img = cutout(bg_cache[si], img, m, S); c.m = m
-            if L == 'stripes' and t - st['start'] < 0.2 and (si == 0 or stacks[si - 1]['layout'] != 'stripes'): img = duotone(img)
+            if L == 'stripes' and not CLEAN_LOOK and t - st['start'] < 0.2 and (si == 0 or stacks[si - 1]['layout'] != 'stripes'): img = duotone(img)
         if in_outro: img = img * STYLE['outro']['darken_to']
         c.img = img
 
         # captions
-        if si not in art_cache:
+        key = (si, mode)
+        if key not in art_cache:
             art_cache.clear()
-            base = PAL['crimson'] if (L in CREAM_BG and not in_outro) else PAL['white']
-            art_cache[si] = StackArt(st, W, H, seg_face(st), base)
-        for p in art_cache[si].items: ghost_in(c, p, t, STYLE['outro']['caption_opacity'] if in_outro else 1.0)
+            base = PAL['crimson'] if (L in CREAM_BG and not in_outro and not mode) else PAL['white']
+            art_cache[key] = StackArt(st, W, H, seg_face(st), base, web_caption_box(mode, W, H, S) if mode else None)
+        for p in art_cache[key].items: ghost_in(c, p, t, STYLE['outro']['caption_opacity'] if in_outro else 1.0)
 
         # handle watermark (opposite side to the captions), or the outro logo
-        if handle and not in_outro:
+        if handle and mode:  # website layouts: top right, clear of the card
+            fx.comp(c, glyph_s, W - 66 * S - glyph_s.width / 2, 40 * S, 0.85)
+            fx.comp(c, wm, W - 66 * S - wm.width / 2 if wm.width < 120 * S else W - 20 * S - wm.width, 40 * S + glyph_s.height + 6 * S, 0.85)
+        elif handle and not in_outro:
             right = seg_face(st)[0] >= W * 0.5
             gx = W * 0.88 if right else W * 0.07; gy = H * 0.60
             fx.comp(c, glyph_s, gx - glyph_s.width / 2 + (0 if right else glyph_s.width / 2), gy, 0.85)
