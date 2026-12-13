@@ -159,3 +159,22 @@ Options: `--title "Bali.|Upload"` (custom opening title), `--no-title`,
 `--layouts red-card,raw-room,...` (your own background order), `--hold 2.5`
 (min seconds per background), `--max-words 6` (words per stack), `--no-outro`.
 Wide (landscape) videos are centre-cropped to 9:16.
+
+## 10. Several clips, mixed languages, a website walkthrough
+
+```bash
+# join clips, tighten long pauses, clean the voice (-14 LUFS), light picture clean-up
+.venv/bin/python scripts/crimson_prep.py joined.mp4 part1.mp4 part2.mp4 --bad part1.mp4=28.33
+# mixed-language speech (e.g. Telugu + English): caption with the exact script, timed to the audio
+.venv/bin/python scripts/align_script.py script.txt joined.words.json captions.words.json
+# render with the website recording: full screen first, then a split card with you in the corner
+.venv/bin/python scripts/crimson_stack.py joined.mp4 out.mp4 --words captions.words.json \
+    --prep joined.prep.json --web site.mp4 --web-start 25.3 --web-end 53.9 --clean --handle @me
+```
+
+- `--bad clip=second` keeps the audio after that point but hides the broken picture (the website
+  plays full screen there).
+- In the plan, `web.full` lists full-screen spans and `web.sync` pairs `[video second, website second]`
+  so sections appear as you mention them. The whole recording always plays; nothing is skipped.
+- `--clean`: no blur, no duotone flash, no blurred card. `plan.outro` sets `duration` and
+  `caption_opacity`.
