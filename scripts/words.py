@@ -18,7 +18,7 @@ except ImportError:
         from faster_whisper import WhisperModel
     except ImportError:
         print('Installing the transcriber (one time, about 1 minute)...', flush=True)
-        subprocess.run([sys.executable, '-m', 'pip', 'install', '-q', 'faster-whisper'], check=True)
+        subprocess.run([sys.executable, '-m', 'pip', 'install', '-q', 'faster-whisper', 'av<16'], check=True)
         from faster_whisper import WhisperModel
     model = WhisperModel(os.environ.get('WHISPER_MODEL', 'base'), device='cpu', compute_type='int8')
     segs, _ = model.transcribe(src, word_timestamps=True, vad_filter=True)

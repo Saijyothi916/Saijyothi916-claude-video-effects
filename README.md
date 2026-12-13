@@ -50,6 +50,16 @@ Claude checks a few frames first, fixes anything that covers your face, then ren
 
 You can stack effects in one go: *"Add locked-on from 6 to 10s, then orbit from 10 to 13s, then a reject stamp on 'no'."*
 
+## Saved style: Crimson Stack
+
+A full podcast-reel look in one command: you cut out onto red and cream graphic backgrounds, raw room shots mixed in, and stacked word-by-word captions in heavy bold + script that pop in as you speak. Plus a handle watermark and an Instagram outro.
+
+```
+/effects crimson-stack on this video, handle @myhandle
+```
+
+Spec: [`styles/crimson-stack/STYLE.md`](styles/crimson-stack/STYLE.md) · Prompts: [`styles/crimson-stack/PROMPT.md`](styles/crimson-stack/PROMPT.md) · Renderer: `scripts/crimson_stack.py`
+
 ## The 51 effects
 
 | # | Type this | What happens |

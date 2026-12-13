@@ -107,9 +107,15 @@ Full-reel looks saved from reference videos. Each folder has a `STYLE.md` (the s
 
 When the user asks for a saved style by name, read its `STYLE.md` first and follow it. Use `scripts/words.py` for the word timings.
 
+**Crimson Stack has its own renderer**, `scripts/crimson_stack.py` (it does the cutout, backgrounds, captions, watermark and outro in one go):
+1. Check frames: `.venv/bin/python scripts/crimson_stack.py <video> <folder>/check.png --handle <@handle> --still 2,8,15,25`. Look at them: captions must not cover the face, words must be spelled right.
+2. The first run writes `<video-name>_crimson.json`. Fix misheard words (`t`), word looks (`k`: title/sans/script/outline, `a`: teal) or a stack's `layout` there, then pass `--plan <that json>`.
+3. Render: `.venv/bin/python scripts/crimson_stack.py <video> <video-name>_crimson.mp4 --handle <@handle> --plan <json>`. Audio is kept.
+Ask for their handle if they did not give one (it is the watermark and the outro). Options: `--title "Line1|Line2"`, `--no-title`, `--layouts a,b,c`, `--hold`, `--max-words`, `--no-outro`.
+
 ## Rules
 - Never cover the face. Everything either goes behind the person or avoids the face by itself; if a check frame still shows text over the face, move it (`x`, `y`) or shorten the text.
 - Effects run in the order listed. Put camera effects (`locked-on`, `lean-in`, `spotlight`) first when they overlap others.
 - Zoom never goes past 2x, so the video stays sharp.
-- This skill adds visuals only. Sound effects and captions are up to the user (CapCut works well).
+- This skill adds visuals only (the Crimson Stack renderer also adds captions). Sound effects are up to the user (CapCut works well).
 - These are starter versions. Be honest about that if the user compares them to a reel they saw.

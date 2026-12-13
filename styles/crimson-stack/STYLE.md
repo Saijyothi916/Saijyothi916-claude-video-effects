@@ -7,6 +7,7 @@ between a heavy sans and a bold italic script. That mix is what gives the style 
 
 Use it for: talking-head clips, podcast cut-downs, interview snippets, "advice" reels.
 Machine-readable tokens are in [`style.json`](style.json).
+**Renderer:** `scripts/crimson_stack.py` makes the whole look automatically (see section 9).
 
 ---
 
@@ -60,8 +61,8 @@ A good default order for a 30 to 40 s reel:
 ### Typefaces
 - **Heavy sans**: a black-weight grotesk. Repo font: `fonts/ArchivoBlack-Regular.ttf`
   (Inter Black / Helvetica Black also fit).
-- **Script**: a bold, upright-to-slightly-slanted brush script. Suggested:
-  **Lobster** (Google Fonts, OFL). Repo fallback: `fonts/PlayfairDisplay-Italic.ttf`.
+- **Script**: a bold, upright-to-slightly-slanted brush script: **Lobster**
+  (`fonts/Lobster-Regular.ttf`, OFL). Fallback: `fonts/PlayfairDisplay-Italic.ttf`.
 - **Outline**: the heavy sans with **no fill and a 4 to 6 px stroke**. Used for a
   repeated word (e.g. `UPLOAD` / `UPLOAD` / `UPLOAD`) and for list markers (`A.` `2.`).
 
@@ -133,3 +134,28 @@ A good default order for a 30 to 40 s reel:
 - [ ] Face never covered
 - [ ] Handle watermark on screen the whole time
 - [ ] Dimmed outro with the Instagram logo and handle
+
+## 9. Render it automatically
+
+`scripts/crimson_stack.py` builds the whole reel from a raw talking-head video
+(run `bash scripts/setup.sh` once first).
+
+```bash
+# 1. quick check frames (PNG), to look before the full render
+.venv/bin/python scripts/crimson_stack.py my.mp4 check.png --handle @me --still 2,8,15
+
+# 2. full render -> keeps your audio
+.venv/bin/python scripts/crimson_stack.py my.mp4 my_crimson.mp4 --handle @me
+```
+
+The first run transcribes the words and saves **`my_crimson.json`** next to the video.
+Edit it and re-render with `--plan my_crimson.json` to:
+- fix a misheard word (`"t"`), or move it (`"s"` = second it appears),
+- change a word's look: `"k"`: `title` / `sans` / `script` / `outline`, `"a": true` for teal,
+- change a stack's background: `"layout"`: `red-card`, `cream-card`, `red-sun`,
+  `white-sun`, `plain-red`, `plain-cream`, `stripes`, `blur-stripes`, `raw-room`.
+
+Options: `--title "Bali.|Upload"` (custom opening title), `--no-title`,
+`--layouts red-card,raw-room,...` (your own background order), `--hold 2.5`
+(min seconds per background), `--max-words 6` (words per stack), `--no-outro`.
+Wide (landscape) videos are centre-cropped to 9:16.
