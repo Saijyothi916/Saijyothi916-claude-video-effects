@@ -1,7 +1,7 @@
 import { Composition } from "remotion";
 import { KIT_FPS, ReelCover, ReelKit, reelCoverDefaults, reelKitDefaults, reelKitMetadata } from "./ReelKit";
 import { GEN } from "./gen/registry";
-import { ReelBottle } from "./bottle/ReelBottle";
+import { ReelBottle, ReelBottleCover } from "./bottle/ReelBottle";
 
 // Created by kit.py new. The kit (src/ReelKit.tsx, src/kit/) is updated by kit.py update; this file is yours.
 export const RemotionRoot: React.FC = () => {
@@ -24,6 +24,7 @@ export const RemotionRoot: React.FC = () => {
       <Composition id="ReelCover" component={ReelCover} durationInFrames={1} fps={KIT_FPS} width={1080} height={1920}
         defaultProps={reelCoverDefaults} />
       <Composition id="ReelBottle" component={ReelBottle} durationInFrames={1359} fps={30} width={1080} height={1920} />
+      <Composition id="ReelBottleCover" component={ReelBottleCover} durationInFrames={1} fps={30} width={1080} height={1920} />
       {/* Code scenes for B-roll (codescene.py scaffold / render) */}
       {GEN.map((g) => (
         <Composition key={g.id} id={g.id} component={g.component} durationInFrames={g.durationInFrames} fps={30} width={1080} height={1920} />

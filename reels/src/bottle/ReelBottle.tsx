@@ -646,3 +646,37 @@ export const ReelBottle: React.FC = () => {
     </AbsoluteFill>
   );
 };
+
+// ---------- cover / thumbnail (a still). Text stays inside the 3:4 grid crop (y 240–1680) ----------
+export const ReelBottleCover: React.FC = () => (
+  <AbsoluteFill style={{ background: "#000", fontFamily: FONT }}>
+    <AbsoluteFill style={{ transform: "scale(1.04)", transformOrigin: "540px 560px" }}>
+      <OffthreadVideo src={staticFile("bottle/final.mp4")} startFrom={1356} />
+    </AbsoluteFill>
+    <AbsoluteFill style={{ background: "linear-gradient(180deg, rgba(0,0,0,0) 40%, rgba(5,12,30,0.78) 60%, rgba(5,12,30,0.92) 100%)" }} />
+    <div style={{ position: "absolute", left: 60, top: 300, display: "flex", alignItems: "center", gap: 12 }}>
+      <div style={{ width: 8, height: 34, borderRadius: 4, background: C.accent }} />
+      <div style={{ fontSize: 32, fontWeight: 800, letterSpacing: "0.2em", color: "#fff" }}>JYO ANALYTICS</div>
+    </div>
+    <div style={{ position: "absolute", left: 60, right: 60, top: 1040, display: "flex", flexDirection: "column", gap: 14 }}>
+      <div style={{ alignSelf: "flex-start", fontSize: 30, fontWeight: 800, letterSpacing: "0.16em", color: C.ink, background: "#fff", borderRadius: 12, padding: "6px 16px" }}>
+        MARKETING TIP 💡
+      </div>
+      <div style={{ fontSize: 92, fontWeight: 900, color: "#fff", lineHeight: 1.02 }}>
+        Don't sell <span style={{ position: "relative" }}>products
+          <span style={{ position: "absolute", left: -6, right: -6, top: "54%", height: 10, background: C.bad, borderRadius: 5, transform: "rotate(-3deg)" }} />
+        </span>
+      </div>
+      <div style={{ display: "flex", alignItems: "center", gap: 24 }}>
+        <div style={{ fontSize: 112, fontWeight: 900, color: C.ink, background: C.accent, borderRadius: 22, padding: "0 26px", lineHeight: 1.12 }}>SELL SOLUTIONS</div>
+      </div>
+      <div style={{ fontSize: 40, fontWeight: 800, color: "rgba(255,255,255,0.85)", marginTop: 6 }}>
+        వాటర్ bottle example తో 💧
+      </div>
+    </div>
+    <div style={{ position: "absolute", right: 70, top: 640, transform: "rotate(10deg)" }}>
+      <Bottle h={330} cold={1} />
+      <div style={{ position: "absolute", left: -40, top: -10, fontSize: 56 }}>❄️</div>
+    </div>
+  </AbsoluteFill>
+);
