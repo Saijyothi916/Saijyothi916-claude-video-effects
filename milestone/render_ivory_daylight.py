@@ -212,15 +212,15 @@ R.BOW_INNER = [0.52, 0.42, 0.30]
 
 
 def cam_ivory(t):
-    wide = dict(lx=PCX, ly=PCY - 60, sc=0.60 + 0.06 * ease_io(t / 5.3), rot=-6 + 2.5 * ease_io(t / 5.3),
-                tilt=26, scx=540, scy=1090)
+    wide = dict(lx=PCX, ly=PCY - 60, sc=0.63, rot=-4.5, tilt=26, scx=540, scy=1090)  # static opening shot
     k = ease_io(seg(t, *T_MOVE))
     tt = max(0.0, t - T_MOVE[1])
     close = dict(lx=PCX, ly=PCY + 10, sc=1.03 + 0.03 * ease_io(tt / 7.5), rot=-2.0 + 0.5 * math.sin(tt * 0.45),
                  tilt=10, scx=540, scy=975)
     p = {kk: wide[kk] * (1 - k) + close[kk] * k for kk in wide}
-    p["scx"] += 3 * math.sin(t * 0.8)
-    p["scy"] += 4 * math.sin(t * 0.6 + 1)
+    # gentle drift only once the camera is in close
+    p["scx"] += 3 * math.sin(t * 0.8) * k
+    p["scy"] += 4 * math.sin(t * 0.6 + 1) * k
     return p
 
 
