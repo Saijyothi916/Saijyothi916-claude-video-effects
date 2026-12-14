@@ -225,10 +225,10 @@ def satin(u, v, phase):
     crease = 0.86 + 0.14 * np.sin(v * 0.021 + phase * 1.3)
     spec = np.exp(-(((u - fold - 0.22) / 0.13) ** 2)) * (0.55 + 0.25 * np.sin(v * 0.013 + phase))
     edge = np.clip((np.abs(u) - 0.84) / 0.16, 0, 1)
-    base = np.stack([0.50 + 0.38 * shade, 0.025 + 0.05 * shade, 0.06 + 0.07 * shade], -1)
+    base = np.stack([0.42 + 0.55 * shade, 0.26 + 0.48 * shade, 0.05 + 0.20 * shade], -1)
     base *= (crease * (1 - 0.55 * edge))[..., None]
     sel = np.exp(-(((np.abs(u) - 0.90) / 0.03) ** 2))[..., None]  # selvedge sheen
-    rgb = base + spec[..., None] * np.array([1.0, 0.62, 0.60]) * 0.75 + sel * np.array([0.35, 0.10, 0.10])
+    rgb = base + spec[..., None] * np.array([1.0, 0.93, 0.75]) * 0.60 + sel * np.array([0.30, 0.22, 0.08])
     return np.clip(rgb, 0, 1)
 
 def ribbon_piece(layer_rgb, layer_a, axis, fixed, free, center, t, p, sign, phase):
@@ -317,7 +317,7 @@ def draw_bow(lr, la, cx, cy, p, t):
 
     def inner_shade(lx, ly):
         g = np.clip(lx / (L + 1e-3), 0, 1)[..., None]
-        return np.array([0.20, 0.01, 0.03]) * (0.6 + 0.6 * g)
+        return np.array([0.30, 0.18, 0.04]) * (0.6 + 0.6 * g)
 
     # tails
     for side in (-1, 1):
@@ -616,9 +616,12 @@ def main():
             for f, buf in zip(frames, pool.imap(render, frames)):
                 Image.frombytes("RGB", (W, H), buf).save(f"{out}_{f:03d}.png")
         return
+    from audio_100_followers import make_audio
+    wav = out + ".wav"
+    make_audio(wav, DUR)
     ff = subprocess.Popen(
         ["ffmpeg", "-y", "-v", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", str(FPS),
-         "-i", "-", "-f", "lavfi", "-i", "anullsrc=r=48000:cl=stereo", "-shortest",
+         "-i", "-", "-i", wav, "-shortest",
          "-c:v", "libx264", "-preset", "slow", "-crf", "16", "-pix_fmt", "yuv420p", "-profile:v", "high",
          "-c:a", "aac", "-b:a", "128k", "-movflags", "+faststart", out], stdin=subprocess.PIPE)
     with Pool(os.cpu_count(), initializer=init, initargs=(shot,)) as pool:
@@ -628,6 +631,7 @@ def main():
                 print(f"frame {n}/{N}", flush=True)
     ff.stdin.close()
     ff.wait()
+    os.remove(wav)
 
 if __name__ == "__main__":
     main()
