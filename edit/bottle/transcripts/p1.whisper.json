@@ -1,0 +1,134 @@
+{
+ "language_code": "te",
+ "text": "మీరు ఒక వాటర్ బట్ల్ అమ్ముతునార్ అనుకొండి. ఇంస్టేగ్రామ్ లో రోజు వాటర్ బట్ల్ అవిలేబ్ల్, ఓడర్ నావ్ అన్ని పోస్టేస్తే కస్టమర్",
+ "words": [
+  {
+   "text": "మీరు",
+   "start": 0.0,
+   "end": 0.66,
+   "type": "word",
+   "p": 0.94
+  },
+  {
+   "text": "ఒక",
+   "start": 0.66,
+   "end": 0.98,
+   "type": "word",
+   "p": 0.939
+  },
+  {
+   "text": "వాటర్",
+   "start": 0.98,
+   "end": 1.54,
+   "type": "word",
+   "p": 0.936
+  },
+  {
+   "text": "బట్ల్",
+   "start": 1.54,
+   "end": 1.88,
+   "type": "word",
+   "p": 0.861
+  },
+  {
+   "text": "అమ్ముతునార్",
+   "start": 1.88,
+   "end": 2.58,
+   "type": "word",
+   "p": 0.945
+  },
+  {
+   "text": "అనుకొండి.",
+   "start": 2.58,
+   "end": 3.02,
+   "type": "word",
+   "p": 0.92
+  },
+  {
+   "text": "ఇంస్టేగ్రామ్",
+   "start": 3.04,
+   "end": 4.04,
+   "type": "word",
+   "p": 0.944
+  },
+  {
+   "text": "లో",
+   "start": 4.04,
+   "end": 4.16,
+   "type": "word",
+   "p": 0.78
+  },
+  {
+   "text": "రోజు",
+   "start": 4.16,
+   "end": 4.44,
+   "type": "word",
+   "p": 0.955
+  },
+  {
+   "text": "వాటర్",
+   "start": 4.44,
+   "end": 5.24,
+   "type": "word",
+   "p": 0.981
+  },
+  {
+   "text": "బట్ల్",
+   "start": 5.24,
+   "end": 5.6,
+   "type": "word",
+   "p": 0.993
+  },
+  {
+   "text": "అవిలేబ్ల్,",
+   "start": 5.6,
+   "end": 6.18,
+   "type": "word",
+   "p": 0.93
+  },
+  {
+   "text": "ఓడర్",
+   "start": 6.18,
+   "end": 6.92,
+   "type": "word",
+   "p": 0.911
+  },
+  {
+   "text": "నావ్",
+   "start": 6.92,
+   "end": 7.3,
+   "type": "word",
+   "p": 0.984
+  },
+  {
+   "text": "అన్ని",
+   "start": 7.3,
+   "end": 7.74,
+   "type": "word",
+   "p": 0.865
+  },
+  {
+   "text": "పోస్టేస్తే",
+   "start": 7.74,
+   "end": 8.52,
+   "type": "word",
+   "p": 0.928
+  },
+  {
+   "text": "కస్టమర్",
+   "start": 8.52,
+   "end": 26.98,
+   "type": "word",
+   "p": 0.965
+  }
+ ],
+ "source": "p1.mp4",
+ "source_identity": {
+  "path": "/home/user/Saijyothi916-claude-video-effects/edit/bottle/src/p1.mp4",
+  "size": 26172850,
+  "mtime_ns": 1797233895915652639
+ },
+ "model": "faster-whisper large-v3 int8",
+ "timeline": "video",
+ "audio_offset": 0.0
+}

@@ -1,0 +1,300 @@
+{
+"language_code": "te",
+"text": "చేయండి. Customer reviews and real product videos share చేయండి. Price and details కోసం DM చేయండి అని చెప్పండి. చూశారా? కేవలం bottle అమ్మడం కాదు… Customer problem కి solution చూపిస్తున్నారు! Don't just sell a product. Show people why they need it. మీ business కోసం ఇలాంటి selling content ideas కావాలంటే Comment చేయండి \"SELL\"",
+"words": [
+{
+"text": "చేయండి.",
+"start": 0.0,
+"end": 0.39,
+"type": "word"
+},
+{
+"text": "Customer",
+"start": 0.8,
+"end": 1.16,
+"type": "word"
+},
+{
+"text": "reviews",
+"start": 1.16,
+"end": 1.6,
+"type": "word"
+},
+{
+"text": "and",
+"start": 1.6,
+"end": 1.84,
+"type": "word"
+},
+{
+"text": "real",
+"start": 1.84,
+"end": 2.16,
+"type": "word"
+},
+{
+"text": "product",
+"start": 2.16,
+"end": 2.54,
+"type": "word"
+},
+{
+"text": "videos",
+"start": 2.54,
+"end": 3.08,
+"type": "word"
+},
+{
+"text": "share",
+"start": 3.08,
+"end": 3.42,
+"type": "word"
+},
+{
+"text": "చేయండి.",
+"start": 3.42,
+"end": 3.89,
+"type": "word"
+},
+{
+"text": "Price",
+"start": 4.33,
+"end": 4.74,
+"type": "word"
+},
+{
+"text": "and",
+"start": 4.74,
+"end": 4.84,
+"type": "word"
+},
+{
+"text": "details",
+"start": 4.84,
+"end": 5.3,
+"type": "word"
+},
+{
+"text": "కోసం",
+"start": 5.3,
+"end": 5.66,
+"type": "word"
+},
+{
+"text": "DM",
+"start": 5.66,
+"end": 6.14,
+"type": "word"
+},
+{
+"text": "చేయండి",
+"start": 6.14,
+"end": 6.5,
+"type": "word"
+},
+{
+"text": "అని",
+"start": 6.5,
+"end": 6.7,
+"type": "word"
+},
+{
+"text": "చెప్పండి.",
+"start": 6.7,
+"end": 7.25,
+"type": "word"
+},
+{
+"text": "చూశారా?",
+"start": 7.68,
+"end": 8.17,
+"type": "word"
+},
+{
+"text": "కేవలం",
+"start": 8.55,
+"end": 8.98,
+"type": "word"
+},
+{
+"text": "bottle",
+"start": 8.98,
+"end": 9.38,
+"type": "word"
+},
+{
+"text": "అమ్మడం",
+"start": 9.38,
+"end": 9.76,
+"type": "word"
+},
+{
+"text": "కాదు…",
+"start": 9.76,
+"end": 10.06,
+"type": "word"
+},
+{
+"text": "Customer",
+"start": 10.47,
+"end": 10.9,
+"type": "word"
+},
+{
+"text": "problem",
+"start": 10.9,
+"end": 11.3,
+"type": "word"
+},
+{
+"text": "కి",
+"start": 11.3,
+"end": 11.63,
+"type": "word"
+},
+{
+"text": "solution",
+"start": 11.87,
+"end": 12.3,
+"type": "word"
+},
+{
+"text": "చూపిస్తున్నారు!",
+"start": 12.3,
+"end": 13.05,
+"type": "word"
+},
+{
+"text": "Don't",
+"start": 13.55,
+"end": 13.92,
+"type": "word"
+},
+{
+"text": "just",
+"start": 13.92,
+"end": 14.34,
+"type": "word"
+},
+{
+"text": "sell",
+"start": 14.34,
+"end": 14.6,
+"type": "word"
+},
+{
+"text": "a",
+"start": 14.6,
+"end": 14.7,
+"type": "word"
+},
+{
+"text": "product.",
+"start": 14.7,
+"end": 15.12,
+"type": "word"
+},
+{
+"text": "Show",
+"start": 15.57,
+"end": 15.75,
+"type": "word"
+},
+{
+"text": "people",
+"start": 15.75,
+"end": 16.24,
+"type": "word"
+},
+{
+"text": "why",
+"start": 16.43,
+"end": 16.78,
+"type": "word"
+},
+{
+"text": "they",
+"start": 16.78,
+"end": 16.94,
+"type": "word"
+},
+{
+"text": "need",
+"start": 16.94,
+"end": 17.2,
+"type": "word"
+},
+{
+"text": "it.",
+"start": 17.2,
+"end": 17.49,
+"type": "word"
+},
+{
+"text": "మీ",
+"start": 17.95,
+"end": 18.1,
+"type": "word"
+},
+{
+"text": "business",
+"start": 18.1,
+"end": 18.5,
+"type": "word"
+},
+{
+"text": "కోసం",
+"start": 18.5,
+"end": 18.92,
+"type": "word"
+},
+{
+"text": "ఇలాంటి",
+"start": 18.92,
+"end": 19.48,
+"type": "word"
+},
+{
+"text": "selling",
+"start": 19.48,
+"end": 19.86,
+"type": "word"
+},
+{
+"text": "content",
+"start": 19.86,
+"end": 20.26,
+"type": "word"
+},
+{
+"text": "ideas",
+"start": 20.26,
+"end": 20.68,
+"type": "word"
+},
+{
+"text": "కావాలంటే",
+"start": 20.68,
+"end": 21.4,
+"type": "word"
+},
+{
+"text": "Comment",
+"start": 21.77,
+"end": 22.12,
+"type": "word"
+},
+{
+"text": "చేయండి",
+"start": 22.12,
+"end": 22.54,
+"type": "word"
+},
+{
+"text": "\"SELL\"",
+"start": 22.54,
+"end": 23.09,
+"type": "word"
+}
+]
+}

@@ -3,3 +3,8 @@ __pycache__/
 *.pyc
 .DS_Store
 scripts/fx_private.py
+*.mp4
+*.wav
+edit/*/src/
+reels/out/
+edit/*/clips/
