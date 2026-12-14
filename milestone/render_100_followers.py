@@ -217,6 +217,7 @@ def heart_sprite(size):
 
 # ---------------------------------------------------------------- ribbon
 RW = 118  # ribbon width
+BOW_INNER = [0.30, 0.18, 0.04]  # colour inside the bow loops
 
 def satin(u, v, phase):
     """Satin shading. u in [-1,1] across, v along (px). Returns rgb."""
@@ -317,7 +318,7 @@ def draw_bow(lr, la, cx, cy, p, t):
 
     def inner_shade(lx, ly):
         g = np.clip(lx / (L + 1e-3), 0, 1)[..., None]
-        return np.array([0.30, 0.18, 0.04]) * (0.6 + 0.6 * g)
+        return np.array(BOW_INNER) * (0.6 + 0.6 * g)
 
     # tails
     for side in (-1, 1):
