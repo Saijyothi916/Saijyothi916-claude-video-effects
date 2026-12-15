@@ -43,7 +43,10 @@ def proc(args):
     bl = cv2.GaussianBlur(up, (0, 0), 1.3)
     up = up + (up - bl) * (0.55 + 0.35 * m)
     # soft warm-white key light on face (BGR)
-    up = up * (1 + 0.13 * m) + m * np.array([4, 9, 13], np.float32)
+    # neutral white key light + gentle de-orange on the face
+    lum = (up * np.array([0.114, 0.587, 0.299], np.float32)).sum(2, keepdims=True)
+    up = up + (lum - up) * (0.12 * m)
+    up = up * (1 + 0.11 * m) + m * np.array([9, 8, 7], np.float32)
     return np.clip(up, 0, 255).astype(np.uint8).tobytes()
 
 if __name__ == '__main__':
