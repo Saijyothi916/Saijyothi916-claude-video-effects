@@ -38,7 +38,7 @@ def win(t, a, b, f=0.2):  # fade in/out window
 
 # ---------------------------------------------------------------- layout
 SPLIT_IN, SPLIT_OUT = (10.75, 11.25), (42.15, 42.6)
-SHIFT = 250          # how far the presenter moves up in split mode
+SHIFT = 300          # how far the presenter moves up in split mode
 PANEL_Y = 800        # top of the dark workbench panel in split mode
 CARD = (36, PANEL_Y + 22, W - 36, PANEL_Y + 22 + 850)
 
@@ -356,13 +356,13 @@ def limit_chip(frame, t):
     d.rounded_rectangle([490, 56, 545, 116], 10, fill=(255, 226, 150))
     d.text((502, 62), q, font=fchip, fill=(190, 84, 10))
     lay.putalpha(lay.getchannel('A').point(lambda v: int(v * al)))
-    frame.alpha_composite(lay, (W // 2 - 350, 1040 + int((1 - al) * 30)))
+    frame.alpha_composite(lay, (W // 2 - 350, 1130 + int((1 - al) * 30)))
 
 # ---------------------------------------------------------------- main loop
 def render(base, out, only=None):
     dur = float(subprocess.check_output(['ffprobe', '-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', base]))
     n = int(dur * FPS)
-    rd = subprocess.Popen(['ffmpeg', '-v', 'error', '-i', base, '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-'], stdout=subprocess.PIPE)
+    rd = subprocess.Popen(['ffmpeg', '-v', 'error', '-i', f'{SCR}/sr.mp4', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-'], stdout=subprocess.PIPE)
     if only is None:
         wr = subprocess.Popen(['ffmpeg', '-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', f'{W}x{H}', '-r', str(FPS), '-i', '-',
                                '-i', base, '-map', '0:v', '-map', '1:a', '-c:v', 'libx264', '-preset', 'medium', '-crf', '17', '-profile:v', 'high',
@@ -386,14 +386,14 @@ def render(base, out, only=None):
             fr.alpha_composite(panel, (0, py))
             ed = editor(t)
             fr.alpha_composite(ed, (CARD[0], py + 22))
-            cap_y = int(1390 - (1390 - 728) * sp)
+            cap_y = int(1480 - (1480 - 738) * sp)
         else:
-            fr = base_im; cap_y = 1390
+            fr = base_im; cap_y = 1480
         # question pill + extras in full mode
-        glow_pill(fr, 'INTERVIEW QUESTION', W // 2, 1250, win(t, 3.92, 7.78, 0.2))
-        glow_pill(fr, 'INTERVIEW QUESTION', W // 2, 1250, win(t, 43.2, 48.65, 0.2))
+        glow_pill(fr, 'INTERVIEW QUESTION', W // 2, 1345, win(t, 3.92, 7.78, 0.2))
+        glow_pill(fr, 'INTERVIEW QUESTION', W // 2, 1345, win(t, 43.2, 48.65, 0.2))
         limit_chip(fr, t)
-        glow_pill(fr, '+  Follow for more SQL', W // 2, 1250, win(t, 52.3, 53.95, 0.2), fill=(12, 92, 214), fg=(255, 255, 255))
+        glow_pill(fr, '+  Follow for more SQL', W // 2, 1345, win(t, 52.3, 53.95, 0.2), fill=(12, 92, 214), fg=(255, 255, 255))
         draw_caption(fr, t, cap_y)
         if only is not None:
             fr.convert('RGB').save(f'{SCR}/chk_{tn:05.2f}.jpg', quality=85)
