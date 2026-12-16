@@ -3,3 +3,15 @@ __pycache__/
 *.pyc
 .DS_Store
 scripts/fx_private.py
+reels/node_modules/
+reels/out/
+reels/public/sqlgroupby/
+edit/*/src/
+edit/*/clips/
+edit/*/*.wav
+edit/*/final.mp4
+output/
+edit/*/verify/
+edit/*/transcripts/
+edit/*/faces.json
+reels/src/sqlFaces.json
