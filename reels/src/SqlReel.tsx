@@ -285,22 +285,18 @@ const hexRgb = (h: string) => {
 
 // ---- view 0: interview question ----
 const QuestionView: React.FC<{ t: number }> = ({ t }) => {
-  const q = ramp(t, 0.35, 0.5);
+  const q = 1; // fully visible from frame 0 so the thumbnail shows the question
   const l2 = ramp(t, 4.2, 0.5);
   return (
-    <div style={{ position: "absolute", inset: 0, padding: "40px 54px" }}>
-      <div style={{ opacity: q, fontFamily: INTER, fontWeight: 800, fontSize: 26, letterSpacing: "0.2em", color: ACCENT }}>SQL INTERVIEW QUESTION</div>
-      <div style={{ marginTop: 22, opacity: q, transform: `translateY(${(1 - q) * 16}px)`, fontFamily: INTER, fontWeight: 800, fontSize: 64, lineHeight: 1.16, color: "white", borderLeft: `8px solid ${ACCENT}`, paddingLeft: 30 }}>
+    <div style={{ position: "absolute", inset: 0, padding: "34px 48px" }}>
+      <div style={{ opacity: q, fontFamily: INTER, fontWeight: 900, fontSize: 36, letterSpacing: "0.16em", color: ACCENT }}>SQL INTERVIEW QUESTION</div>
+      <div style={{ marginTop: 22, opacity: q, transform: `translateY(${(1 - q) * 16}px)`, fontFamily: INTER, fontWeight: 900, fontSize: 86, lineHeight: 1.08, letterSpacing: "-0.01em", color: "white", borderLeft: `10px solid ${ACCENT}`, paddingLeft: 30 }}>
         How do you find the total <span style={{ color: ACCENT }}>salary</span> paid to each <span style={{ color: ACCENT }}>department</span>?
       </div>
-      <div style={{ marginTop: 40, opacity: l2, display: "flex", gap: 14, flexWrap: "wrap" }}>
+      <div style={{ marginTop: 30, opacity: l2, display: "flex", gap: 14, flexWrap: "wrap" }}>
         {["Employees", "Department", "Salary", "SUM()", "GROUP BY"].map((s, i) => (
           <div key={s} style={{ opacity: ramp(t, 4.3 + i * 0.12, 0.35), fontFamily: MONO, fontWeight: 700, fontSize: 30, color: C.text, background: "#2a2d33", border: "1px solid #3d4048", padding: "8px 18px", borderRadius: 10 }}>{s}</div>
         ))}
-      </div>
-      <div style={{ marginTop: 34, opacity: ramp(t, 7.2, 0.5), fontFamily: MONO, fontSize: 30, color: C.muted, lineHeight: 1.55 }}>
-        <div><span style={{ color: ACCENT, fontWeight: 700 }}>DESCRIBE</span> <span style={{ color: C.text }}>Employees;</span></div>
-        <div>Employee · Department · Salary</div>
       </div>
     </div>
   );
