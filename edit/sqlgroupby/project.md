@@ -22,3 +22,12 @@
   ("ఇలాంటి SQL interview questions కోసం follow అవ్వండి!") are not in the audio: the first is the card label,
   the last is shown as the end card text.
 - Telugu caption timing is matched to speech spans; the wording is the user's script, not a re-transcription.
+
+## Revision 2 (layout)
+- Face top 40% (768 px) / MySQL Workbench bottom 60% edge to edge for the whole video; no margins or black padding.
+- Workbench grows to ~65% and the query zooms ×1.1 while SUM() and GROUP BY are explained (33.75–48.45 s src).
+- Larger table (34 px rows), result grid (42–48 px), captions in a band inside the Workbench, away from the face.
+- Captions highlight GROUP BY, SUM(), Department and Salary.
+- After "Comment your answer" the face expands to full screen with a slow ×1.1 push-in, then the follow card.
+- Audio: same chain plus a light downward expander for room tail; −14 LUFS, −1.5 dBTP.
+- Deliverable: output/sql-groupby-reel-v2.mp4.
