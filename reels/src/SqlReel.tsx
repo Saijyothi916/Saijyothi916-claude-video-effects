@@ -154,7 +154,8 @@ const smoothFace = (rt: number) => {
   return { x: x / n, y: y / n };
 };
 
-const FaceLight: React.FC<{ fx: number; fy: number }> = ({ fx: x, fy: y }) => (
+// eslint-disable-next-line @typescript-eslint/no-unused-vars
+export const FaceLight: React.FC<{ fx: number; fy: number }> = ({ fx: x, fy: y }) => (
   <>
     <AbsoluteFill
       style={{
@@ -647,8 +648,7 @@ export const SqlReel: React.FC = () => {
     <AbsoluteFill style={{ background: C.win }}>
       <div style={{ position: "absolute", left: 0, top: 0, width: 1080, height: seam, overflow: "hidden" }}>
         <div style={{ position: "absolute", left: 0, top: -shift, width: 1080, height: 1920, transform: `scale(${push})`, transformOrigin: `${fx}px ${fy}px` }}>
-          <OffthreadVideo src={staticFile("sqlgroupby/video.mp4")} style={{ width: 1080, height: 1920, filter: "brightness(1.05) contrast(1.03) saturate(1.02)" }} />
-          <FaceLight fx={fx} fy={fy} />
+          <OffthreadVideo src={staticFile("sqlgroupby/video.mp4")} style={{ width: 1080, height: 1920 }} />
         </div>
       </div>
       {seam < 1919 ? <Workbench t={t} top={seam} /> : null}

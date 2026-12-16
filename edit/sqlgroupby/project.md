@@ -31,3 +31,7 @@
 - After "Comment your answer" the face expands to full screen with a slow ×1.1 push-in, then the follow card.
 - Audio: same chain plus a light downward expander for room tail; −14 LUFS, −1.5 dBTP.
 - Deliverable: output/sql-groupby-reel-v2.mp4.
+
+## Revision 3 (natural face)
+- Removed all picture processing: no colour change, denoise, sharpening, face light or brightness. Only the lanczos resize to 1080x1920.
+- Deliverable: output/sql-groupby-reel-v3.mp4.
