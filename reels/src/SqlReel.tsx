@@ -41,7 +41,7 @@ const SEAM = 768;
 const SEAM_BIG = 680;
 const ENLARGE = { from: 33.75, to: 48.45 };
 const OUTRO_ZOOM = 56.55;
-const CAP_TOP = 1428, CAP_BOTTOM = 1562; // caption band inside the Workbench section
+const CAP_TOP = 1400, CAP_BOTTOM = 1567; // caption band inside the Workbench section
 const OUT_TOP = 1570; // "Action Output" pane to the bottom edge
 
 // ---------------- captions (user's script, timed to the speech) ----------------
@@ -51,7 +51,8 @@ const CAPS: Cap[] = [
   { a: 4.17, b: 6.9, text: "మరి ఒక్కో department salary ఎలా calculate చేయాలి?" },
   { a: 7.2, b: 9.5, text: "Let's understand!" },
   { a: 9.77, b: 11.9, text: "మన దగ్గర ఒక Employees table ఉంది." },
-  { a: 12.0, b: 15.4, text: "అందులో HR, Sales, IT departments employees ఉన్నారు." },
+  { a: 12.0, b: 14.0, text: "అందులో HR, Sales, IT" },
+  { a: 14.0, b: 15.4, text: "departments employees ఉన్నారు." },
   { a: 15.57, b: 17.3, text: "ఇప్పుడు ప్రతి department కి" },
   { a: 17.3, b: 19.55, text: "ఎంత salary ఇస్తున్నారో తెలుసుకోవాలి." },
   { a: 19.7, b: 21.9, text: "అందుకోసం మనం GROUP BY use చేస్తాం." },
@@ -99,7 +100,7 @@ const renderKeywords = (text: string, code?: boolean) => {
     if (best > 0) parts.push(<span key={k++}>{rest.slice(0, best)}</span>);
     const word = rest.slice(best, best + kw.length);
     parts.push(
-      <span key={k++} style={{ color: ACCENT, fontFamily: code || MONO_KW.has(kw) ? MONO : TEXT_FONT, fontWeight: 700 }}>
+      <span key={k++} style={{ color: ACCENT, fontFamily: code || MONO_KW.has(kw) ? MONO : TEXT_FONT, fontWeight: 900 }}>
         {word}
       </span>,
     );
@@ -115,15 +116,15 @@ const Captions: React.FC<{ t: number; hide: number }> = ({ t, hide }) => {
   const out = 1 - ramp(t, cap.b - 0.12, 0.12);
   const o = Math.min(p, out) * (1 - hide);
   return (
-    <div style={{ position: "absolute", left: 50, width: 900, top: CAP_TOP, height: CAP_BOTTOM - CAP_TOP, display: "flex", alignItems: "center", justifyContent: "center" }}>
+    <div style={{ position: "absolute", left: 40, width: 920, top: CAP_TOP, height: CAP_BOTTOM - CAP_TOP, display: "flex", alignItems: "center", justifyContent: "center" }}>
       <div
         style={{
           textAlign: "center",
           color: "white",
           fontFamily: cap.code ? MONO : TEXT_FONT,
-          fontWeight: 700,
-          fontSize: cap.code ? 46 : 46,
-          lineHeight: 1.36,
+          fontWeight: 900,
+          fontSize: cap.code ? 54 : 58,
+          lineHeight: 1.26,
           textShadow: "0 2px 10px rgba(0,0,0,0.6), 0 1px 2px rgba(0,0,0,0.5)",
           opacity: o,
           transform: `translateY(${(1 - p) * 12}px) scale(${0.96 + 0.04 * p})`,
@@ -316,7 +317,7 @@ const EmployeesView: React.FC<{ t: number }> = ({ t }) => {
   const colX = [40, 290, 650];
   const colW = [250, 360, 380];
   const top = 118;
-  const headH = 64, rowH = 66;
+  const headH = 64, rowH = 64;
   const deptHi = ramp(t, 16.5, 0.4);
   const salHi = ramp(t, 17.35, 0.4);
   const grp = ramp(t, 22.9, 0.7);
