@@ -556,10 +556,13 @@ export const FullJoinReel: React.FC = () => {
   const shift = lerp(lerp(230, 280, big), 0, outro);
   const { x: fx, y: fy } = smoothFace(rt);
   const push = 1 + 0.08 * sramp(t, OUTRO_ZOOM + 0.1, 1.6);
+  // jump cuts: alternate the framing slightly at every silence cut, so each cut reads as a deliberate shot change
+  const segIdx = (SEGS as number[][]).reduce((k, sg, i) => (rt >= sg[1] ? i : k), 0);
+  const cutZoom = segIdx % 2 === 1 ? 1.06 : 1.0;
   return (
     <AbsoluteFill style={{ background: C.win }}>
       <div style={{ position: "absolute", left: 0, top: 0, width: 1080, height: seam, overflow: "hidden" }}>
-        <div style={{ position: "absolute", left: 0, top: -shift, width: 1080, height: 1920, transform: `scale(${push})`, transformOrigin: `${fx}px ${fy}px` }}>
+        <div style={{ position: "absolute", left: 0, top: -shift, width: 1080, height: 1920, transform: `scale(${push * cutZoom})`, transformOrigin: `${fx}px ${fy}px` }}>
           <OffthreadVideo src={staticFile("sqlfulljoin/video.mp4")} style={{ width: 1080, height: 1920 }} />
         </div>
       </div>

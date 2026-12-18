@@ -13,3 +13,8 @@
 - Pauses longer than 0.25 s shortened to about 0.15 s; shorter breaths inside sentences kept. 23 segments, 59.6 s → 55.2 s, 0 edge warnings.
 - Composition maps output time to source time per segment (reels/src/fullJoinSegs.json), so every animation stays on its word.
 - Deliverable: output/sql-full-outer-join-reel-v2.mp4.
+
+## Revision 3 (lip sync)
+- cut.py repeated a frame at 17 of 22 cuts (per-segment encodes); rebuilt with tools/framecut.py: one decode, trims on exact frame numbers, matching audio, single encode. Frozen frames: 1 (a drop in the phone recording itself).
+- Alternating 1.0x / 1.06x framing on each segment so jump cuts read as shot changes.
+- Deliverable: output/sql-full-outer-join-reel-v3.mp4.
