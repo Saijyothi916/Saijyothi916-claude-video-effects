@@ -11,11 +11,165 @@
  "ranges": [
   {
    "source": "main",
-   "start": 0.1,
+   "start": 0.167,
+   "end": 2.833,
+   "speed": 1.0,
+   "beat": ""
+  },
+  {
+   "source": "main",
+   "start": 2.967,
+   "end": 4.567,
+   "speed": 1.0,
+   "beat": ""
+  },
+  {
+   "source": "main",
+   "start": 4.733,
+   "end": 7.533,
+   "speed": 1.0,
+   "beat": ""
+  },
+  {
+   "source": "main",
+   "start": 7.733,
+   "end": 8.4,
+   "speed": 1.0,
+   "beat": ""
+  },
+  {
+   "source": "main",
+   "start": 8.633,
+   "end": 9.533,
+   "speed": 1.0,
+   "beat": ""
+  },
+  {
+   "source": "main",
+   "start": 9.7,
+   "end": 12.133,
+   "speed": 1.0,
+   "beat": ""
+  },
+  {
+   "source": "main",
+   "start": 12.333,
+   "end": 15.3,
+   "speed": 1.0,
+   "beat": ""
+  },
+  {
+   "source": "main",
+   "start": 15.467,
+   "end": 17.633,
+   "speed": 1.0,
+   "beat": ""
+  },
+  {
+   "source": "main",
+   "start": 17.733,
+   "end": 20.067,
+   "speed": 1.0,
+   "beat": ""
+  },
+  {
+   "source": "main",
+   "start": 20.233,
+   "end": 23.433,
+   "speed": 1.0,
+   "beat": ""
+  },
+  {
+   "source": "main",
+   "start": 23.967,
+   "end": 27.867,
+   "speed": 1.0,
+   "beat": ""
+  },
+  {
+   "source": "main",
+   "start": 28.033,
+   "end": 29.167,
+   "speed": 1.0,
+   "beat": ""
+  },
+  {
+   "source": "main",
+   "start": 29.333,
+   "end": 31.967,
+   "speed": 1.0,
+   "beat": ""
+  },
+  {
+   "source": "main",
+   "start": 32.1,
+   "end": 35.567,
+   "speed": 1.0,
+   "beat": ""
+  },
+  {
+   "source": "main",
+   "start": 35.733,
+   "end": 42.933,
+   "speed": 1.0,
+   "beat": ""
+  },
+  {
+   "source": "main",
+   "start": 43.167,
+   "end": 45.067,
+   "speed": 1.0,
+   "beat": ""
+  },
+  {
+   "source": "main",
+   "start": 45.267,
+   "end": 49.467,
+   "speed": 1.0,
+   "beat": ""
+  },
+  {
+   "source": "main",
+   "start": 49.667,
+   "end": 51.033,
+   "speed": 1.0,
+   "beat": ""
+  },
+  {
+   "source": "main",
+   "start": 51.267,
+   "end": 52.1,
+   "speed": 1.0,
+   "beat": ""
+  },
+  {
+   "source": "main",
+   "start": 52.267,
+   "end": 53.1,
+   "speed": 1.0,
+   "beat": ""
+  },
+  {
+   "source": "main",
+   "start": 53.3,
+   "end": 56.1,
+   "speed": 1.0,
+   "beat": ""
+  },
+  {
+   "source": "main",
+   "start": 56.333,
+   "end": 57.9,
+   "speed": 1.0,
+   "beat": ""
+  },
+  {
+   "source": "main",
+   "start": 58.033,
    "end": 59.7,
    "speed": 1.0,
-   "beat": "whole take, natural pauses"
+   "beat": ""
   }
  ],
- "total_duration_s": 59.6
+ "total_duration_s": 55.233
 }

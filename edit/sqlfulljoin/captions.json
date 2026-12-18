@@ -1,15 +1,235 @@
 {
- "duration": 59.6,
+ "duration": 55.233,
  "segments": [
   {
    "i": 0,
    "source": "main",
-   "src_start": 0.1,
-   "src_end": 59.7,
+   "src_start": 0.167,
+   "src_end": 2.833,
    "out_start": 0.0,
-   "out_dur": 59.6,
+   "out_dur": 2.667,
    "speed": 1.0,
-   "beat": "whole take, natural pauses"
+   "beat": ""
+  },
+  {
+   "i": 1,
+   "source": "main",
+   "src_start": 2.967,
+   "src_end": 4.567,
+   "out_start": 2.667,
+   "out_dur": 1.6,
+   "speed": 1.0,
+   "beat": ""
+  },
+  {
+   "i": 2,
+   "source": "main",
+   "src_start": 4.733,
+   "src_end": 7.533,
+   "out_start": 4.267,
+   "out_dur": 2.8,
+   "speed": 1.0,
+   "beat": ""
+  },
+  {
+   "i": 3,
+   "source": "main",
+   "src_start": 7.733,
+   "src_end": 8.4,
+   "out_start": 7.067,
+   "out_dur": 0.667,
+   "speed": 1.0,
+   "beat": ""
+  },
+  {
+   "i": 4,
+   "source": "main",
+   "src_start": 8.633,
+   "src_end": 9.533,
+   "out_start": 7.733,
+   "out_dur": 0.9,
+   "speed": 1.0,
+   "beat": ""
+  },
+  {
+   "i": 5,
+   "source": "main",
+   "src_start": 9.7,
+   "src_end": 12.133,
+   "out_start": 8.633,
+   "out_dur": 2.433,
+   "speed": 1.0,
+   "beat": ""
+  },
+  {
+   "i": 6,
+   "source": "main",
+   "src_start": 12.333,
+   "src_end": 15.3,
+   "out_start": 11.067,
+   "out_dur": 2.967,
+   "speed": 1.0,
+   "beat": ""
+  },
+  {
+   "i": 7,
+   "source": "main",
+   "src_start": 15.467,
+   "src_end": 17.633,
+   "out_start": 14.033,
+   "out_dur": 2.167,
+   "speed": 1.0,
+   "beat": ""
+  },
+  {
+   "i": 8,
+   "source": "main",
+   "src_start": 17.733,
+   "src_end": 20.067,
+   "out_start": 16.2,
+   "out_dur": 2.333,
+   "speed": 1.0,
+   "beat": ""
+  },
+  {
+   "i": 9,
+   "source": "main",
+   "src_start": 20.233,
+   "src_end": 23.433,
+   "out_start": 18.533,
+   "out_dur": 3.2,
+   "speed": 1.0,
+   "beat": ""
+  },
+  {
+   "i": 10,
+   "source": "main",
+   "src_start": 23.967,
+   "src_end": 27.867,
+   "out_start": 21.733,
+   "out_dur": 3.9,
+   "speed": 1.0,
+   "beat": ""
+  },
+  {
+   "i": 11,
+   "source": "main",
+   "src_start": 28.033,
+   "src_end": 29.167,
+   "out_start": 25.633,
+   "out_dur": 1.133,
+   "speed": 1.0,
+   "beat": ""
+  },
+  {
+   "i": 12,
+   "source": "main",
+   "src_start": 29.333,
+   "src_end": 31.967,
+   "out_start": 26.767,
+   "out_dur": 2.633,
+   "speed": 1.0,
+   "beat": ""
+  },
+  {
+   "i": 13,
+   "source": "main",
+   "src_start": 32.1,
+   "src_end": 35.567,
+   "out_start": 29.4,
+   "out_dur": 3.467,
+   "speed": 1.0,
+   "beat": ""
+  },
+  {
+   "i": 14,
+   "source": "main",
+   "src_start": 35.733,
+   "src_end": 42.933,
+   "out_start": 32.867,
+   "out_dur": 7.2,
+   "speed": 1.0,
+   "beat": ""
+  },
+  {
+   "i": 15,
+   "source": "main",
+   "src_start": 43.167,
+   "src_end": 45.067,
+   "out_start": 40.067,
+   "out_dur": 1.9,
+   "speed": 1.0,
+   "beat": ""
+  },
+  {
+   "i": 16,
+   "source": "main",
+   "src_start": 45.267,
+   "src_end": 49.467,
+   "out_start": 41.967,
+   "out_dur": 4.2,
+   "speed": 1.0,
+   "beat": ""
+  },
+  {
+   "i": 17,
+   "source": "main",
+   "src_start": 49.667,
+   "src_end": 51.033,
+   "out_start": 46.167,
+   "out_dur": 1.367,
+   "speed": 1.0,
+   "beat": ""
+  },
+  {
+   "i": 18,
+   "source": "main",
+   "src_start": 51.267,
+   "src_end": 52.1,
+   "out_start": 47.533,
+   "out_dur": 0.833,
+   "speed": 1.0,
+   "beat": ""
+  },
+  {
+   "i": 19,
+   "source": "main",
+   "src_start": 52.267,
+   "src_end": 53.1,
+   "out_start": 48.367,
+   "out_dur": 0.833,
+   "speed": 1.0,
+   "beat": ""
+  },
+  {
+   "i": 20,
+   "source": "main",
+   "src_start": 53.3,
+   "src_end": 56.1,
+   "out_start": 49.2,
+   "out_dur": 2.8,
+   "speed": 1.0,
+   "beat": ""
+  },
+  {
+   "i": 21,
+   "source": "main",
+   "src_start": 56.333,
+   "src_end": 57.9,
+   "out_start": 52.0,
+   "out_dur": 1.567,
+   "speed": 1.0,
+   "beat": ""
+  },
+  {
+   "i": 22,
+   "source": "main",
+   "src_start": 58.033,
+   "src_end": 59.7,
+   "out_start": 53.567,
+   "out_dur": 1.667,
+   "speed": 1.0,
+   "beat": ""
   }
  ],
  "words": []

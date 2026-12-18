@@ -2,6 +2,7 @@ import React from "react";
 import { AbsoluteFill, Easing, OffthreadVideo, interpolate, staticFile, useCurrentFrame, useVideoConfig } from "remotion";
 import { loadFont } from "@remotion/fonts";
 import FACES from "./fullJoinFaces.json";
+import SEGS from "./fullJoinSegs.json";
 
 const TELUGU = "ReelTelugu";
 const INTER = "ReelInter";
@@ -10,8 +11,13 @@ loadFont({ family: TELUGU, url: staticFile("fonts/telugu.woff2"), weight: "100 9
 loadFont({ family: INTER, url: staticFile("fonts/inter.woff2"), weight: "100 900" });
 loadFont({ family: MONO, url: staticFile("fonts/mono.woff2"), weight: "100 900" });
 
-// Times are SOURCE seconds; the rough cut starts at source 0.10.
-const OFF = 0.1;
+// Times are SOURCE seconds. The rough cut removes silences, so output time maps to source time segment by segment.
+const outToSrc = (rt: number) => {
+  const segs = SEGS as number[][];
+  let seg = segs[0];
+  for (const sg of segs) if (rt >= sg[1]) seg = sg;
+  return seg[0] + (rt - seg[1]);
+};
 const ACCENT = "#FFB547";
 const TEXT_FONT = `${INTER}, ${TELUGU}, sans-serif`;
 
@@ -543,7 +549,7 @@ export const FullJoinReel: React.FC = () => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
   const rt = frame / fps;
-  const t = rt + OFF;
+  const t = outToSrc(rt);
   const big = Math.min(sramp(t, ENLARGE.from, 0.6), 1 - sramp(t, ENLARGE.to - 0.6, 0.6));
   const outro = sramp(t, OUTRO_ZOOM, 0.6);
   const seam = lerp(lerp(SEAM, SEAM_BIG, big), 1920, outro);

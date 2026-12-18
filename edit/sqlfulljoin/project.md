@@ -8,3 +8,8 @@
   · query with FULL OUTER JOIN · result grid with NULLs, rows highlighted as each case is spoken · challenge "? JOIN"
   · face full screen on "Comment your answer!" with comment/follow card.
 - Composition: reels/src/FullJoinReel.tsx. Deliverable: output/sql-full-outer-join-reel.mp4 (+ cover jpg).
+
+## Revision 2 (silences cut)
+- Pauses longer than 0.25 s shortened to about 0.15 s; shorter breaths inside sentences kept. 23 segments, 59.6 s → 55.2 s, 0 edge warnings.
+- Composition maps output time to source time per segment (reels/src/fullJoinSegs.json), so every animation stays on its word.
+- Deliverable: output/sql-full-outer-join-reel-v2.mp4.

@@ -27,7 +27,7 @@ export const RemotionRoot: React.FC = () => {
         defaultProps={reelCoverDefaults} />
       <Composition id="SqlReel" component={SqlReel} durationInFrames={1755} fps={30} width={1080} height={1920} />
       <Composition id="JoinReel" component={JoinReel} durationInFrames={1728} fps={30} width={1080} height={1920} />
-      <Composition id="FullJoinReel" component={FullJoinReel} durationInFrames={1788} fps={30} width={1080} height={1920} />
+      <Composition id="FullJoinReel" component={FullJoinReel} durationInFrames={1657} fps={30} width={1080} height={1920} />
       {/* Code scenes for B-roll (codescene.py scaffold / render) */}
       {GEN.map((g) => (
         <Composition key={g.id} id={g.id} component={g.component} durationInFrames={g.durationInFrames} fps={30} width={1080} height={1920} />

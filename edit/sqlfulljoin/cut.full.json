@@ -1,0 +1,7 @@
+{
+ "fps": 30,
+ "speed": 1.0,
+ "sources": {"main": {"file": "edit/sqlfulljoin/src/VID_962.mp4"}},
+ "scale": "auto",
+ "ranges": [{"start": 0.100, "end": 59.700, "beat": "whole take, natural pauses"}]
+}
