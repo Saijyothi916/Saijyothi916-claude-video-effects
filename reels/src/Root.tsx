@@ -3,6 +3,7 @@ import { KIT_FPS, ReelCover, ReelKit, reelCoverDefaults, reelKitDefaults, reelKi
 import { GEN } from "./gen/registry";
 import { SqlReel } from "./SqlReel";
 import { JoinReel } from "./JoinReel";
+import { FullJoinReel } from "./FullJoinReel";
 
 // Created by kit.py new. The kit (src/ReelKit.tsx, src/kit/) is updated by kit.py update; this file is yours.
 export const RemotionRoot: React.FC = () => {
@@ -26,6 +27,7 @@ export const RemotionRoot: React.FC = () => {
         defaultProps={reelCoverDefaults} />
       <Composition id="SqlReel" component={SqlReel} durationInFrames={1755} fps={30} width={1080} height={1920} />
       <Composition id="JoinReel" component={JoinReel} durationInFrames={1728} fps={30} width={1080} height={1920} />
+      <Composition id="FullJoinReel" component={FullJoinReel} durationInFrames={1788} fps={30} width={1080} height={1920} />
       {/* Code scenes for B-roll (codescene.py scaffold / render) */}
       {GEN.map((g) => (
         <Composition key={g.id} id={g.id} component={g.component} durationInFrames={g.durationInFrames} fps={30} width={1080} height={1920} />

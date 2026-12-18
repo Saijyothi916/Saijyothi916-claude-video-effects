@@ -20,3 +20,5 @@ edit/*/transcribe.log
 edit/*/audio16k-*.json
 reels/public/sqljoin/
 reels/src/joinFaces.json
+reels/public/sqlfulljoin/
+reels/src/fullJoinFaces.json

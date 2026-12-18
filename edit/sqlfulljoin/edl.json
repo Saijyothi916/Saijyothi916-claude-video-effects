@@ -1,0 +1,21 @@
+{
+ "version": 1,
+ "sources": {
+  "main": "/home/user/Saijyothi916-claude-video-effects/edit/sqlfulljoin/src/VID_962.mp4"
+ },
+ "speed": 1.0,
+ "speeds": {
+  "main": 1.0
+ },
+ "grade": "none",
+ "ranges": [
+  {
+   "source": "main",
+   "start": 0.1,
+   "end": 59.7,
+   "speed": 1.0,
+   "beat": "whole take, natural pauses"
+  }
+ ],
+ "total_duration_s": 59.6
+}
