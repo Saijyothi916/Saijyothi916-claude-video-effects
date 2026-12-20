@@ -1,0 +1,76 @@
+{
+ "fps": 30,
+ "speed": 1.0,
+ "sources": {
+  "main": {
+   "file": "edit/sqlcheat/src/VID_817.mp4"
+  }
+ },
+ "ranges": [
+  {
+   "start": 8.5,
+   "end": 11.133,
+   "beat": ""
+  },
+  {
+   "start": 11.267,
+   "end": 13.6,
+   "beat": ""
+  },
+  {
+   "start": 13.867,
+   "end": 16.533,
+   "beat": ""
+  },
+  {
+   "start": 16.7,
+   "end": 18.033,
+   "beat": ""
+  },
+  {
+   "start": 18.167,
+   "end": 18.833,
+   "beat": ""
+  },
+  {
+   "start": 19.0,
+   "end": 21.3,
+   "beat": ""
+  },
+  {
+   "start": 21.5,
+   "end": 24.767,
+   "beat": ""
+  },
+  {
+   "start": 24.9,
+   "end": 29.133,
+   "beat": ""
+  },
+  {
+   "start": 29.367,
+   "end": 32.1,
+   "beat": ""
+  },
+  {
+   "start": 32.3,
+   "end": 34.133,
+   "beat": ""
+  },
+  {
+   "start": 34.433,
+   "end": 38.333,
+   "beat": ""
+  },
+  {
+   "start": 38.533,
+   "end": 40.5,
+   "beat": ""
+  },
+  {
+   "start": 40.833,
+   "end": 44.9,
+   "beat": ""
+  }
+ ]
+}
