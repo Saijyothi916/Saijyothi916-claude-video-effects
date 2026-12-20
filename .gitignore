@@ -22,3 +22,5 @@ reels/public/sqljoin/
 reels/src/joinFaces.json
 reels/public/sqlfulljoin/
 reels/src/fullJoinFaces.json
+reels/public/sqlselfjoin/
+reels/src/selfJoinFaces.json
