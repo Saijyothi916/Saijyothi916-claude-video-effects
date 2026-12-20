@@ -25,3 +25,7 @@ reels/src/fullJoinFaces.json
 reels/public/sqlselfjoin/
 reels/src/selfJoinFaces.json
 reels/public/sqlcheat/
+edit/**/*.wav
+edit/**/final.mp4
+edit/**/faces.json
+edit/sqlcheat/music/
