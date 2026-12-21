@@ -1,0 +1,147 @@
+{
+ "fps": 30,
+ "speed": 1.0,
+ "sources": {
+  "lip": {
+   "file": "edit/lipstick/src/lip.mp4",
+   "transcript": "edit/lipstick/transcripts/lip.json"
+  }
+ },
+ "look": {
+  "correct": "hqdn3d=1.2:1.2:3:3",
+  "grade": "eq=contrast=1.05:saturation=1.05:gamma=1.02,unsharp=5:5:0.6:5:5:0.0"
+ },
+ "scale": "auto",
+ "ranges": [
+  {
+   "source": "lip",
+   "start": 0.0,
+   "end": 2.88
+  },
+  {
+   "source": "lip",
+   "start": 3.14,
+   "end": 4.56
+  },
+  {
+   "source": "lip",
+   "start": 4.75,
+   "end": 8.46
+  },
+  {
+   "source": "lip",
+   "start": 8.63,
+   "end": 11.43
+  },
+  {
+   "source": "lip",
+   "start": 11.67,
+   "end": 13.73
+  },
+  {
+   "source": "lip",
+   "start": 13.85,
+   "end": 16.08
+  },
+  {
+   "source": "lip",
+   "start": 16.24,
+   "end": 18.74
+  },
+  {
+   "source": "lip",
+   "start": 18.93,
+   "end": 19.48
+  },
+  {
+   "source": "lip",
+   "start": 19.65,
+   "end": 21.73
+  },
+  {
+   "source": "lip",
+   "start": 21.99,
+   "end": 23.02
+  },
+  {
+   "source": "lip",
+   "start": 23.2,
+   "end": 23.8
+  },
+  {
+   "source": "lip",
+   "start": 24.07,
+   "end": 25.81
+  },
+  {
+   "source": "lip",
+   "start": 26.06,
+   "end": 27.72
+  },
+  {
+   "source": "lip",
+   "start": 27.88,
+   "end": 29.99
+  },
+  {
+   "source": "lip",
+   "start": 30.22,
+   "end": 33.48
+  },
+  {
+   "source": "lip",
+   "start": 33.7,
+   "end": 34.38
+  },
+  {
+   "source": "lip",
+   "start": 34.58,
+   "end": 37.09
+  },
+  {
+   "source": "lip",
+   "start": 37.31,
+   "end": 39.13
+  },
+  {
+   "source": "lip",
+   "start": 39.48,
+   "end": 40.11
+  },
+  {
+   "source": "lip",
+   "start": 40.37,
+   "end": 42.44
+  },
+  {
+   "source": "lip",
+   "start": 42.63,
+   "end": 44.77
+  },
+  {
+   "source": "lip",
+   "start": 44.97,
+   "end": 45.64
+  },
+  {
+   "source": "lip",
+   "start": 45.79,
+   "end": 46.89
+  },
+  {
+   "source": "lip",
+   "start": 47.21,
+   "end": 50.03
+  },
+  {
+   "source": "lip",
+   "start": 50.31,
+   "end": 52.53
+  },
+  {
+   "source": "lip",
+   "start": 52.9,
+   "end": 56.3
+  }
+ ]
+}

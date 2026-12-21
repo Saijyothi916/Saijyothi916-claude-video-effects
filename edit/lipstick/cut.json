@@ -1,6 +1,6 @@
 {
  "fps": 30,
- "speed": 1.0,
+ "speed": 1.1,
  "sources": {
   "lip": {
    "file": "edit/lipstick/src/lip.mp4",
@@ -15,133 +15,177 @@
  "ranges": [
   {
    "source": "lip",
-   "start": 0.0,
-   "end": 2.88
+   "start": 48.12,
+   "end": 50.0,
+   "beat": "hook"
   },
   {
    "source": "lip",
-   "start": 3.14,
-   "end": 4.56
+   "start": 50.333,
+   "end": 50.7,
+   "beat": "hook"
   },
   {
    "source": "lip",
-   "start": 4.75,
-   "end": 8.46
+   "start": 50.8,
+   "end": 52.5,
+   "beat": "hook"
   },
   {
    "source": "lip",
-   "start": 8.63,
-   "end": 11.43
+   "start": 0.067,
+   "end": 2.3,
+   "beat": ""
   },
   {
    "source": "lip",
-   "start": 11.67,
-   "end": 13.73
+   "start": 2.433,
+   "end": 2.9,
+   "beat": ""
   },
   {
    "source": "lip",
-   "start": 13.85,
-   "end": 16.08
+   "start": 3.167,
+   "end": 4.533,
+   "beat": ""
   },
   {
    "source": "lip",
-   "start": 16.24,
-   "end": 18.74
+   "start": 4.767,
+   "end": 8.433,
+   "beat": ""
   },
   {
    "source": "lip",
-   "start": 18.93,
-   "end": 19.48
+   "start": 8.667,
+   "end": 11.4,
+   "beat": ""
   },
   {
    "source": "lip",
-   "start": 19.65,
-   "end": 21.73
+   "start": 11.7,
+   "end": 13.7,
+   "beat": ""
   },
   {
    "source": "lip",
-   "start": 21.99,
-   "end": 23.02
+   "start": 13.867,
+   "end": 16.067,
+   "beat": ""
+  },
+  {
+   "source": "lip",
+   "start": 16.267,
+   "end": 18.7,
+   "beat": ""
+  },
+  {
+   "source": "lip",
+   "start": 18.967,
+   "end": 19.467,
+   "beat": ""
+  },
+  {
+   "source": "lip",
+   "start": 19.667,
+   "end": 21.7,
+   "beat": ""
+  },
+  {
+   "source": "lip",
+   "start": 22.0,
+   "end": 23.0,
+   "beat": ""
   },
   {
    "source": "lip",
    "start": 23.2,
-   "end": 23.8
+   "end": 23.767,
+   "beat": ""
   },
   {
    "source": "lip",
-   "start": 24.07,
-   "end": 25.81
+   "start": 24.1,
+   "end": 25.8,
+   "beat": ""
   },
   {
    "source": "lip",
-   "start": 26.06,
-   "end": 27.72
+   "start": 26.1,
+   "end": 27.7,
+   "beat": ""
   },
   {
    "source": "lip",
-   "start": 27.88,
-   "end": 29.99
+   "start": 27.9,
+   "end": 29.967,
+   "beat": ""
   },
   {
    "source": "lip",
-   "start": 30.22,
-   "end": 33.48
+   "start": 30.233,
+   "end": 30.867,
+   "beat": ""
   },
   {
    "source": "lip",
-   "start": 33.7,
-   "end": 34.38
+   "start": 31.0,
+   "end": 33.433,
+   "beat": ""
   },
   {
    "source": "lip",
-   "start": 34.58,
-   "end": 37.09
+   "start": 33.733,
+   "end": 34.367,
+   "beat": ""
   },
   {
    "source": "lip",
-   "start": 37.31,
-   "end": 39.13
+   "start": 34.6,
+   "end": 37.067,
+   "beat": ""
   },
   {
    "source": "lip",
-   "start": 39.48,
-   "end": 40.11
+   "start": 37.333,
+   "end": 39.1,
+   "beat": ""
   },
   {
    "source": "lip",
-   "start": 40.37,
-   "end": 42.44
+   "start": 39.5,
+   "end": 40.1,
+   "beat": ""
   },
   {
    "source": "lip",
-   "start": 42.63,
-   "end": 44.77
+   "start": 40.4,
+   "end": 42.4,
+   "beat": ""
   },
   {
    "source": "lip",
-   "start": 44.97,
-   "end": 45.64
+   "start": 42.667,
+   "end": 44.733,
+   "beat": ""
   },
   {
    "source": "lip",
-   "start": 45.79,
-   "end": 46.89
+   "start": 45.0,
+   "end": 45.633,
+   "beat": ""
   },
   {
    "source": "lip",
-   "start": 47.21,
-   "end": 50.03
+   "start": 45.8,
+   "end": 46.867,
+   "beat": ""
   },
   {
    "source": "lip",
-   "start": 50.31,
-   "end": 52.53
-  },
-  {
-   "source": "lip",
-   "start": 52.9,
-   "end": 56.3
+   "start": 52.933,
+   "end": 56.1,
+   "beat": ""
   }
  ]
 }

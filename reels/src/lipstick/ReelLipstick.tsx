@@ -50,19 +50,19 @@ const wAt = (text: string, n = 1) => {
 };
 
 const SCENES = {
-  hook: [0.0, 2.45],
-  post: [2.45, 8.03],
-  story: [8.03, 10.88],
-  morning: [10.88, 15.08],
-  fade: [15.08, 17.6],
-  intro: [17.6, 20.2],
-  features: [20.2, 23.55],
-  swatch: [23.55, 27.37],
-  reviews: [27.37, 30.6],
-  dm: [30.6, 35.63],
-  compare: [35.63, 42.23],
-  imagine: [42.23, 47.3],
-  follow: [47.3, 99],
+  teaser: [0.0, 3.5],
+  hook: [3.5, 5.6],
+  post: [5.6, 10.6],
+  story: [10.6, 13.1],
+  morning: [13.1, 16.95],
+  fade: [16.95, 19.15],
+  intro: [19.15, 21.45],
+  features: [21.45, 24.35],
+  swatch: [24.35, 27.7],
+  reviews: [27.7, 30.45],
+  dm: [30.45, 34.88],
+  compare: [34.88, 40.6],
+  follow: [40.6, 99],
 } as const;
 type SceneKey = keyof typeof SCENES;
 
@@ -168,7 +168,7 @@ const HookScene: React.FC<{ t: number }> = ({ t }) => {
 };
 
 const PostScene: React.FC<{ t: number }> = ({ t }) => {
-  const atIg = wAt("Just");
+  const atIg = wAt("Just", 2);
   const typed = "₹499 Lipstick Available";
   const a = wAt("₹499"), b = wAt("అని");
   const n = Math.round(interpolate(t, [a, b], [0, typed.length], { extrapolateLeft: "clamp", extrapolateRight: "clamp" }));
@@ -213,7 +213,6 @@ const PostScene: React.FC<{ t: number }> = ({ t }) => {
 
 const StoryScene: React.FC<{ t: number }> = ({ t }) => {
   const at = wAt("దానికి");
-  const atS = wAt("story");
   const frames = [
     ["💄", "Ready for office"],
     ["☕", "Colour fades"],
@@ -224,7 +223,7 @@ const StoryScene: React.FC<{ t: number }> = ({ t }) => {
       <div style={{ fontSize: 26, fontWeight: 800, letterSpacing: "0.2em", color: C.accent, ...slideUp(t, at, 16) }}>INSTEAD, TELL A SHORT STORY 📖</div>
       <div style={{ display: "flex", gap: 20, marginTop: 26 }}>
         {frames.map(([ic, label], i) => {
-          const p = ramp(t, atS - 0.1 + i * 0.3, 0.35);
+          const p = ramp(t, at + 0.25 + i * 0.45, 0.35);
           return (
             <div key={label} style={{ flex: 1, height: 210, borderRadius: 22, background: "rgba(255,255,255,0.09)", border: `2px solid ${C.line}`,
               display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", gap: 12, opacity: p, transform: `translateY(${(1 - p) * 30}px)` }}>
@@ -431,7 +430,7 @@ const DmScene: React.FC<{ t: number }> = ({ t }) => {
 };
 
 const CompareScene: React.FC<{ t: number }> = ({ t }) => {
-  const atP = wAt("Product");
+  const atP = wAt("Product", 2);
   const atE = wAt("experience");
   const atUp = wAt("పెరగొచ్చు");
   const meter = interpolate(t, [atUp - 0.6, atUp + 0.7], [0.2, 0.92], { extrapolateLeft: "clamp", extrapolateRight: "clamp", easing: ease });
@@ -458,35 +457,39 @@ const CompareScene: React.FC<{ t: number }> = ({ t }) => {
   );
 };
 
-const ImagineScene: React.FC<{ t: number }> = ({ t }) => {
-  const atR = wAt("గుర్తుపెట్టుకోండి");
+// hook: on screen from the very first frame, while the strongest line plays
+const TeaserScene: React.FC<{ t: number }> = ({ t }) => {
+  const [, b] = SCENES.teaser;
+  if (t >= b) return null;
+  const out = interpolate(t, [b - 0.2, b], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
   const atIm = wAt("imagine");
-  const strike = ramp(t, wAt("product", 2), 0.3);
+  const strike = ramp(t, wAt("product") + 0.1, 0.3);
+  const pulse = 1 + 0.025 * Math.sin(t * 7);
   return (
-    <Panel t={t} scene="imagine">
-      <div style={{ fontSize: 26, fontWeight: 800, letterSpacing: "0.2em", color: C.accent, ...slideUp(t, atR, 16) }}>REMEMBER</div>
-      <div style={{ display: "flex", gap: 24, marginTop: 18, alignItems: "center" }}>
-        <div style={{ flex: 1, display: "flex", flexDirection: "column", gap: 14 }}>
-          <div style={{ fontSize: 34, fontWeight: 900, position: "relative", alignSelf: "flex-start", ...slideUp(t, wAt("Don't") - 0.1, 16) }}>
-            <span style={{ opacity: 1 - 0.45 * strike }}>📢 Just advertise</span>
-            <div style={{ position: "absolute", left: -4, right: -4, top: "52%", height: 6, background: C.bad, transformOrigin: "left", transform: `scaleX(${strike})` }} />
-          </div>
-          <div style={{ fontSize: 36, fontWeight: 900, ...slideUp(t, atIm - 0.3, 16) }}>
-            💭 Make them <span style={{ color: C.accent }}>imagine</span> using it
-          </div>
-        </div>
-        {/* customer imagining */}
-        <div style={{ position: "relative", width: 260, height: 260, ...pop(t, atIm - 0.2, 0.4) }}>
-          <div style={{ position: "absolute", left: 10, bottom: 0 }}><Person color="#C59CFF" size={110} hair="#2B1A14" /></div>
-          <div style={{ position: "absolute", left: 104, top: 70, width: 18, height: 18, borderRadius: 9, background: "#fff", opacity: ramp(t, atIm, 0.2) }} />
-          <div style={{ position: "absolute", left: 120, top: 44, width: 26, height: 26, borderRadius: 13, background: "#fff", opacity: ramp(t, atIm + 0.1, 0.2) }} />
-          <div style={{ position: "absolute", right: 0, top: 0, width: 140, height: 100, borderRadius: 50, background: "#fff", display: "flex", alignItems: "center", justifyContent: "center", gap: 6,
-            opacity: ramp(t, atIm + 0.2, 0.3), transform: `scale(${0.7 + 0.3 * ramp(t, atIm + 0.2, 0.3)})` }}>
-            <Lips size={70} color={C.lip} /><span style={{ fontSize: 30 }}>😍</span>
-          </div>
+    <div style={{ position: "absolute", left: PANEL.x, top: PANEL.y - 6, width: PANEL.w, height: PANEL.h + 12, fontFamily: FONT, color: C.white,
+      opacity: 1 - out, transform: `translateY(${-out * 20}px)` }}>
+      <div style={{ position: "absolute", inset: 0, borderRadius: 36, background: "rgba(9,20,44,0.88)", border: `3px solid ${C.accent}`, boxShadow: "0 20px 60px rgba(0,0,0,0.4)" }} />
+      <div style={{ position: "absolute", left: 38, top: 30, display: "flex", flexDirection: "column", gap: 4 }}>
+        <div style={{ fontSize: 40, fontWeight: 900, letterSpacing: "0.12em" }}>SELL THE</div>
+        <div style={{ fontSize: 90, fontWeight: 900, color: C.ink, background: C.accent, borderRadius: 20, padding: "0 20px", lineHeight: 1.1, alignSelf: "flex-start",
+          transform: `scale(${pulse})`, transformOrigin: "left center" }}>EXPERIENCE</div>
+        <div style={{ fontSize: 40, fontWeight: 900, marginTop: 10 }}>
+          not just the <span style={{ position: "relative", color: C.mute }}>product
+            <span style={{ position: "absolute", left: -4, right: -4, top: "54%", height: 6, background: C.bad, borderRadius: 3, transformOrigin: "left", transform: `scaleX(${strike})` }} />
+          </span> 💄
         </div>
       </div>
-    </Panel>
+      {/* a customer imagining using it */}
+      <div style={{ position: "absolute", right: 22, top: 96, width: 220, height: 250, ...pop(t, atIm - 0.25, 0.35) }}>
+        <div style={{ position: "absolute", left: 0, bottom: 0 }}><Person color="#C59CFF" size={110} hair="#2B1A14" /></div>
+        <div style={{ position: "absolute", left: 96, top: 78, width: 18, height: 18, borderRadius: 9, background: "#fff", opacity: ramp(t, atIm, 0.15) }} />
+        <div style={{ position: "absolute", left: 112, top: 50, width: 26, height: 26, borderRadius: 13, background: "#fff", opacity: ramp(t, atIm + 0.08, 0.15) }} />
+        <div style={{ position: "absolute", right: 0, top: 0, width: 130, height: 92, borderRadius: 46, background: "#fff", display: "flex", alignItems: "center", justifyContent: "center", gap: 4,
+          opacity: ramp(t, atIm + 0.15, 0.25), transform: `scale(${0.7 + 0.3 * ramp(t, atIm + 0.15, 0.25)})` }}>
+          <Lips size={64} color={C.lip} /><span style={{ fontSize: 28 }}>😍</span>
+        </div>
+      </div>
+    </div>
   );
 };
 
@@ -570,7 +573,7 @@ const Captions: React.FC<{ t: number }> = ({ t }) => {
       <div style={{ display: "flex", flexWrap: "nowrap", justifyContent: "center", gap: "0 14px", padding: "8px 22px 12px", borderRadius: 22,
         background: "rgba(5,12,30,0.62)", fontFamily: FONT, fontWeight: 900, fontSize: 58, lineHeight: 1.22, whiteSpace: "nowrap" as const, maxWidth: 900 }}>
         {ch.words.map((w, i) => {
-          const p = ramp(t, w.s - 0.04, 0.2);
+          const p = w.s < 0.1 ? 1 : ramp(t, w.s - 0.04, 0.2);
           const k = KEY.has(norm(w.t));
           const speaking = t >= w.s && t < w.e;
           return (
@@ -599,6 +602,7 @@ export const ReelLipstick: React.FC = () => {
       {/* no zoom: the source is 624 px wide, so any punch-in would soften the face */}
       <OffthreadVideo src={staticFile("lipstick/final.mp4")} />
       <AbsoluteFill style={{ background: "linear-gradient(180deg, rgba(0,0,0,0) 46%, rgba(0,0,0,0.26) 62%, rgba(0,0,0,0.36) 100%)" }} />
+      <TeaserScene t={t} />
       <HookScene t={t} />
       <PostScene t={t} />
       <StoryScene t={t} />
@@ -610,7 +614,6 @@ export const ReelLipstick: React.FC = () => {
       <ReviewScene t={t} />
       <DmScene t={t} />
       <CompareScene t={t} />
-      <ImagineScene t={t} />
       <FollowScene t={t} />
       <Captions t={t} />
       <Watermark />

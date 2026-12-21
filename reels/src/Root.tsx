@@ -26,7 +26,7 @@ export const RemotionRoot: React.FC = () => {
         defaultProps={reelCoverDefaults} />
       <Composition id="ReelBottle" component={ReelBottle} durationInFrames={1359} fps={30} width={1080} height={1920} />
       <Composition id="ReelBottleCover" component={ReelBottleCover} durationInFrames={1} fps={30} width={1080} height={1920} />
-      <Composition id="ReelLipstick" component={ReelLipstick} durationInFrames={1521} fps={30} width={1080} height={1920} />
+      <Composition id="ReelLipstick" component={ReelLipstick} durationInFrames={1305} fps={30} width={1080} height={1920} />
       {/* Code scenes for B-roll (codescene.py scaffold / render) */}
       {GEN.map((g) => (
         <Composition key={g.id} id={g.id} component={g.component} durationInFrames={g.durationInFrames} fps={30} width={1080} height={1920} />
