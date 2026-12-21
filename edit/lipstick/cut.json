@@ -3,7 +3,7 @@
  "speed": 1.1,
  "sources": {
   "lip": {
-   "file": "edit/lipstick/src/lip.mp4",
+   "file": "edit/lipstick/src/lip_av.mp4",
    "transcript": "edit/lipstick/transcripts/lip.json"
   }
  },
