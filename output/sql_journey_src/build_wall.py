@@ -21,7 +21,7 @@ for r in range(ROWS):
 
 args, filt, layout = [], [], []
 for i, (c, r, s) in enumerate(tiles):
-    src = SRCS[i % len(SRCS)] if s == 1 else SRCS[[0, 1, 3, 4, 5][(i) % 5]]
+    src = SRCS[i % len(SRCS)] if s == 1 else SRCS[i]
     off = random.uniform(0, 8)
     size = s * PITCH - GAP
     if s == 1:
@@ -30,6 +30,7 @@ for i, (c, r, s) in enumerate(tiles):
     else:
         args += ["-ss", f"{off:.2f}", "-i", P + f"full_{src}.mp4"]
         filt.append(f"[{i}:v]trim=0:60,setpts=PTS-STARTPTS,crop=1080:1080:0:200,scale={size}:{size},format=yuv420p[t{i}]")
+    if s > 1: print("BIG", i, c, r, s, src, round(off, 2))
     layout.append(f"{c * PITCH}_{r * PITCH}")
 n = len(tiles)
 W, H = COLS * PITCH - GAP, ROWS * PITCH - GAP
