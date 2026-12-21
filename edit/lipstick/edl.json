@@ -1,0 +1,196 @@
+{
+ "version": 1,
+ "sources": {
+  "lip": "/home/user/Saijyothi916-claude-video-effects/edit/lipstick/src/lip.mp4"
+ },
+ "speed": 1.0,
+ "speeds": {
+  "lip": 1.0
+ },
+ "grade": "hqdn3d=1.2:1.2:3:3, eq=contrast=1.05:saturation=1.05:gamma=1.02,unsharp=5:5:0.6:5:5:0.0",
+ "ranges": [
+  {
+   "source": "lip",
+   "start": 0.0,
+   "end": 2.867,
+   "speed": 1.0,
+   "beat": ""
+  },
+  {
+   "source": "lip",
+   "start": 3.133,
+   "end": 4.567,
+   "speed": 1.0,
+   "beat": ""
+  },
+  {
+   "source": "lip",
+   "start": 4.733,
+   "end": 8.467,
+   "speed": 1.0,
+   "beat": ""
+  },
+  {
+   "source": "lip",
+   "start": 8.633,
+   "end": 11.433,
+   "speed": 1.0,
+   "beat": ""
+  },
+  {
+   "source": "lip",
+   "start": 11.667,
+   "end": 13.733,
+   "speed": 1.0,
+   "beat": ""
+  },
+  {
+   "source": "lip",
+   "start": 13.867,
+   "end": 16.067,
+   "speed": 1.0,
+   "beat": ""
+  },
+  {
+   "source": "lip",
+   "start": 16.233,
+   "end": 18.733,
+   "speed": 1.0,
+   "beat": ""
+  },
+  {
+   "source": "lip",
+   "start": 18.933,
+   "end": 19.467,
+   "speed": 1.0,
+   "beat": ""
+  },
+  {
+   "source": "lip",
+   "start": 19.667,
+   "end": 21.733,
+   "speed": 1.0,
+   "beat": ""
+  },
+  {
+   "source": "lip",
+   "start": 22.0,
+   "end": 23.033,
+   "speed": 1.0,
+   "beat": ""
+  },
+  {
+   "source": "lip",
+   "start": 23.2,
+   "end": 23.8,
+   "speed": 1.0,
+   "beat": ""
+  },
+  {
+   "source": "lip",
+   "start": 24.067,
+   "end": 25.8,
+   "speed": 1.0,
+   "beat": ""
+  },
+  {
+   "source": "lip",
+   "start": 26.067,
+   "end": 27.733,
+   "speed": 1.0,
+   "beat": ""
+  },
+  {
+   "source": "lip",
+   "start": 27.867,
+   "end": 30.0,
+   "speed": 1.0,
+   "beat": ""
+  },
+  {
+   "source": "lip",
+   "start": 30.233,
+   "end": 33.467,
+   "speed": 1.0,
+   "beat": ""
+  },
+  {
+   "source": "lip",
+   "start": 33.7,
+   "end": 34.367,
+   "speed": 1.0,
+   "beat": ""
+  },
+  {
+   "source": "lip",
+   "start": 34.567,
+   "end": 37.1,
+   "speed": 1.0,
+   "beat": ""
+  },
+  {
+   "source": "lip",
+   "start": 37.3,
+   "end": 39.133,
+   "speed": 1.0,
+   "beat": ""
+  },
+  {
+   "source": "lip",
+   "start": 39.467,
+   "end": 40.1,
+   "speed": 1.0,
+   "beat": ""
+  },
+  {
+   "source": "lip",
+   "start": 40.367,
+   "end": 42.433,
+   "speed": 1.0,
+   "beat": ""
+  },
+  {
+   "source": "lip",
+   "start": 42.633,
+   "end": 44.767,
+   "speed": 1.0,
+   "beat": ""
+  },
+  {
+   "source": "lip",
+   "start": 44.967,
+   "end": 45.633,
+   "speed": 1.0,
+   "beat": ""
+  },
+  {
+   "source": "lip",
+   "start": 45.8,
+   "end": 46.9,
+   "speed": 1.0,
+   "beat": ""
+  },
+  {
+   "source": "lip",
+   "start": 47.2,
+   "end": 50.033,
+   "speed": 1.0,
+   "beat": ""
+  },
+  {
+   "source": "lip",
+   "start": 50.3,
+   "end": 52.533,
+   "speed": 1.0,
+   "beat": ""
+  },
+  {
+   "source": "lip",
+   "start": 52.9,
+   "end": 56.3,
+   "speed": 1.0,
+   "beat": ""
+  }
+ ],
+ "total_duration_s": 50.7
+}

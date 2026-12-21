@@ -1,0 +1,642 @@
+{
+"language_code": "te",
+"text": "మీరు ఒక lipstick అమ్ముతున్నారు అనుకోండి. Just ₹499 కి lipstick available అని post చేస్తే ఎంతమంది కొనాలనుకుంటారు? దానికి బదులుగా ఒక చిన్న story create చేయండి! ఒక అమ్మాయి office కి వెళ్లే ముందు lipstick వేసుకుంటుంది. కానీ మధ్యలో coffee తాగినప్పుడు colour fade అయిపోతుంది. ఇప్పుడు మీ lipstick ని introduce చేయండి. దాని texture, shade, finish, application చూపించండి. Customer కి నచ్చే colours ని swatches ద్వారా demonstrate చేయండి. అలాగే నిజమైన customer reviews కూడా share చేయండి. చివరగా 'మీకు నచ్చిన shade order చేయడానికి DM చేయండి' అని చెప్పండి. చూశారా? Product photo చూపించడం కంటే, దాని experience ని చూపించడం వల్ల customer interest పెరగొచ్చు! గుర్తుపెట్టుకోండి: Don't just advertise your product. Make customers imagine using it. ఇలాంటి practical marketing ideas కోసం Follow అవ్వండి",
+"words": [
+{
+"text": "మీరు",
+"start": 0.02,
+"end": 0.25,
+"type": "word"
+},
+{
+"text": "ఒక",
+"start": 0.25,
+"end": 0.46,
+"type": "word"
+},
+{
+"text": "lipstick",
+"start": 0.46,
+"end": 1.18,
+"type": "word"
+},
+{
+"text": "అమ్ముతున్నారు",
+"start": 1.18,
+"end": 1.82,
+"type": "word"
+},
+{
+"text": "అనుకోండి.",
+"start": 1.82,
+"end": 2.25,
+"type": "word"
+},
+{
+"text": "Just",
+"start": 2.47,
+"end": 2.81,
+"type": "word"
+},
+{
+"text": "₹499",
+"start": 3.22,
+"end": 4.22,
+"type": "word"
+},
+{
+"text": "కి",
+"start": 4.22,
+"end": 4.49,
+"type": "word"
+},
+{
+"text": "lipstick",
+"start": 4.83,
+"end": 5.2,
+"type": "word"
+},
+{
+"text": "available",
+"start": 5.2,
+"end": 5.74,
+"type": "word"
+},
+{
+"text": "అని",
+"start": 5.74,
+"end": 5.92,
+"type": "word"
+},
+{
+"text": "post",
+"start": 5.92,
+"end": 6.25,
+"type": "word"
+},
+{
+"text": "చేస్తే",
+"start": 6.25,
+"end": 6.64,
+"type": "word"
+},
+{
+"text": "ఎంతమంది",
+"start": 6.64,
+"end": 7.3,
+"type": "word"
+},
+{
+"text": "కొనాలనుకుంటారు?",
+"start": 7.3,
+"end": 8.39,
+"type": "word"
+},
+{
+"text": "దానికి",
+"start": 8.71,
+"end": 9.12,
+"type": "word"
+},
+{
+"text": "బదులుగా",
+"start": 9.12,
+"end": 9.6,
+"type": "word"
+},
+{
+"text": "ఒక",
+"start": 9.6,
+"end": 9.76,
+"type": "word"
+},
+{
+"text": "చిన్న",
+"start": 9.76,
+"end": 10.26,
+"type": "word"
+},
+{
+"text": "story",
+"start": 10.26,
+"end": 10.72,
+"type": "word"
+},
+{
+"text": "create",
+"start": 10.72,
+"end": 11.05,
+"type": "word"
+},
+{
+"text": "చేయండి!",
+"start": 11.05,
+"end": 11.36,
+"type": "word"
+},
+{
+"text": "ఒక",
+"start": 11.75,
+"end": 11.82,
+"type": "word"
+},
+{
+"text": "అమ్మాయి",
+"start": 11.82,
+"end": 12.36,
+"type": "word"
+},
+{
+"text": "office",
+"start": 12.36,
+"end": 12.78,
+"type": "word"
+},
+{
+"text": "కి",
+"start": 12.78,
+"end": 12.9,
+"type": "word"
+},
+{
+"text": "వెళ్లే",
+"start": 12.9,
+"end": 13.18,
+"type": "word"
+},
+{
+"text": "ముందు",
+"start": 13.18,
+"end": 13.66,
+"type": "word"
+},
+{
+"text": "lipstick",
+"start": 13.93,
+"end": 14.4,
+"type": "word"
+},
+{
+"text": "వేసుకుంటుంది.",
+"start": 14.4,
+"end": 15.06,
+"type": "word"
+},
+{
+"text": "కానీ",
+"start": 15.23,
+"end": 15.42,
+"type": "word"
+},
+{
+"text": "మధ్యలో",
+"start": 15.42,
+"end": 16.01,
+"type": "word"
+},
+{
+"text": "coffee",
+"start": 16.32,
+"end": 16.56,
+"type": "word"
+},
+{
+"text": "తాగినప్పుడు",
+"start": 16.56,
+"end": 17.26,
+"type": "word"
+},
+{
+"text": "colour",
+"start": 17.26,
+"end": 17.66,
+"type": "word"
+},
+{
+"text": "fade",
+"start": 17.66,
+"end": 18.02,
+"type": "word"
+},
+{
+"text": "అయిపోతుంది.",
+"start": 18.02,
+"end": 18.67,
+"type": "word"
+},
+{
+"text": "ఇప్పుడు",
+"start": 19.01,
+"end": 19.41,
+"type": "word"
+},
+{
+"text": "మీ",
+"start": 19.73,
+"end": 19.9,
+"type": "word"
+},
+{
+"text": "lipstick",
+"start": 19.9,
+"end": 20.4,
+"type": "word"
+},
+{
+"text": "ని",
+"start": 20.4,
+"end": 20.58,
+"type": "word"
+},
+{
+"text": "introduce",
+"start": 20.58,
+"end": 21.26,
+"type": "word"
+},
+{
+"text": "చేయండి.",
+"start": 21.26,
+"end": 21.66,
+"type": "word"
+},
+{
+"text": "దాని",
+"start": 22.07,
+"end": 22.34,
+"type": "word"
+},
+{
+"text": "texture,",
+"start": 22.34,
+"end": 22.95,
+"type": "word"
+},
+{
+"text": "shade,",
+"start": 23.28,
+"end": 23.73,
+"type": "word"
+},
+{
+"text": "finish,",
+"start": 24.15,
+"end": 24.42,
+"type": "word"
+},
+{
+"text": "application",
+"start": 24.42,
+"end": 25.06,
+"type": "word"
+},
+{
+"text": "చూపించండి.",
+"start": 25.06,
+"end": 25.74,
+"type": "word"
+},
+{
+"text": "Customer",
+"start": 26.14,
+"end": 26.45,
+"type": "word"
+},
+{
+"text": "కి",
+"start": 26.45,
+"end": 26.66,
+"type": "word"
+},
+{
+"text": "నచ్చే",
+"start": 26.66,
+"end": 27.02,
+"type": "word"
+},
+{
+"text": "colours",
+"start": 27.02,
+"end": 27.4,
+"type": "word"
+},
+{
+"text": "ని",
+"start": 27.4,
+"end": 27.65,
+"type": "word"
+},
+{
+"text": "swatches",
+"start": 27.96,
+"end": 28.46,
+"type": "word"
+},
+{
+"text": "ద్వారా",
+"start": 28.46,
+"end": 28.76,
+"type": "word"
+},
+{
+"text": "demonstrate",
+"start": 28.76,
+"end": 29.44,
+"type": "word"
+},
+{
+"text": "చేయండి.",
+"start": 29.44,
+"end": 29.92,
+"type": "word"
+},
+{
+"text": "అలాగే",
+"start": 30.3,
+"end": 30.82,
+"type": "word"
+},
+{
+"text": "నిజమైన",
+"start": 31.06,
+"end": 31.46,
+"type": "word"
+},
+{
+"text": "customer",
+"start": 31.46,
+"end": 32.02,
+"type": "word"
+},
+{
+"text": "reviews",
+"start": 32.02,
+"end": 32.38,
+"type": "word"
+},
+{
+"text": "కూడా",
+"start": 32.38,
+"end": 32.66,
+"type": "word"
+},
+{
+"text": "share",
+"start": 32.66,
+"end": 33.0,
+"type": "word"
+},
+{
+"text": "చేయండి.",
+"start": 33.0,
+"end": 33.41,
+"type": "word"
+},
+{
+"text": "చివరగా",
+"start": 33.78,
+"end": 34.31,
+"type": "word"
+},
+{
+"text": "'మీకు",
+"start": 34.66,
+"end": 34.94,
+"type": "word"
+},
+{
+"text": "నచ్చిన",
+"start": 34.94,
+"end": 35.42,
+"type": "word"
+},
+{
+"text": "shade",
+"start": 35.42,
+"end": 35.78,
+"type": "word"
+},
+{
+"text": "order",
+"start": 35.78,
+"end": 36.26,
+"type": "word"
+},
+{
+"text": "చేయడానికి",
+"start": 36.26,
+"end": 37.02,
+"type": "word"
+},
+{
+"text": "DM",
+"start": 37.39,
+"end": 37.74,
+"type": "word"
+},
+{
+"text": "చేయండి'",
+"start": 37.74,
+"end": 38.34,
+"type": "word"
+},
+{
+"text": "అని",
+"start": 38.34,
+"end": 38.54,
+"type": "word"
+},
+{
+"text": "చెప్పండి.",
+"start": 38.54,
+"end": 39.06,
+"type": "word"
+},
+{
+"text": "చూశారా?",
+"start": 39.56,
+"end": 40.04,
+"type": "word"
+},
+{
+"text": "Product",
+"start": 40.45,
+"end": 40.86,
+"type": "word"
+},
+{
+"text": "photo",
+"start": 40.86,
+"end": 41.14,
+"type": "word"
+},
+{
+"text": "చూపించడం",
+"start": 41.14,
+"end": 41.9,
+"type": "word"
+},
+{
+"text": "కంటే,",
+"start": 41.9,
+"end": 42.37,
+"type": "word"
+},
+{
+"text": "దాని",
+"start": 42.71,
+"end": 42.98,
+"type": "word"
+},
+{
+"text": "experience",
+"start": 42.98,
+"end": 43.66,
+"type": "word"
+},
+{
+"text": "ని",
+"start": 43.66,
+"end": 43.74,
+"type": "word"
+},
+{
+"text": "చూపించడం",
+"start": 43.74,
+"end": 44.38,
+"type": "word"
+},
+{
+"text": "వల్ల",
+"start": 44.38,
+"end": 44.7,
+"type": "word"
+},
+{
+"text": "customer",
+"start": 45.05,
+"end": 45.87,
+"type": "word"
+},
+{
+"text": "interest",
+"start": 45.87,
+"end": 46.24,
+"type": "word"
+},
+{
+"text": "పెరగొచ్చు!",
+"start": 46.24,
+"end": 46.82,
+"type": "word"
+},
+{
+"text": "గుర్తుపెట్టుకోండి:",
+"start": 47.29,
+"end": 48.08,
+"type": "word"
+},
+{
+"text": "Don't",
+"start": 48.08,
+"end": 48.64,
+"type": "word"
+},
+{
+"text": "just",
+"start": 48.64,
+"end": 48.92,
+"type": "word"
+},
+{
+"text": "advertise",
+"start": 48.92,
+"end": 49.48,
+"type": "word"
+},
+{
+"text": "your",
+"start": 49.48,
+"end": 49.6,
+"type": "word"
+},
+{
+"text": "product.",
+"start": 49.6,
+"end": 49.96,
+"type": "word"
+},
+{
+"text": "Make",
+"start": 50.39,
+"end": 50.64,
+"type": "word"
+},
+{
+"text": "customers",
+"start": 50.87,
+"end": 51.32,
+"type": "word"
+},
+{
+"text": "imagine",
+"start": 51.32,
+"end": 51.88,
+"type": "word"
+},
+{
+"text": "using",
+"start": 51.88,
+"end": 52.2,
+"type": "word"
+},
+{
+"text": "it.",
+"start": 52.2,
+"end": 52.46,
+"type": "word"
+},
+{
+"text": "ఇలాంటి",
+"start": 52.98,
+"end": 53.28,
+"type": "word"
+},
+{
+"text": "practical",
+"start": 53.28,
+"end": 53.84,
+"type": "word"
+},
+{
+"text": "marketing",
+"start": 53.84,
+"end": 54.34,
+"type": "word"
+},
+{
+"text": "ideas",
+"start": 54.34,
+"end": 54.72,
+"type": "word"
+},
+{
+"text": "కోసం",
+"start": 54.72,
+"end": 55.1,
+"type": "word"
+},
+{
+"text": "Follow",
+"start": 55.29,
+"end": 55.6,
+"type": "word"
+},
+{
+"text": "అవ్వండి",
+"start": 55.6,
+"end": 55.93,
+"type": "word"
+}
+]
+}

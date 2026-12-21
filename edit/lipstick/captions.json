@@ -1,0 +1,1009 @@
+{
+ "duration": 50.7,
+ "segments": [
+  {
+   "i": 0,
+   "source": "lip",
+   "src_start": 0.0,
+   "src_end": 2.867,
+   "out_start": 0.0,
+   "out_dur": 2.867,
+   "speed": 1.0,
+   "beat": ""
+  },
+  {
+   "i": 1,
+   "source": "lip",
+   "src_start": 3.133,
+   "src_end": 4.567,
+   "out_start": 2.867,
+   "out_dur": 1.433,
+   "speed": 1.0,
+   "beat": ""
+  },
+  {
+   "i": 2,
+   "source": "lip",
+   "src_start": 4.733,
+   "src_end": 8.467,
+   "out_start": 4.3,
+   "out_dur": 3.733,
+   "speed": 1.0,
+   "beat": ""
+  },
+  {
+   "i": 3,
+   "source": "lip",
+   "src_start": 8.633,
+   "src_end": 11.433,
+   "out_start": 8.033,
+   "out_dur": 2.8,
+   "speed": 1.0,
+   "beat": ""
+  },
+  {
+   "i": 4,
+   "source": "lip",
+   "src_start": 11.667,
+   "src_end": 13.733,
+   "out_start": 10.833,
+   "out_dur": 2.067,
+   "speed": 1.0,
+   "beat": ""
+  },
+  {
+   "i": 5,
+   "source": "lip",
+   "src_start": 13.867,
+   "src_end": 16.067,
+   "out_start": 12.9,
+   "out_dur": 2.2,
+   "speed": 1.0,
+   "beat": ""
+  },
+  {
+   "i": 6,
+   "source": "lip",
+   "src_start": 16.233,
+   "src_end": 18.733,
+   "out_start": 15.1,
+   "out_dur": 2.5,
+   "speed": 1.0,
+   "beat": ""
+  },
+  {
+   "i": 7,
+   "source": "lip",
+   "src_start": 18.933,
+   "src_end": 19.467,
+   "out_start": 17.6,
+   "out_dur": 0.533,
+   "speed": 1.0,
+   "beat": ""
+  },
+  {
+   "i": 8,
+   "source": "lip",
+   "src_start": 19.667,
+   "src_end": 21.733,
+   "out_start": 18.133,
+   "out_dur": 2.067,
+   "speed": 1.0,
+   "beat": ""
+  },
+  {
+   "i": 9,
+   "source": "lip",
+   "src_start": 22.0,
+   "src_end": 23.033,
+   "out_start": 20.2,
+   "out_dur": 1.033,
+   "speed": 1.0,
+   "beat": ""
+  },
+  {
+   "i": 10,
+   "source": "lip",
+   "src_start": 23.2,
+   "src_end": 23.8,
+   "out_start": 21.233,
+   "out_dur": 0.6,
+   "speed": 1.0,
+   "beat": ""
+  },
+  {
+   "i": 11,
+   "source": "lip",
+   "src_start": 24.067,
+   "src_end": 25.8,
+   "out_start": 21.833,
+   "out_dur": 1.733,
+   "speed": 1.0,
+   "beat": ""
+  },
+  {
+   "i": 12,
+   "source": "lip",
+   "src_start": 26.067,
+   "src_end": 27.733,
+   "out_start": 23.567,
+   "out_dur": 1.667,
+   "speed": 1.0,
+   "beat": ""
+  },
+  {
+   "i": 13,
+   "source": "lip",
+   "src_start": 27.867,
+   "src_end": 30.0,
+   "out_start": 25.233,
+   "out_dur": 2.133,
+   "speed": 1.0,
+   "beat": ""
+  },
+  {
+   "i": 14,
+   "source": "lip",
+   "src_start": 30.233,
+   "src_end": 33.467,
+   "out_start": 27.367,
+   "out_dur": 3.233,
+   "speed": 1.0,
+   "beat": ""
+  },
+  {
+   "i": 15,
+   "source": "lip",
+   "src_start": 33.7,
+   "src_end": 34.367,
+   "out_start": 30.6,
+   "out_dur": 0.667,
+   "speed": 1.0,
+   "beat": ""
+  },
+  {
+   "i": 16,
+   "source": "lip",
+   "src_start": 34.567,
+   "src_end": 37.1,
+   "out_start": 31.267,
+   "out_dur": 2.533,
+   "speed": 1.0,
+   "beat": ""
+  },
+  {
+   "i": 17,
+   "source": "lip",
+   "src_start": 37.3,
+   "src_end": 39.133,
+   "out_start": 33.8,
+   "out_dur": 1.833,
+   "speed": 1.0,
+   "beat": ""
+  },
+  {
+   "i": 18,
+   "source": "lip",
+   "src_start": 39.467,
+   "src_end": 40.1,
+   "out_start": 35.633,
+   "out_dur": 0.633,
+   "speed": 1.0,
+   "beat": ""
+  },
+  {
+   "i": 19,
+   "source": "lip",
+   "src_start": 40.367,
+   "src_end": 42.433,
+   "out_start": 36.267,
+   "out_dur": 2.067,
+   "speed": 1.0,
+   "beat": ""
+  },
+  {
+   "i": 20,
+   "source": "lip",
+   "src_start": 42.633,
+   "src_end": 44.767,
+   "out_start": 38.333,
+   "out_dur": 2.133,
+   "speed": 1.0,
+   "beat": ""
+  },
+  {
+   "i": 21,
+   "source": "lip",
+   "src_start": 44.967,
+   "src_end": 45.633,
+   "out_start": 40.467,
+   "out_dur": 0.667,
+   "speed": 1.0,
+   "beat": ""
+  },
+  {
+   "i": 22,
+   "source": "lip",
+   "src_start": 45.8,
+   "src_end": 46.9,
+   "out_start": 41.133,
+   "out_dur": 1.1,
+   "speed": 1.0,
+   "beat": ""
+  },
+  {
+   "i": 23,
+   "source": "lip",
+   "src_start": 47.2,
+   "src_end": 50.033,
+   "out_start": 42.233,
+   "out_dur": 2.833,
+   "speed": 1.0,
+   "beat": ""
+  },
+  {
+   "i": 24,
+   "source": "lip",
+   "src_start": 50.3,
+   "src_end": 52.533,
+   "out_start": 45.067,
+   "out_dur": 2.233,
+   "speed": 1.0,
+   "beat": ""
+  },
+  {
+   "i": 25,
+   "source": "lip",
+   "src_start": 52.9,
+   "src_end": 56.3,
+   "out_start": 47.3,
+   "out_dur": 3.4,
+   "speed": 1.0,
+   "beat": ""
+  }
+ ],
+ "words": [
+  {
+   "text": "మీరు",
+   "src": 0.02,
+   "start": 0.02,
+   "end": 0.25,
+   "seg": 0
+  },
+  {
+   "text": "ఒక",
+   "src": 0.25,
+   "start": 0.25,
+   "end": 0.46,
+   "seg": 0
+  },
+  {
+   "text": "lipstick",
+   "src": 0.46,
+   "start": 0.46,
+   "end": 1.18,
+   "seg": 0
+  },
+  {
+   "text": "అమ్ముతున్నారు",
+   "src": 1.18,
+   "start": 1.18,
+   "end": 1.82,
+   "seg": 0
+  },
+  {
+   "text": "అనుకోండి.",
+   "src": 1.82,
+   "start": 1.82,
+   "end": 2.25,
+   "seg": 0
+  },
+  {
+   "text": "Just",
+   "src": 2.47,
+   "start": 2.47,
+   "end": 2.81,
+   "seg": 0
+  },
+  {
+   "text": "₹499",
+   "src": 3.22,
+   "start": 2.953,
+   "end": 3.953,
+   "seg": 1
+  },
+  {
+   "text": "కి",
+   "src": 4.22,
+   "start": 3.953,
+   "end": 4.223,
+   "seg": 1
+  },
+  {
+   "text": "lipstick",
+   "src": 4.83,
+   "start": 4.397,
+   "end": 4.767,
+   "seg": 2
+  },
+  {
+   "text": "available",
+   "src": 5.2,
+   "start": 4.767,
+   "end": 5.307,
+   "seg": 2
+  },
+  {
+   "text": "అని",
+   "src": 5.74,
+   "start": 5.307,
+   "end": 5.487,
+   "seg": 2
+  },
+  {
+   "text": "post",
+   "src": 5.92,
+   "start": 5.487,
+   "end": 5.817,
+   "seg": 2
+  },
+  {
+   "text": "చేస్తే",
+   "src": 6.25,
+   "start": 5.817,
+   "end": 6.207,
+   "seg": 2
+  },
+  {
+   "text": "ఎంతమంది",
+   "src": 6.64,
+   "start": 6.207,
+   "end": 6.867,
+   "seg": 2
+  },
+  {
+   "text": "కొనాలనుకుంటారు?",
+   "src": 7.3,
+   "start": 6.867,
+   "end": 7.957,
+   "seg": 2
+  },
+  {
+   "text": "దానికి",
+   "src": 8.71,
+   "start": 8.11,
+   "end": 8.52,
+   "seg": 3
+  },
+  {
+   "text": "బదులుగా",
+   "src": 9.12,
+   "start": 8.52,
+   "end": 9.0,
+   "seg": 3
+  },
+  {
+   "text": "ఒక",
+   "src": 9.6,
+   "start": 9.0,
+   "end": 9.16,
+   "seg": 3
+  },
+  {
+   "text": "చిన్న",
+   "src": 9.76,
+   "start": 9.16,
+   "end": 9.66,
+   "seg": 3
+  },
+  {
+   "text": "story",
+   "src": 10.26,
+   "start": 9.66,
+   "end": 10.12,
+   "seg": 3
+  },
+  {
+   "text": "create",
+   "src": 10.72,
+   "start": 10.12,
+   "end": 10.45,
+   "seg": 3
+  },
+  {
+   "text": "చేయండి!",
+   "src": 11.05,
+   "start": 10.45,
+   "end": 10.76,
+   "seg": 3
+  },
+  {
+   "text": "ఒక",
+   "src": 11.75,
+   "start": 10.917,
+   "end": 10.997,
+   "seg": 4
+  },
+  {
+   "text": "అమ్మాయి",
+   "src": 11.82,
+   "start": 10.987,
+   "end": 11.527,
+   "seg": 4
+  },
+  {
+   "text": "office",
+   "src": 12.36,
+   "start": 11.527,
+   "end": 11.947,
+   "seg": 4
+  },
+  {
+   "text": "కి",
+   "src": 12.78,
+   "start": 11.947,
+   "end": 12.067,
+   "seg": 4
+  },
+  {
+   "text": "వెళ్లే",
+   "src": 12.9,
+   "start": 12.067,
+   "end": 12.347,
+   "seg": 4
+  },
+  {
+   "text": "ముందు",
+   "src": 13.18,
+   "start": 12.347,
+   "end": 12.827,
+   "seg": 4
+  },
+  {
+   "text": "lipstick",
+   "src": 13.93,
+   "start": 12.963,
+   "end": 13.433,
+   "seg": 5
+  },
+  {
+   "text": "వేసుకుంటుంది.",
+   "src": 14.4,
+   "start": 13.433,
+   "end": 14.093,
+   "seg": 5
+  },
+  {
+   "text": "కానీ",
+   "src": 15.23,
+   "start": 14.263,
+   "end": 14.453,
+   "seg": 5
+  },
+  {
+   "text": "మధ్యలో",
+   "src": 15.42,
+   "start": 14.453,
+   "end": 15.043,
+   "seg": 5
+  },
+  {
+   "text": "coffee",
+   "src": 16.32,
+   "start": 15.187,
+   "end": 15.427,
+   "seg": 6
+  },
+  {
+   "text": "తాగినప్పుడు",
+   "src": 16.56,
+   "start": 15.427,
+   "end": 16.127,
+   "seg": 6
+  },
+  {
+   "text": "colour",
+   "src": 17.26,
+   "start": 16.127,
+   "end": 16.527,
+   "seg": 6
+  },
+  {
+   "text": "fade",
+   "src": 17.66,
+   "start": 16.527,
+   "end": 16.887,
+   "seg": 6
+  },
+  {
+   "text": "అయిపోతుంది.",
+   "src": 18.02,
+   "start": 16.887,
+   "end": 17.537,
+   "seg": 6
+  },
+  {
+   "text": "ఇప్పుడు",
+   "src": 19.01,
+   "start": 17.677,
+   "end": 18.077,
+   "seg": 7
+  },
+  {
+   "text": "మీ",
+   "src": 19.73,
+   "start": 18.197,
+   "end": 18.367,
+   "seg": 8
+  },
+  {
+   "text": "lipstick",
+   "src": 19.9,
+   "start": 18.367,
+   "end": 18.867,
+   "seg": 8
+  },
+  {
+   "text": "ని",
+   "src": 20.4,
+   "start": 18.867,
+   "end": 19.047,
+   "seg": 8
+  },
+  {
+   "text": "introduce",
+   "src": 20.58,
+   "start": 19.047,
+   "end": 19.727,
+   "seg": 8
+  },
+  {
+   "text": "చేయండి.",
+   "src": 21.26,
+   "start": 19.727,
+   "end": 20.127,
+   "seg": 8
+  },
+  {
+   "text": "దాని",
+   "src": 22.07,
+   "start": 20.27,
+   "end": 20.54,
+   "seg": 9
+  },
+  {
+   "text": "texture,",
+   "src": 22.34,
+   "start": 20.54,
+   "end": 21.15,
+   "seg": 9
+  },
+  {
+   "text": "shade,",
+   "src": 23.28,
+   "start": 21.313,
+   "end": 21.763,
+   "seg": 10
+  },
+  {
+   "text": "finish,",
+   "src": 24.15,
+   "start": 21.917,
+   "end": 22.187,
+   "seg": 11
+  },
+  {
+   "text": "application",
+   "src": 24.42,
+   "start": 22.187,
+   "end": 22.827,
+   "seg": 11
+  },
+  {
+   "text": "చూపించండి.",
+   "src": 25.06,
+   "start": 22.827,
+   "end": 23.507,
+   "seg": 11
+  },
+  {
+   "text": "Customer",
+   "src": 26.14,
+   "start": 23.64,
+   "end": 23.95,
+   "seg": 12
+  },
+  {
+   "text": "కి",
+   "src": 26.45,
+   "start": 23.95,
+   "end": 24.16,
+   "seg": 12
+  },
+  {
+   "text": "నచ్చే",
+   "src": 26.66,
+   "start": 24.16,
+   "end": 24.52,
+   "seg": 12
+  },
+  {
+   "text": "colours",
+   "src": 27.02,
+   "start": 24.52,
+   "end": 24.9,
+   "seg": 12
+  },
+  {
+   "text": "ని",
+   "src": 27.4,
+   "start": 24.9,
+   "end": 25.15,
+   "seg": 12
+  },
+  {
+   "text": "swatches",
+   "src": 27.96,
+   "start": 25.327,
+   "end": 25.827,
+   "seg": 13
+  },
+  {
+   "text": "ద్వారా",
+   "src": 28.46,
+   "start": 25.827,
+   "end": 26.127,
+   "seg": 13
+  },
+  {
+   "text": "demonstrate",
+   "src": 28.76,
+   "start": 26.127,
+   "end": 26.807,
+   "seg": 13
+  },
+  {
+   "text": "చేయండి.",
+   "src": 29.44,
+   "start": 26.807,
+   "end": 27.287,
+   "seg": 13
+  },
+  {
+   "text": "అలాగే",
+   "src": 30.3,
+   "start": 27.433,
+   "end": 27.953,
+   "seg": 14
+  },
+  {
+   "text": "నిజమైన",
+   "src": 31.06,
+   "start": 28.193,
+   "end": 28.593,
+   "seg": 14
+  },
+  {
+   "text": "customer",
+   "src": 31.46,
+   "start": 28.593,
+   "end": 29.153,
+   "seg": 14
+  },
+  {
+   "text": "reviews",
+   "src": 32.02,
+   "start": 29.153,
+   "end": 29.513,
+   "seg": 14
+  },
+  {
+   "text": "కూడా",
+   "src": 32.38,
+   "start": 29.513,
+   "end": 29.793,
+   "seg": 14
+  },
+  {
+   "text": "share",
+   "src": 32.66,
+   "start": 29.793,
+   "end": 30.133,
+   "seg": 14
+  },
+  {
+   "text": "చేయండి.",
+   "src": 33.0,
+   "start": 30.133,
+   "end": 30.543,
+   "seg": 14
+  },
+  {
+   "text": "చివరగా",
+   "src": 33.78,
+   "start": 30.68,
+   "end": 31.21,
+   "seg": 15
+  },
+  {
+   "text": "'మీకు",
+   "src": 34.66,
+   "start": 31.36,
+   "end": 31.64,
+   "seg": 16
+  },
+  {
+   "text": "నచ్చిన",
+   "src": 34.94,
+   "start": 31.64,
+   "end": 32.12,
+   "seg": 16
+  },
+  {
+   "text": "shade",
+   "src": 35.42,
+   "start": 32.12,
+   "end": 32.48,
+   "seg": 16
+  },
+  {
+   "text": "order",
+   "src": 35.78,
+   "start": 32.48,
+   "end": 32.96,
+   "seg": 16
+  },
+  {
+   "text": "చేయడానికి",
+   "src": 36.26,
+   "start": 32.96,
+   "end": 33.72,
+   "seg": 16
+  },
+  {
+   "text": "DM",
+   "src": 37.39,
+   "start": 33.89,
+   "end": 34.24,
+   "seg": 17
+  },
+  {
+   "text": "చేయండి'",
+   "src": 37.74,
+   "start": 34.24,
+   "end": 34.84,
+   "seg": 17
+  },
+  {
+   "text": "అని",
+   "src": 38.34,
+   "start": 34.84,
+   "end": 35.04,
+   "seg": 17
+  },
+  {
+   "text": "చెప్పండి.",
+   "src": 38.54,
+   "start": 35.04,
+   "end": 35.56,
+   "seg": 17
+  },
+  {
+   "text": "చూశారా?",
+   "src": 39.56,
+   "start": 35.727,
+   "end": 36.207,
+   "seg": 18
+  },
+  {
+   "text": "Product",
+   "src": 40.45,
+   "start": 36.35,
+   "end": 36.76,
+   "seg": 19
+  },
+  {
+   "text": "photo",
+   "src": 40.86,
+   "start": 36.76,
+   "end": 37.04,
+   "seg": 19
+  },
+  {
+   "text": "చూపించడం",
+   "src": 41.14,
+   "start": 37.04,
+   "end": 37.8,
+   "seg": 19
+  },
+  {
+   "text": "కంటే,",
+   "src": 41.9,
+   "start": 37.8,
+   "end": 38.27,
+   "seg": 19
+  },
+  {
+   "text": "దాని",
+   "src": 42.71,
+   "start": 38.41,
+   "end": 38.68,
+   "seg": 20
+  },
+  {
+   "text": "experience",
+   "src": 42.98,
+   "start": 38.68,
+   "end": 39.36,
+   "seg": 20
+  },
+  {
+   "text": "ని",
+   "src": 43.66,
+   "start": 39.36,
+   "end": 39.44,
+   "seg": 20
+  },
+  {
+   "text": "చూపించడం",
+   "src": 43.74,
+   "start": 39.44,
+   "end": 40.08,
+   "seg": 20
+  },
+  {
+   "text": "వల్ల",
+   "src": 44.38,
+   "start": 40.08,
+   "end": 40.4,
+   "seg": 20
+  },
+  {
+   "text": "customer",
+   "src": 45.05,
+   "start": 40.55,
+   "end": 41.133,
+   "seg": 21
+  },
+  {
+   "text": "interest",
+   "src": 45.87,
+   "start": 41.203,
+   "end": 41.573,
+   "seg": 22
+  },
+  {
+   "text": "పెరగొచ్చు!",
+   "src": 46.24,
+   "start": 41.573,
+   "end": 42.153,
+   "seg": 22
+  },
+  {
+   "text": "గుర్తుపెట్టుకోండి:",
+   "src": 47.29,
+   "start": 42.323,
+   "end": 43.113,
+   "seg": 23
+  },
+  {
+   "text": "Don't",
+   "src": 48.08,
+   "start": 43.113,
+   "end": 43.673,
+   "seg": 23
+  },
+  {
+   "text": "just",
+   "src": 48.64,
+   "start": 43.673,
+   "end": 43.953,
+   "seg": 23
+  },
+  {
+   "text": "advertise",
+   "src": 48.92,
+   "start": 43.953,
+   "end": 44.513,
+   "seg": 23
+  },
+  {
+   "text": "your",
+   "src": 49.48,
+   "start": 44.513,
+   "end": 44.633,
+   "seg": 23
+  },
+  {
+   "text": "product.",
+   "src": 49.6,
+   "start": 44.633,
+   "end": 44.993,
+   "seg": 23
+  },
+  {
+   "text": "Make",
+   "src": 50.39,
+   "start": 45.157,
+   "end": 45.407,
+   "seg": 24
+  },
+  {
+   "text": "customers",
+   "src": 50.87,
+   "start": 45.637,
+   "end": 46.087,
+   "seg": 24
+  },
+  {
+   "text": "imagine",
+   "src": 51.32,
+   "start": 46.087,
+   "end": 46.647,
+   "seg": 24
+  },
+  {
+   "text": "using",
+   "src": 51.88,
+   "start": 46.647,
+   "end": 46.967,
+   "seg": 24
+  },
+  {
+   "text": "it.",
+   "src": 52.2,
+   "start": 46.967,
+   "end": 47.227,
+   "seg": 24
+  },
+  {
+   "text": "ఇలాంటి",
+   "src": 52.98,
+   "start": 47.38,
+   "end": 47.68,
+   "seg": 25
+  },
+  {
+   "text": "practical",
+   "src": 53.28,
+   "start": 47.68,
+   "end": 48.24,
+   "seg": 25
+  },
+  {
+   "text": "marketing",
+   "src": 53.84,
+   "start": 48.24,
+   "end": 48.74,
+   "seg": 25
+  },
+  {
+   "text": "ideas",
+   "src": 54.34,
+   "start": 48.74,
+   "end": 49.12,
+   "seg": 25
+  },
+  {
+   "text": "కోసం",
+   "src": 54.72,
+   "start": 49.12,
+   "end": 49.5,
+   "seg": 25
+  },
+  {
+   "text": "Follow",
+   "src": 55.29,
+   "start": 49.69,
+   "end": 50.0,
+   "seg": 25
+  },
+  {
+   "text": "అవ్వండి",
+   "src": 55.6,
+   "start": 50.0,
+   "end": 50.33,
+   "seg": 25
+  }
+ ]
+}
