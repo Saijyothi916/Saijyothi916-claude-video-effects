@@ -76,10 +76,23 @@ def compose(text, link="", footer=""):
     return fit(text, MAX_BYTES - len(tail.encode())) + tail
 
 
+def tagged(name):
+    """A log function that shows which account a line belongs to."""
+    return lambda *parts: log(f"[@{name}]", *parts)
+
+
 def load_config(path=HERE / "config.yaml"):
     config = yaml.safe_load(Path(path).read_text(encoding="utf-8"))
     config["links"] = config.get("links") or {}
     config["campaigns"] = config.get("campaigns") or {}
+    accounts = config.get("accounts") or []
+    if not accounts or not all(a.get("username") and a.get("token") for a in accounts):
+        raise ConfigError("accounts needs a username and a token name for each account")
+    for a in accounts:
+        a["username"] = str(a["username"]).lstrip("@").lower()
+    for field in ("username", "token"):
+        if len({a[field] for a in accounts}) < len(accounts):
+            raise ConfigError(f"two accounts have the same {field}")
     for name, c in config["campaigns"].items():
         if c.get("link") not in config["links"]:
             raise ConfigError(f"campaign '{name}' uses link '{c.get('link')}', "
@@ -148,6 +161,9 @@ class Bot:
     def __init__(self, config, ig, memory, brain=None, live=False):
         self.config, self.ig, self.memory = config, ig, memory
         self.brain, self.live = brain, live
+        self.log = tagged(ig.username)
+        # My other accounts: answering them could make two bots chat forever.
+        self.mine = {a["username"] for a in config["accounts"]} | {ig.username}
         if memory.get("started") is None:
             memory.set("started", time.time())
         # Comments and messages from before the first run are left alone.
@@ -158,7 +174,7 @@ class Bot:
     def send(self, label, text, call):
         if self.memory.sends_last_hour() >= self.config["max_sends_per_hour"]:
             raise InstagramError("max_sends_per_hour reached, will continue later", retry=True)
-        log(f"{'SENT' if self.live else 'WOULD SEND'} {label}:\n    " + text.replace("\n", "\n    "))
+        self.log(f"{'SENT' if self.live else 'WOULD SEND'} {label}:\n    " + text.replace("\n", "\n    "))
         if self.live:
             call(text)
         self.memory.record(text)
@@ -181,7 +197,7 @@ class Bot:
 
     def hand_over(self, person, note):
         self.memory.set(f"paused:{person}", time.time())
-        log(f"👉 NEEDS YOU: @{person}: {note}")
+        self.log(f"👉 NEEDS YOU: @{person}: {note}")
 
     # -- comments
 
@@ -236,18 +252,18 @@ class Bot:
                 self.memory.release(key)
             if e.bad_token:
                 raise
-            log(f"⚠️  {key}: {e}{' (will retry)' if e.retry else ''}")
+            self.log(f"⚠️  {key}: {e}{' (will retry)' if e.retry else ''}")
             return not e.retry
         except anthropic.APIError as e:
             self.memory.release(key)
-            log(f"⚠️  Claude problem ({type(e).__name__}), will retry")
+            self.log(f"⚠️  Claude problem ({type(e).__name__}), will retry")
             return False
 
     def handle_comment(self, comment, post):
         text = comment.get("text") or ""
         person = comment.get("username") or (comment.get("from") or {}).get("username")
         age = time.time() - when(comment["timestamp"])
-        if person == self.ig.username or when(comment["timestamp"]) < self.started \
+        if person in self.mine or when(comment["timestamp"]) < self.started \
                 or age > 7 * DAY or self.answered_by_me(comment):
             return
         if person and self.memory.seen(f"stopped:{person}"):
@@ -273,7 +289,7 @@ class Bot:
         except InstagramError as e:
             if e.retry or e.bad_token:
                 raise
-            log(f"⚠️  DM to @{person} was refused: {e}")
+            self.log(f"⚠️  DM to @{person} was refused: {e}")
             public = self.config["dm_failed_reply"]
         self.public_reply(comment, person, public)
 
@@ -285,12 +301,12 @@ class Bot:
         except InstagramError as e:
             if e.bad_token:
                 raise
-            log(f"⚠️  public reply to @{person} failed: {e}")
+            self.log(f"⚠️  public reply to @{person} failed: {e}")
 
     def answer_comment(self, comment, post, person, text):
         d = self.brain.comment(post.get("caption") or "", text)
         if d is None or d.action == "handoff":
-            log(f"👉 NEEDS YOU: comment by @{person}: {text!r} "
+            self.log(f"👉 NEEDS YOU: comment by @{person}: {text!r} "
                 f"{post.get('permalink', '')} {d.text if d else ''}")
         elif d.action == "reply" and (clean := URL.sub("", d.text).strip()):
             self.send(f"public reply to @{person}", fit(clean),
@@ -324,19 +340,19 @@ class Bot:
         person = last["from"].get("username") or user_id
         text = last.get("message") or ""
 
-        if self.memory.seen(f"stopped:{person}"):
+        if person in self.mine or self.memory.seen(f"stopped:{person}"):
             return
         if " ".join(words(text)) in STOP_WORDS:
             self.memory.claim(f"stopped:{person}")
-            log(f"@{person} turned auto-replies off")
+            self.log(f"@{person} turned auto-replies off")
             return
         pause = self.config["human_pause_hours"] * 3600
         if time.time() - float(self.memory.get(f"paused:{person}", 0)) < pause:
-            log(f"💬 @{person} wrote (bot is paused in this chat)")
+            self.log(f"💬 @{person} wrote (bot is paused in this chat)")
             return
         if any(self.is_me(m) and time.time() - when(m["created_time"]) < pause
                and not self.memory.wrote(m.get("message") or "") for m in messages):
-            log(f"💬 @{person} wrote (you are handling this chat)")
+            self.log(f"💬 @{person} wrote (you are handling this chat)")
             return
 
         reply = self.dm_reply(text, messages, person)
@@ -350,7 +366,7 @@ class Bot:
         if name:
             return self.campaign_text(self.config["campaigns"][name], person)
         if not (self.brain and self.config["ai"]["answer_dms"]):
-            log(f"💬 @{person} wrote: {text!r}")
+            self.log(f"💬 @{person} wrote: {text!r}")
             return None
         transcript = "\n".join(
             f"{'CREATOR' if self.is_me(m) else 'PERSON'}: {m.get('message') or '[photo, video or reaction]'}"
@@ -378,21 +394,31 @@ class Bot:
         except InstagramError as e:
             # Normal on the first day: tokens can be refreshed after 24 hours.
             self.memory.set("token_time", time.time() - 6 * DAY)
-            log(f"⚠️  {e}. Will try again tomorrow.")
+            self.log(f"⚠️  {e}. Will try again tomorrow.")
 
-    def run(self):
-        while True:
-            for check in (self.check_comments, self.check_dms):
-                try:
-                    check()
-                except InstagramError as e:
-                    if e.bad_token:
-                        sys.exit(f"Instagram token no longer works: {e}\n"
-                                 "Make a new one (README step 1) and put it in .env.")
-                    log(f"⚠️  {e}")
-            if self.live:
-                self.keep_token_fresh()
-            time.sleep(self.config["check_every_seconds"])
+    def check_once(self):
+        """One round. False if this account's token has stopped working."""
+        for check in (self.check_comments, self.check_dms):
+            try:
+                check()
+            except InstagramError as e:
+                if e.bad_token:
+                    self.log(f"❌ STOPPED: token no longer works: {e}. Make a new one "
+                             "(README step 1), put it in .env and restart the bot.")
+                    return False
+                self.log(f"⚠️  {e}")
+        if self.live:
+            self.keep_token_fresh()
+        return True
+
+
+def run_all(bots):
+    """One account's problem never stops the others."""
+    while bots:
+        bots = [bot for bot in bots if bot.check_once()]
+        if bots:
+            time.sleep(bots[0].config["check_every_seconds"])
+    sys.exit("No working accounts left.")
 
 
 # ------------------------------------------------------------------ commands
@@ -419,17 +445,31 @@ def try_chat(config, brain):
         print(f"bot> {reply or '(no reply)'}\n")
 
 
-def get_instagram(memory):
-    token = os.getenv("INSTAGRAM_TOKEN", "").strip()
+def with_retry(work, tries=4):
+    for left in reversed(range(tries)):
+        try:
+            return work()
+        except InstagramError as e:
+            if not e.retry or not left:
+                raise
+            time.sleep(15)
+
+
+def get_instagram(account, memory):
+    token = os.getenv(account["token"], "").strip()
     if not token:
-        sys.exit("INSTAGRAM_TOKEN is missing in .env (README step 1).")
+        raise InstagramError(f"{account['token']} is empty in .env (README step 1)")
     # Use the refreshed token unless a new one was pasted into .env.
     mark = hashlib.sha256(token.encode()).hexdigest()
     if memory.get("env_token") != mark:
         memory.set("env_token", mark)
         memory.set("token", token)
         memory.set("token_time", 0)
-    return Instagram(memory.get("token"))
+    ig = Instagram(memory.get("token"))
+    if ig.login().lower() != account["username"]:
+        raise InstagramError(f"{account['token']} belongs to @{ig.username}. "
+                             "Are the two tokens swapped in .env?")
+    return ig
 
 
 def main():
@@ -450,32 +490,41 @@ def main():
         if args.live:
             sys.exit("Not starting live with missing links.")
 
-    brain = Brain(config) if os.getenv("ANTHROPIC_API_KEY", "").strip() else None
-    if not brain:
+    use_ai = bool(os.getenv("ANTHROPIC_API_KEY", "").strip())
+    if not use_ai:
         print("ℹ️  No ANTHROPIC_API_KEY: keyword replies only, no AI.")
     if args.command == "try":
-        return try_chat(config, brain)
+        return try_chat(config, Brain(config) if use_ai else None)
 
-    # A practice run must not mark real comments as answered.
-    memory = Memory(HERE / "bot.db" if args.live else ":memory:")
-    ig = get_instagram(memory)
-    try:
-        print(f"✅ Instagram: @{ig.login()}")
-        if args.command == "check":
-            print(f"✅ Can read posts: {len(ig.posts(5))}")
-            ig.conversations(1)
-            print("✅ Can read DMs")
-            if brain:
-                brain.client.models.retrieve(brain.model)
-                print(f"✅ Claude: {brain.model}")
-            return
-    except InstagramError as e:
-        sys.exit(f"❌ Instagram: {e}")
-    except anthropic.APIError as e:
-        sys.exit(f"❌ Claude: {e}")
+    if use_ai:
+        try:
+            anthropic.Anthropic().models.retrieve(config["ai"]["model"])
+            print(f"✅ Claude: {config['ai']['model']}")
+        except anthropic.APIError as e:
+            sys.exit(f"❌ Claude: {e}")
 
-    log("Bot started,", "LIVE" if args.live else "practice mode: nothing will be sent")
-    Bot(config, ig, memory, brain, args.live).run()
+    bots = []
+    for account in config["accounts"]:
+        name = account["username"]
+        # A practice run must not mark real comments as answered.
+        memory = Memory(HERE / f"bot-{name}.db" if args.live else ":memory:")
+        try:
+            ig = with_retry(lambda: get_instagram(account, memory))
+            with_retry(lambda: (ig.posts(1), ig.conversations(1)))
+        except InstagramError as e:
+            print(f"❌ @{name}: {e}")
+            continue
+        print(f"✅ @{name}: can read posts and DMs")
+        brain = Brain(config, about_me=account.get("about_me")) if use_ai else None
+        bots.append(Bot(config, ig, memory, brain, args.live))
+
+    if args.command == "check":
+        sys.exit(0 if len(bots) == len(config["accounts"]) else 1)
+    if not bots:
+        sys.exit("No account could be started.")
+    log(f"Bot started for {len(bots)} of {len(config['accounts'])} accounts,",
+        "LIVE" if args.live else "practice mode: nothing will be sent")
+    run_all(bots)
 
 
 if __name__ == "__main__":

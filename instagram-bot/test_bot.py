@@ -44,6 +44,7 @@ class FakeIG:
         if self.fail: raise self.fail
         self.dms.append((to, text))
     private_reply = send_dm = _dm
+    def refresh_token(self): return "new"
     def reply_to_comment(self, cid, text): self.public.append((cid, text))
 
 
@@ -201,9 +202,51 @@ def test_telugu_fits_byte_limit_and_keeps_link():
 
 def test_config_rejects_any_comment_everywhere(tmp_path):
     f = tmp_path / "c.yaml"
-    f.write_text("links: {a: {url: x, about: y}}\ncampaigns: {c: {any_comment: true, link: a, dm: '{link}'}}")
-    with pytest.raises(b.ConfigError):
+    f.write_text("accounts: [{username: u, token: T}]\nlinks: {a: {url: x, about: y}}\ncampaigns: {c: {any_comment: true, link: a, dm: '{link}'}}")
+    with pytest.raises(b.ConfigError, match="any_comment"):
         b.load_config(f)
+
+
+def test_my_other_account_is_never_answered():
+    bot, ig = make(Decision(action="reply", text="Hi", link=None))
+    ig.comment_list = [comment("Career", user="jyo.analyst0.1")]
+    ig.chat = [msg("career")]
+    ig.chat[0]["from"] = {"username": "jyo.analytics", "id": "9"}
+    bot.check_comments()
+    bot.check_dms()
+    assert not ig.dms and not ig.public
+
+
+def test_one_dead_token_does_not_stop_the_other(monkeypatch):
+    (good, ig), (bad, bad_ig) = make(), make()
+    def expired(limit): raise InstagramError("expired", bad_token=True)
+    bad_ig.posts = expired
+    ig.comment_list = [comment("Career")]
+    def after_round(seconds): raise KeyboardInterrupt
+    monkeypatch.setattr(b.time, "sleep", after_round)
+    with pytest.raises(KeyboardInterrupt):
+        b.run_all([bad, good])
+    assert len(ig.dms) == 1
+    with pytest.raises(SystemExit):
+        b.run_all([bad])
+
+
+def test_startup_retries_network_trouble(monkeypatch):
+    monkeypatch.setattr(b.time, "sleep", lambda s: None)
+    answers = [InstagramError("busy", retry=True), "ok"]
+    def work():
+        a = answers.pop(0)
+        if isinstance(a, Exception): raise a
+        return a
+    assert b.with_retry(work) == "ok"
+
+
+def test_swapped_tokens_are_caught(monkeypatch):
+    monkeypatch.setenv("T", "tok")
+    monkeypatch.setattr(Instagram, "login", lambda self: setattr(self, "username", "b") or "b")
+    with pytest.raises(InstagramError, match="swapped"):
+        b.get_instagram({"username": "a", "token": "T"}, b.Memory(":memory:"))
+    assert b.get_instagram({"username": "b", "token": "T"}, b.Memory(":memory:"))
 
 
 # -- the real clients, with only the network replaced

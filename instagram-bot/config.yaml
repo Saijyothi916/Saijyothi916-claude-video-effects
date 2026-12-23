@@ -1,5 +1,16 @@
 # Everything you normally change lives here. Restart the bot after editing.
 
+# ------------------------------------------------------------- your accounts
+# One bot runs all of them. Links, campaigns and AI settings below are shared;
+# a campaign with posts only acts on the account that owns those posts.
+# token:    the name of the line in .env that holds this account's token.
+# about_me: optional, replaces the shared about_me for this account.
+accounts:
+  - username: jyo.analytics
+    token: INSTAGRAM_TOKEN_ANALYTICS
+  - username: jyo.analyst0.1
+    token: INSTAGRAM_TOKEN_ANALYST
+
 # ---------------------------------------------------------------- your links
 # The bot can only ever send links listed here. It never makes one up.
 # "about" tells the AI when a link is the right one.
@@ -54,7 +65,7 @@ ai:
   answer_comments: true   # answer real questions in comments, skip the rest
   model: claude-opus-5-6
   about_me: |
-    Jyo Analytics (@jyo.analytics) makes Telugu reels about digital marketing,
+    Jyo Analytics makes Telugu reels about digital marketing,
     Meta Ads, Instagram growth and careers, mostly for small businesses,
     shop owners and beginners.
   style: |
@@ -71,6 +82,6 @@ disclosure: "🤖 Auto-reply. Type STOP to turn it off."
 # When you answer someone yourself, the bot stays out of that chat this long.
 # The same applies after it hands a chat over to you.
 human_pause_hours: 12
-max_sends_per_hour: 100
+max_sends_per_hour: 100   # for each account
 check_every_seconds: 60
 posts_to_watch: 50

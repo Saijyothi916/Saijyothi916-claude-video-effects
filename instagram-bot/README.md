@@ -1,6 +1,6 @@
 # Instagram auto-reply bot
 
-Replies to comments and DMs on your Instagram professional account and sends your links, using Meta's official API.
+Replies to comments and DMs on one or more Instagram professional accounts and sends your links, using Meta's official API.
 
 - **"Comment CAREER" posts:** everyone who comments, even just 🙌, gets the link by DM plus a public "check your DM" reply. Typos like "Enquirys" work too.
 - **DMs:** Claude answers in Telugu, English or Telugu in English letters, and sends the right link when it fits.
@@ -23,7 +23,11 @@ cp .env.example .env
 1. In the Instagram app, open Settings → Messages and story replies → Message controls → Connected tools, and allow access to messages.
 2. At [developers.facebook.com](https://developers.facebook.com/apps), create an app and choose the Instagram use case (messaging and content).
 3. Open **API setup with Instagram login**, and add the permissions `instagram_business_basic`, `instagram_business_manage_messages` and `instagram_business_manage_comments`.
-4. Add your Instagram account, click **Generate token**, and paste it into `.env` as `INSTAGRAM_TOKEN`.
+4. Add **both** Instagram accounts to the same app. Click **Generate token** for each one and paste it into `.env`:
+   - @jyo.analytics → `INSTAGRAM_TOKEN_ANALYTICS`
+   - @jyo.analyst0.1 → `INSTAGRAM_TOKEN_ANALYST`
+
+Do step 1.1 on both accounts, and make sure both are professional (Business or Creator) accounts. If only one token is filled in, the bot runs that account and skips the other.
 
 **2. Claude key** (for AI replies)
 Create a key at [platform.claude.com](https://platform.claude.com) and paste it into `.env` as `ANTHROPIC_API_KEY`. This is billed per use, separately from a Claude subscription. Without a key, the bot still does the keyword replies and links.
@@ -40,11 +44,15 @@ python bot.py run          # practice: shows what it would send, sends nothing
 python bot.py run --live   # really send
 ```
 
-The bot works only while it is running. For 24/7, leave it on a computer that stays awake, or run `python bot.py run --live` on an always-on server. Keep `bot.db`: it remembers who already got what. After a break it catches up on comments up to 7 days old and DMs up to 24 hours old. Comments and DMs from before the first live run are never touched.
+The bot works only while it is running. For 24/7, leave it on a computer that stays awake, or run `python bot.py run --live` on an always-on server. Keep the `bot-<account>.db` files: they remember who already got what. After a break it catches up on comments up to 7 days old and DMs up to 24 hours old. Comments and DMs from before the first live run are never touched.
 
 ## New "comment X" reel
 
 Add the link under `links`, copy a block under `campaigns`, put the new reel's code in `posts`, and restart the bot.
+
+## Accounts
+
+Both accounts run in one window, and each line shows which account it is about. They share the links, campaigns and AI settings, but each has its own memory and hourly limit. The bot never answers one of your accounts from the other. To add or remove an account, edit `accounts` in `config.yaml`.
 
 ## Good to know
 
