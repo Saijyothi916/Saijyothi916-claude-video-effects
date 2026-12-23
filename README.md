@@ -1,11 +1,12 @@
 # Claude Effects and Animations
 
-Four free collections in one repo:
+Five free collections in one repo:
 
 1. **51 video effects** for your own footage, by [Vibha Ramprakash](https://github.com/Vibha-Ramprakash/claude-video-effects)
 2. **11 animation skills** that need no footage, by [Artem Novitckii](https://github.com/artemnovitckii/claude-animation-skills), in `animations/`
 3. **A full video editor**: cuts, captions, color grading and narrated explainers, by [Assaf Kipnis](https://github.com/assafkip/claude-video-editor), in `video-editor/`
 4. **Remotion cinematic product videos**: kinetic brand and launch videos built in code, by [Vibha Ramprakash](https://github.com/Vibha-Ramprakash/remotion-cinematic-skill), in `cinematic/`
+5. **An Instagram auto-reply bot**: answers comments and DMs and sends your links, in `instagram-bot/`
 
 ## Part 1: 51 Free Video Effects
 
@@ -169,6 +170,10 @@ ln -s ~/.claude/skills/effects/cinematic ~/.claude/skills/remotion-cinematic
 Then restart Claude Code and ask: *"Make me a cinematic product launch video in Remotion for my app."* Claude runs a short intake, shows a storyboard and then builds the video. See `cinematic/README.md` for the full workflow.
 
 **Licence:** PolyForm Noncommercial 1.0.0, see `cinematic/LICENSE`. Personal, non-commercial use only: no commercial use and no reselling.
+
+## Part 5: Instagram auto-reply bot
+
+The `instagram-bot/` folder holds a bot that replies to your Instagram comments and DMs and sends the link you promised in a reel. See `instagram-bot/README.md` for setup.
 
 ## If something goes wrong
 Just tell Claude what you see ("the word covers my face", "it's too fast"). It will fix the plan and render again.
