@@ -1,6 +1,5 @@
 {
  "duration": 38.75,
- "freeze": 37.96,
  "keep": [[0, 3.98], [4.29, 34.57], [34.91, 39.4]],
  "hook": {"text": "Campaign? Ad Set? Ad?", "seconds": 3},
  "cta": {"text": "Follow for Day 3", "seconds": 3},
@@ -50,6 +49,9 @@
   [29.4, 31.12, {"tab": 0, "title": "Boutique", "style": "summary", "cells": [["Campaign", "Goal"], ["Ad set", "Audience"], ["Ad", "Advertisement"]], "on": [0], "show": 1}],
   [31.12, 33.18, {"tab": 1, "title": "Boutique", "style": "summary", "cells": [["Campaign", "Goal"], ["Ad set", "Audience"], ["Ad", "Advertisement"]], "on": [1], "show": 2}],
   [33.18, 34.57, {"tab": 2, "title": "Boutique", "style": "summary", "cells": [["Campaign", "Goal"], ["Ad set", "Audience"], ["Ad", "Advertisement"]], "on": [2], "show": 3}],
-  [34.91, 39.4, {"tab": null, "title": "Boutique", "style": "summary", "cells": [["Campaign", "Goal"], ["Ad set", "Audience"], ["Ad", "Advertisement"]], "on": [0, 1, 2], "show": 3}]
+  [34.91, 36.6, {"tab": null, "title": "Boutique", "style": "summary", "cells": [["Campaign", "Goal"], ["Ad set", "Audience"], ["Ad", "Advertisement"]], "on": [0, 1, 2], "show": 3}],
+  [36.6, 37.1, {"style": "page", "title": "Boutique", "cells": [["Campaign", "Goal", "Leads or sales"], ["Ad set", "Audience", "Location, budget, schedule"], ["Ad", "Advertisement", "Image, video, headline, CTA"]], "on": [0]}],
+  [37.1, 37.55, {"style": "page", "title": "Boutique", "cells": [["Campaign", "Goal", "Leads or sales"], ["Ad set", "Audience", "Location, budget, schedule"], ["Ad", "Advertisement", "Image, video, headline, CTA"]], "on": [0, 1]}],
+  [37.55, 39.5, {"style": "page", "title": "Boutique", "cells": [["Campaign", "Goal", "Leads or sales"], ["Ad set", "Audience", "Location, budget, schedule"], ["Ad", "Advertisement", "Image, video, headline, CTA"]], "on": [0, 1, 2]}]
  ]
 }

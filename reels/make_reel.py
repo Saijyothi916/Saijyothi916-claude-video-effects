@@ -6,7 +6,7 @@
   make_reel.py render VIDEO plan.json OUT.mp4              final video
 
 All times in the plan are seconds in the ORIGINAL video, except "duration" and
-hook/cta "seconds". Optional "freeze" holds a blurred still from that time on. "keep" lists the parts to keep; *stars* mark yellow words.
+hook/cta "seconds". "keep" lists the parts to keep; *stars* mark yellow words.
 Needs ffmpeg (with libass) and pillow.
 """
 import argparse, json, re, subprocess, tempfile
@@ -212,6 +212,32 @@ def tabs_panel(o, path):
     im.save(path)
 
 
+def page_panel(o, path):
+    """Full-screen Ads Manager page for voice-over parts. cells [[label, value, note]...], on [lit]."""
+    im = Image.new("RGB", (W, H), "#0a0d1c")
+    d = ImageDraw.Draw(im)
+    ink, grey, blue, line = "#1c2b33", "#5b6770", "#0a6fe8", "#d5dadf"
+    x0, y0, x1, y1 = LEFT, 280, RIGHT, 1290
+    d.rounded_rectangle((x0, y0, x1, y1), 30, fill="#ffffff")
+    d.text((x0 + 36, y0 + 58), "Ads Manager", font=inter(46, 750), fill=ink, anchor="lm")
+    d.text((x0 + 348, y0 + 61), o.get("title", ""), font=inter(34), fill=grey, anchor="lm")
+    d.rounded_rectangle((x1 - 232, y0 + 32, x1 - 32, y0 + 84), 26, fill="#eceff2")
+    d.text((x1 - 132, y0 + 58), "Sample data", font=inter(28, 600), fill=grey, anchor="mm")
+    d.line((x0, y0 + 112, x1, y0 + 112), fill=line, width=3)
+    n = len(o["cells"])
+    ch = (y1 - y0 - 112 - 32 - 24 * n) / n
+    for i, (label, value, note) in enumerate(o["cells"]):
+        y, lit = y0 + 140 + i * (ch + 24), i in o.get("on", [])
+        d.rounded_rectangle((x0 + 32, y, x1 - 32, y + ch), 22, fill="#e7f1fe" if lit else "#f7f8fa",
+                            outline=blue if lit else line, width=8 if lit else 3)
+        d.ellipse((x0 + 64, y + ch / 2 - 44, x0 + 152, y + ch / 2 + 44), fill=blue if lit else "#b8c0c7")
+        d.text((x0 + 108, y + ch / 2), str(i + 1), font=inter(48, 800), fill="#ffffff", anchor="mm")
+        d.text((x0 + 188, y + ch * 0.24), label, font=inter(36, 600), fill=grey, anchor="lm")
+        d.text((x0 + 188, y + ch * 0.50), value, font=inter(62, 800), fill=blue if lit else ink, anchor="lm")
+        d.text((x0 + 188, y + ch * 0.77), note, font=inter(32), fill=grey, anchor="lm")
+    im.save(path)
+
+
 # ---------- filters ----------
 def zoom_expr(plan):
     z = [(round(to_reel(plan, t) * FPS), a, b) for t, a, b in plan["zooms"]]
@@ -228,12 +254,7 @@ def build(plan, tmp):
     write_ass(plan, tmp / "text.ass")
     inputs, f = [], []
     n = len(plan["keep"])
-    # "freeze": from this time hold a blurred still (damaged or missing footage); audio plays on
-    fz, hold = plan.get("freeze"), ""
-    if fz:
-        hold = (f",trim=0:{fz},tpad=stop_mode=clone:stop_duration={plan['keep'][-1][1]-fz+1:.3f},"
-                f"gblur=sigma=14:enable='gte(t,{fz})',eq=brightness=-0.12:enable='gte(t,{fz})'")
-    f.append(f"[0:v]fps={FPS}{hold},split={n}" + "".join(f"[s{i}]" for i in range(n)))
+    f.append(f"[0:v]fps={FPS},split={n}" + "".join(f"[s{i}]" for i in range(n)))
     f.append(f"[0:a]aresample=48000,asplit={n}" + "".join(f"[t{i}]" for i in range(n)))
     for i, (a, b) in enumerate(plan["keep"]):
         f.append(f"[s{i}]trim={a}:{b},setpts=PTS-STARTPTS[v{i}]")
@@ -245,10 +266,16 @@ def build(plan, tmp):
              f"unsharp=5:5:0.4:5:5:0[p0]")
     for i, (a, b, kind) in enumerate(plan["panels"]):
         png = tmp / f"panel{i}.png"
-        tabs_panel(kind, png) if isinstance(kind, dict) else panel(plan, kind, png)
+        full = isinstance(kind, dict) and kind.get("style") == "page"
+        if full:
+            page_panel(kind, png)
+        elif isinstance(kind, dict):
+            tabs_panel(kind, png)
+        else:
+            panel(plan, kind, png)
         inputs += ["-i", png]
         a, b = to_reel(plan, a), to_reel(plan, b)
-        f.append(f"[p{i}][{i+1}:v]overlay={LEFT}:{PANEL_Y}:enable='gte(t,{a:.3f})*lt(t,{b:.3f})'[p{i+1}]")
+        f.append(f"[p{i}][{i+1}:v]overlay={0 if full else LEFT}:{0 if full else PANEL_Y}:enable='gte(t,{a:.3f})*lt(t,{b:.3f})'[p{i+1}]")
     f.append(f"[p{len(plan['panels'])}]ass={tmp/'text.ass'}:fontsdir={FONTS},format=yuv420p[v]")
     f.append("[ca]highpass=f=80,afftdn=nr=10:nf=-45,acompressor=threshold=-26dB:ratio=2.5:attack=8:release=120,"
              "loudnorm=I=-14:TP=-1.5:LRA=7,aresample=48000[a]")
