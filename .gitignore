@@ -3,3 +3,10 @@ __pycache__/
 *.pyc
 .DS_Store
 scripts/fx_private.py
+
+# Rendered videos stay out of GitHub
+*.[mM][pP]4
+*.[mM][oO][vV]
+*.[wW][eE][bB][mM]
+*.[mM][kK][vV]
+*.[mM]4[vV]
