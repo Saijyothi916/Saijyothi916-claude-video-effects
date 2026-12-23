@@ -6,7 +6,7 @@
   make_reel.py render VIDEO plan.json OUT.mp4              final video
 
 All times in the plan are seconds in the ORIGINAL video, except "duration" and
-hook/cta "seconds". "keep" lists the parts to keep; *stars* mark yellow words.
+hook/cta "seconds". Optional "freeze" holds a blurred still from that time on. "keep" lists the parts to keep; *stars* mark yellow words.
 Needs ffmpeg (with libass) and pillow.
 """
 import argparse, json, re, subprocess, tempfile
@@ -150,6 +150,68 @@ def panel(plan, kind, path):
     im.save(path)
 
 
+def tabs_panel(o, path):
+    """Campaign / Ad set / Ad panel. o: tab (0-2 or null), title, cells [[label, value]...],
+    on [lit cell numbers], style "cells" | "ad" | "summary", show (how many summary cards)."""
+    w, h = RIGHT - LEFT, 290
+    im = Image.new("RGBA", (w, h), (0, 0, 0, 0))
+    d = ImageDraw.Draw(im)
+    ink, grey, blue, line, pale = "#1c2b33", "#5b6770", "#0a6fe8", "#d5dadf", "#e7f1fe"
+    d.rounded_rectangle((0, 0, w - 1, h - 1), 22, fill="#ffffff", outline=line, width=2)
+    d.text((26, 34), "Ads Manager", font=inter(30, 750), fill=ink, anchor="lm")
+    d.text((232, 35), o.get("title", ""), font=inter(25), fill=grey, anchor="lm")
+    d.rounded_rectangle((w - 188, 14, w - 20, 54), 20, fill="#eceff2")
+    d.text((w - 104, 34), "Sample data", font=inter(24, 600), fill=grey, anchor="mm")
+    tw = (w - 40) // 3
+    for i, name in enumerate(("Campaign", "Ad set", "Ad")):
+        x, on = 20 + i * tw, o.get("tab") == i
+        if on:
+            d.rounded_rectangle((x + 4, 66, x + tw - 4, 116), 12, fill=blue)
+        d.text((x + tw / 2, 91), name, font=inter(30 if on else 27, 750 if on else 600), fill="#ffffff" if on else grey, anchor="mm")
+    d.line((0, 124, w, 124), fill=line, width=2)
+    on, cells, style = o.get("on", []), o["cells"], o.get("style", "cells")
+
+    def box(x0, y0, x1, y1, lit):
+        d.rounded_rectangle((x0, y0, x1, y1), 12, fill=pale if lit else "#f7f8fa", outline=blue if lit else line, width=5 if lit else 2)
+
+    if style == "ad":                    # image, video, headline, button
+        for i, x in ((0, 20), (1, 206)):
+            box(x, 136, x + 174, 276, i in on)
+            d.rounded_rectangle((x + 9, 145, x + 165, 267), 8, fill="#f6d9e4" if i == 0 else "#33284f")
+            cx = x + 87
+            if i == 0:                   # dress
+                d.polygon([(cx - 16, 160), (cx + 16, 160), (cx + 13, 196), (cx + 42, 256), (cx - 42, 256), (cx - 13, 196)], fill="#b3134f")
+                d.line((cx - 14, 197, cx + 14, 197), fill="#ffd700", width=6)
+                d.line((cx - 39, 250, cx + 39, 250), fill="#ffd700", width=5)
+            else:
+                d.ellipse((cx - 32, 174, cx + 32, 238), fill="#ffffff")
+                d.polygon([(cx - 10, 189), (cx - 10, 223), (cx + 19, 206)], fill="#33284f")
+        box(394, 136, w - 20, 204, 2 in on)
+        d.text((414, 170), cells[0], font=inter(31, 700), fill=ink, anchor="lm")
+        box(394, 212, w - 20, 276, 3 in on)
+        d.rounded_rectangle((404, 221, w - 30, 267), 8, fill=blue)
+        d.text(((394 + w - 20) / 2, 244), cells[1], font=inter(29, 700), fill="#ffffff", anchor="mm")
+    else:
+        big = style == "summary"
+        cols = 3 if len(cells) == 3 else 2
+        rows = -(-len(cells) // cols)
+        cw, ch = (w - 40 - 12 * (cols - 1)) / cols, (140 - 8 * (rows - 1)) / rows
+        for i, (label, value) in enumerate(cells):
+            if big and i >= o.get("show", 3):
+                continue
+            x, y = 20 + (i % cols) * (cw + 12), 136 + (i // cols) * (ch + 8)
+            lit = i in on
+            box(x, y, x + cw, y + ch, lit)
+            if rows == 1:
+                if label:
+                    d.text((x + cw / 2, y + 40), label, font=inter(28, 600), fill=grey, anchor="mm")
+                d.text((x + cw / 2, y + (92 if label else ch / 2)), value, font=inter(33 if big else 38, 750), fill=blue if lit else ink, anchor="mm")
+            else:
+                d.text((x + 18, y + ch / 2), label, font=inter(25, 500), fill=grey, anchor="lm")
+                d.text((x + cw - 18, y + ch / 2), value, font=inter(29, 750), fill=blue if lit else ink, anchor="rm")
+    im.save(path)
+
+
 # ---------- filters ----------
 def zoom_expr(plan):
     z = [(round(to_reel(plan, t) * FPS), a, b) for t, a, b in plan["zooms"]]
@@ -166,7 +228,12 @@ def build(plan, tmp):
     write_ass(plan, tmp / "text.ass")
     inputs, f = [], []
     n = len(plan["keep"])
-    f.append(f"[0:v]fps={FPS},split={n}" + "".join(f"[s{i}]" for i in range(n)))
+    # "freeze": from this time hold a blurred still (damaged or missing footage); audio plays on
+    fz, hold = plan.get("freeze"), ""
+    if fz:
+        hold = (f",trim=0:{fz},tpad=stop_mode=clone:stop_duration={plan['keep'][-1][1]-fz+1:.3f},"
+                f"gblur=sigma=14:enable='gte(t,{fz})',eq=brightness=-0.12:enable='gte(t,{fz})'")
+    f.append(f"[0:v]fps={FPS}{hold},split={n}" + "".join(f"[s{i}]" for i in range(n)))
     f.append(f"[0:a]aresample=48000,asplit={n}" + "".join(f"[t{i}]" for i in range(n)))
     for i, (a, b) in enumerate(plan["keep"]):
         f.append(f"[s{i}]trim={a}:{b},setpts=PTS-STARTPTS[v{i}]")
@@ -178,7 +245,7 @@ def build(plan, tmp):
              f"unsharp=5:5:0.4:5:5:0[p0]")
     for i, (a, b, kind) in enumerate(plan["panels"]):
         png = tmp / f"panel{i}.png"
-        panel(plan, kind, png)
+        tabs_panel(kind, png) if isinstance(kind, dict) else panel(plan, kind, png)
         inputs += ["-i", png]
         a, b = to_reel(plan, a), to_reel(plan, b)
         f.append(f"[p{i}][{i+1}:v]overlay={LEFT}:{PANEL_Y}:enable='gte(t,{a:.3f})*lt(t,{b:.3f})'[p{i+1}]")
