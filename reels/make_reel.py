@@ -27,6 +27,13 @@ def run(cmd, **kw):
     return subprocess.run([str(c) for c in cmd], check=True, **kw)
 
 
+def load(path):
+    """Read a plan and put the cuts on exact frame edges, so picture and sound stay in step."""
+    plan = json.loads(Path(path).read_text("utf-8"))
+    plan["keep"] = [[round(a * FPS) / FPS, round(b * FPS) / FPS] for a, b in plan["keep"]]
+    return plan
+
+
 def to_reel(plan, t):
     """Original-video time -> reel time (a time inside a cut snaps to the cut)."""
     out = 0.0
@@ -86,7 +93,7 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
         stop = start + c["seconds"]
         ev.append((start, stop, "Box", r"{\an7\pos(0,0)\1c%s\p1}m %d %d l %d %d l %d %d l %d %d" %
                    (YELLOW, LEFT, y0, RIGHT, y0, RIGHT, y1, LEFT, y1)))
-        ev.append((start, stop, "Box", r"{\an5\pos(%d,%d)}" % (cx, (y0 + y1) // 2) + ass_text(c["text"], BLACK, BLACK)))
+        ev.append((start, stop, "Box", r"{\an5\pos(%d,%d)\fs%d}" % (cx, (y0 + y1) // 2, c.get("size", 68)) + ass_text(c["text"], BLACK, BLACK)))
     path.write_text(head + "".join(
         f"Dialogue: 1,{stamp(a)},{stamp(b)},{s},,0,0,0,,{t}\n" for a, b, s, t in ev), "utf-8")
 
@@ -163,7 +170,9 @@ def tabs_panel(o, path):
     d.rounded_rectangle((w - 188, 14, w - 20, 54), 20, fill="#eceff2")
     d.text((w - 104, 34), "Sample data", font=inter(24, 600), fill=grey, anchor="mm")
     tw = (w - 40) // 3
-    for i, name in enumerate(("Campaign", "Ad set", "Ad")):
+    if o.get("heading"):                 # plain heading instead of the three tabs
+        d.text((26, 91), o["heading"], font=inter(31, 700), fill=ink, anchor="lm")
+    for i, name in enumerate(() if o.get("heading") else ("Campaign", "Ad set", "Ad")):
         x, on = 20 + i * tw, o.get("tab") == i
         if on:
             d.rounded_rectangle((x + 4, 66, x + tw - 4, 116), 12, fill=blue)
@@ -193,7 +202,7 @@ def tabs_panel(o, path):
         d.text(((394 + w - 20) / 2, 244), cells[1], font=inter(29, 700), fill="#ffffff", anchor="mm")
     else:
         big = style == "summary"
-        cols = 3 if len(cells) == 3 else 2
+        cols = 3 if len(cells) in (3, 5, 6) else 2
         rows = -(-len(cells) // cols)
         cw, ch = (w - 40 - 12 * (cols - 1)) / cols, (140 - 8 * (rows - 1)) / rows
         for i, (label, value) in enumerate(cells):
@@ -206,6 +215,12 @@ def tabs_panel(o, path):
                 if label:
                     d.text((x + cw / 2, y + 40), label, font=inter(28, 600), fill=grey, anchor="mm")
                 d.text((x + cw / 2, y + (92 if label else ch / 2)), value, font=inter(33 if big else 38, 750), fill=blue if lit else ink, anchor="mm")
+            elif not label:              # radio button choice
+                cy = y + ch / 2
+                d.ellipse((x + 16, cy - 15, x + 46, cy + 15), fill="#ffffff", outline=blue if lit else "#9aa4ab", width=4)
+                if lit:
+                    d.ellipse((x + 23, cy - 8, x + 39, cy + 8), fill=blue)
+                d.text((x + 60, cy), value, font=inter(31, 750), fill=blue if lit else ink, anchor="lm")
             else:
                 d.text((x + 18, y + ch / 2), label, font=inter(25, 500), fill=grey, anchor="lm")
                 d.text((x + cw - 18, y + ch / 2), value, font=inter(29, 750), fill=blue if lit else ink, anchor="rm")
@@ -257,8 +272,8 @@ def build(plan, tmp):
     f.append(f"[0:v]fps={FPS},split={n}" + "".join(f"[s{i}]" for i in range(n)))
     f.append(f"[0:a]aresample=48000,asplit={n}" + "".join(f"[t{i}]" for i in range(n)))
     for i, (a, b) in enumerate(plan["keep"]):
-        f.append(f"[s{i}]trim={a}:{b},setpts=PTS-STARTPTS[v{i}]")
-        f.append(f"[t{i}]atrim={a}:{b},asetpts=PTS-STARTPTS,afade=t=in:d=0.01,afade=t=out:st={b-a-0.01:.3f}:d=0.01[a{i}]")
+        f.append(f"[s{i}]trim=start_frame={round(a*FPS)}:end_frame={round(b*FPS)},setpts=PTS-STARTPTS[v{i}]")
+        f.append(f"[t{i}]atrim={a:.5f}:{b:.5f},asetpts=PTS-STARTPTS,afade=t=in:d=0.01,afade=t=out:st={b-a-0.01:.3f}:d=0.01[a{i}]")
     f.append("".join(f"[v{i}][a{i}]" for i in range(n)) + f"concat=n={n}:v=1:a=1[cv][ca]")
     # work at 2x so slow zooms do not jitter
     f.append(f"[cv]fps={FPS},scale={2*W}:{2*H}:force_original_aspect_ratio=increase:flags=lanczos,crop={2*W}:{2*H},setsar=1,"
@@ -283,7 +298,7 @@ def build(plan, tmp):
 
 
 def cmd_stills(o):
-    plan = json.loads(Path(o.plan).read_text("utf-8"))
+    plan = load(o.plan)
     out = Path(o.out); out.mkdir(parents=True, exist_ok=True)
     frames = [round(float(t) * FPS) for t in o.at.split(",")]
     with tempfile.TemporaryDirectory() as t:
@@ -294,7 +309,7 @@ def cmd_stills(o):
 
 
 def cmd_render(o):
-    plan = json.loads(Path(o.plan).read_text("utf-8"))
+    plan = load(o.plan)
     with tempfile.TemporaryDirectory() as t:
         inputs, g = build(plan, Path(t))
         run(["ffmpeg", "-v", "error", "-y", "-i", o.video, *inputs, "-filter_complex", g, "-map", "[v]", "-map", "[a]",
